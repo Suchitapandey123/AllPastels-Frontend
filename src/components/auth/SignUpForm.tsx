@@ -3,11 +3,12 @@
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
-import { AuthField, FieldAction } from "@/components/auth/AuthField";
+import { AuthField } from "@/components/auth/AuthField";
 import { GoogleButton } from "@/components/auth/GoogleButton";
 import { PhoneOtpForm } from "@/components/auth/PhoneOtpForm";
 import { StrengthMeter } from "@/components/auth/StrengthMeter";
 import { Button } from "@/components/ui/Button";
+import { EyeIcon, EyeOffIcon } from "@/components/ui/icons";
 import { isValidEmail, passwordStrength } from "@/lib/auth";
 import { registerCustomer, resendVerification } from "@/api";
 
@@ -183,22 +184,15 @@ export function SignUpForm() {
 
   return (
     <div>
-      <GoogleButton onSuccess={() => router.push("/account")} />
-
-      <div className="my-6 flex items-center gap-3">
-        <span className="h-px flex-1 bg-line" />
-        <span className="ap-eyebrow text-ink/40">or</span>
-        <span className="h-px flex-1 bg-line" />
-      </div>
-
-      <div className="mb-6 grid grid-cols-2 gap-2">
+      {/* Underline tabs: EMAIL | PHONE */}
+      <div className="mb-6 grid grid-cols-2 border-b border-line">
         <button
           type="button"
           onClick={() => setTab("email")}
           className={
             tab === "email"
-              ? "ap-eyebrow border border-burnt bg-burnt px-4 py-2 text-floral"
-              : "ap-eyebrow border border-line px-4 py-2 text-ink/60 transition-colors hover:text-ink"
+              ? "ap-eyebrow -mb-px border-b-2 border-burnt pb-3 text-ink transition-colors"
+              : "ap-eyebrow pb-3 text-ink/45 transition-colors hover:text-ink/75"
           }
         >
           Email
@@ -208,8 +202,8 @@ export function SignUpForm() {
           onClick={() => setTab("phone")}
           className={
             tab === "phone"
-              ? "ap-eyebrow border border-burnt bg-burnt px-4 py-2 text-floral"
-              : "ap-eyebrow border border-line px-4 py-2 text-ink/60 transition-colors hover:text-ink"
+              ? "ap-eyebrow -mb-px border-b-2 border-burnt pb-3 text-ink transition-colors"
+              : "ap-eyebrow pb-3 text-ink/45 transition-colors hover:text-ink/75"
           }
         >
           Phone
@@ -220,104 +214,128 @@ export function SignUpForm() {
         <PhoneOtpForm onSuccess={() => router.push("/account")} />
       ) : (
         <form onSubmit={handleSubmit} noValidate>
-      <div className="grid gap-5">
-        <AuthField
-          id="signup-name"
-          label="Your name"
-          value={name}
-          onChange={(value) => {
-            setName(value);
-            clearError("name");
-          }}
-          error={errors.name}
-          autoComplete="name"
-          placeholder="Aarav Patel"
-        />
-        <AuthField
-          id="signup-email"
-          label="Email address"
-          type="email"
-          value={email}
-          onChange={(value) => {
-            setEmail(value);
-            clearError("email");
-          }}
-          error={errors.email}
-          autoComplete="email"
-          placeholder="you@example.com"
-        />
-        <div>
-          <AuthField
-            id="signup-password"
-            label="Password"
-            type={showPassword ? "text" : "password"}
-            value={password}
-            onChange={(value) => {
-              setPassword(value);
-              clearError("password");
-            }}
-            error={errors.password}
-            autoComplete="new-password"
-            placeholder="••••••••"
-            trailing={
-              <FieldAction active={showPassword} onClick={() => setShowPassword((on) => !on)}>
-                {showPassword ? "Hide" : "Show"}
-              </FieldAction>
-            }
-          />
-          <StrengthMeter value={password} />
-        </div>
-      </div>
+          <div className="grid gap-4">
+            <AuthField
+              id="signup-name"
+              label="Your name"
+              value={name}
+              onChange={(value) => {
+                setName(value);
+                clearError("name");
+              }}
+              error={errors.name}
+              autoComplete="name"
+              placeholder="Aarav Patel"
+            />
+            <AuthField
+              id="signup-email"
+              label="Email address"
+              type="email"
+              value={email}
+              onChange={(value) => {
+                setEmail(value);
+                clearError("email");
+              }}
+              error={errors.email}
+              autoComplete="email"
+              placeholder="you@example.com"
+            />
+            <div>
+              <AuthField
+                id="signup-password"
+                label="Password"
+                type={showPassword ? "text" : "password"}
+                value={password}
+                onChange={(value) => {
+                  setPassword(value);
+                  clearError("password");
+                }}
+                error={errors.password}
+                autoComplete="new-password"
+                placeholder="Create a password"
+                trailing={
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((on) => !on)}
+                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    className="flex items-center justify-center p-2 text-ink/45 transition-colors hover:text-ink"
+                  >
+                    {showPassword ? (
+                      <EyeOffIcon className="h-4 w-4" />
+                    ) : (
+                      <EyeIcon className="h-4 w-4" />
+                    )}
+                  </button>
+                }
+              />
+              <StrengthMeter value={password} />
+            </div>
+          </div>
 
-      <div className="mt-5">
-        <label className="flex cursor-pointer items-start gap-3">
-          <input
-            type="checkbox"
-            checked={agreed}
-            onChange={(event) => {
-              setAgreed(event.target.checked);
-              clearError("terms");
-            }}
-            className="mt-1 h-4 w-4 shrink-0 accent-burnt"
-            aria-describedby={errors.terms ? "signup-terms-error" : undefined}
-          />
-          <span className="ap-body text-xs text-ink/60">
-            I agree to the{" "}
-            <Link href="/faq#terms" className="text-burnt underline underline-offset-4">
-              Terms
-            </Link>{" "}
-            and{" "}
-            <Link href="/faq#privacy" className="text-burnt underline underline-offset-4">
-              Privacy Policy
-            </Link>
-            .
-          </span>
-        </label>
-        {errors.terms && (
-          <p
-            id="signup-terms-error"
-            role="alert"
-            className="ap-body mt-1.5 text-xs text-burnt-400"
+          <div className="mt-4">
+            <label className="flex cursor-pointer items-start gap-3">
+              <input
+                type="checkbox"
+                checked={agreed}
+                onChange={(event) => {
+                  setAgreed(event.target.checked);
+                  clearError("terms");
+                }}
+                className="mt-1 h-4 w-4 shrink-0 accent-burnt"
+                aria-describedby={errors.terms ? "signup-terms-error" : undefined}
+              />
+              <span className="ap-body text-xs text-ink/60">
+                I agree to the{" "}
+                <Link href="/faq#terms" className="text-ink underline underline-offset-4 hover:text-burnt">
+                  Terms
+                </Link>{" "}
+                and{" "}
+                <Link href="/faq#privacy" className="text-ink underline underline-offset-4 hover:text-burnt">
+                  Privacy Policy
+                </Link>
+                .
+              </span>
+            </label>
+            {errors.terms && (
+              <p
+                id="signup-terms-error"
+                role="alert"
+                className="ap-body mt-1.5 text-xs text-burnt-400"
+              >
+                {errors.terms}
+              </p>
+            )}
+          </div>
+
+          <Button
+            type="submit"
+            variant="primary"
+            size="lg"
+            className="mt-6 w-full border-ink bg-ink text-floral-900 hover:border-ink/90 hover:bg-ink/90 active:bg-ink"
+            withArrow
+            disabled={pending}
           >
-            {errors.terms}
+            {pending ? "Creating your account…" : "Create account"}
+          </Button>
+
+          <div className="my-6 flex items-center gap-3">
+            <span className="h-px flex-1 bg-line" />
+            <span className="ap-eyebrow text-[10px] text-ink/40">Or continue with</span>
+            <span className="h-px flex-1 bg-line" />
+          </div>
+
+          <GoogleButton onSuccess={() => router.push("/account")} />
+
+          <p className="ap-body mt-7 flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 text-center text-sm text-ink/60">
+            Already have an account?{" "}
+            <Link
+              href="/login"
+              className="font-medium text-ink underline-offset-4 transition-colors duration-300 hover:text-burnt hover:underline"
+            >
+              Sign in
+            </Link>
           </p>
-        )}
-      </div>
-
-      <Button type="submit" variant="primary" size="lg" className="mt-7 w-full" withArrow disabled={pending}>
-        {pending ? "Creating your account…" : "Create account"}
-      </Button>
-
-      <p className="ap-body mt-6 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 border-t border-line pt-6 text-center text-sm text-ink/60">
-        Already have an account?{" "}
-        <Link
-          href="/login"
-          className="ap-eyebrow text-burnt transition-colors duration-300 hover:text-burnt-400"
-        >
-          Sign in
-        </Link>
-      </p>
-      </form>
+        </form>
       )}
     </div>
   );

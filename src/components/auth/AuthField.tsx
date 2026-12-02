@@ -23,6 +23,8 @@ interface AuthFieldProps {
   placeholder?: string;
   error?: string;
   maxLength?: number;
+  /** Optional action link/element placed on the right of the label row. */
+  labelAction?: ReactNode;
   /** Slot inside the field, on the right — e.g. a show/hide toggle. */
   trailing?: ReactNode;
 }
@@ -38,19 +40,22 @@ export function AuthField({
   placeholder,
   error,
   maxLength,
+  labelAction,
   trailing,
 }: AuthFieldProps) {
   return (
     <div className="group/field">
       <div className="mb-2 flex items-center justify-between gap-3">
-        <label htmlFor={id} className="ap-eyebrow text-ink/50 transition-colors duration-300 group-focus-within/field:text-burnt">
+        <label htmlFor={id} className="ap-eyebrow text-ink/60 transition-colors duration-300 group-focus-within/field:text-burnt">
           {label}
         </label>
-        {/* Hairline that draws itself in on focus */}
-        <span
-          aria-hidden="true"
-          className="h-px w-0 bg-burnt/60 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-focus-within/field:w-8"
-        />
+        {labelAction ?? (
+          /* Hairline that draws itself in on focus */
+          <span
+            aria-hidden="true"
+            className="h-px w-0 bg-burnt/60 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-focus-within/field:w-8"
+          />
+        )}
       </div>
       <div
         className={cn(

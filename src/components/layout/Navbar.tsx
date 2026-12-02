@@ -5,20 +5,19 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { navLinks } from "@/data/categories";
 import { MobileMenu } from "@/components/layout/MobileMenu";
-import { SearchOverlay } from "@/components/layout/SearchOverlay";
 import { useCartDrawer } from "@/components/store/CartDrawerProvider";
 import { useAuth } from "@/components/store/AuthProvider";
 import { useStore } from "@/components/store/StoreProvider";
-import { BagIcon, HeartIcon, MenuIcon, SearchIcon, UserIcon } from "@/components/ui/icons";
+import { BagIcon, HeartIcon, MenuIcon, UserIcon } from "@/components/ui/icons";
 import { initialsOf } from "@/lib/auth";
 import { cn } from "@/lib/utils";
 
 /**
- * Navbar — compact three-zone header (brand / navigation / actions).
+ * Navbar — compact three-zone header (brand + navigation / actions).
  *
- * Kept deliberately short (64px mobile, 72px desktop) so it never competes
- * with the hero for attention. Mobile collapses to hamburger / logo /
- * search / bag.
+ * Desktop centres the primary navigation between the brand and the actions.
+ * Mobile keeps a hamburger and the brand on the left and only the account
+ * and bag actions on the right.
  */
 
 export function Navbar() {
@@ -27,17 +26,15 @@ export function Navbar() {
   const { session } = useAuth();
   const { openCart } = useCartDrawer();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
-  // Close both overlays whenever the route changes. Adjusting state during
+  // Close the drawer whenever the route changes. Adjusting state during
   // render (rather than in an effect) avoids a second render pass — this is
   // the pattern React recommends for "reset state when a prop changes".
   const [lastPathname, setLastPathname] = useState(pathname);
   if (pathname !== lastPathname) {
     setLastPathname(pathname);
     setMenuOpen(false);
-    setSearchOpen(false);
   }
 
   // Add a hairline once the hero has scrolled away.
@@ -48,22 +45,20 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Lock body scroll while an overlay is open.
+  // Lock body scroll while the drawer is open.
   useEffect(() => {
-    if (!menuOpen && !searchOpen) return;
+    if (!menuOpen) return;
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = previous;
     };
-  }, [menuOpen, searchOpen]);
+  }, [menuOpen]);
 
-  // Escape closes whichever overlay is open.
+  // Escape closes the drawer.
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== "Escape") return;
-      setMenuOpen(false);
-      setSearchOpen(false);
+      if (event.key === "Escape") setMenuOpen(false);
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
@@ -71,84 +66,81 @@ export function Navbar() {
 
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
+  const actionClass =
+    "relative flex h-10 w-10 items-center justify-center rounded-full text-ink transition-colors duration-300 hover:bg-ash-900 active:bg-ash-800";
+
   return (
     <>
       <header
         className={cn(
-          "sticky top-0 z-50 border-b bg-floral/95 backdrop-blur-md transition-colors duration-500",
+          "sticky top-0 z-50 border-b bg-floral/90 backdrop-blur-xl transition-colors duration-500",
           scrolled ? "border-line" : "border-transparent",
         )}
       >
-        <div className="mx-auto flex h-16 w-full max-w-[1680px] items-center justify-between gap-4 px-5 sm:h-[4.5rem] sm:px-8 lg:px-12">
-          {/* Left — brand */}
-          <div className="flex flex-1 items-center gap-3">
+        <div className="mx-auto flex h-[60px] w-full max-w-[1400px] items-center justify-between gap-4 px-4 sm:px-8 lg:grid lg:h-16 lg:grid-cols-[1fr_auto_1fr] lg:gap-6 lg:px-10">
+          {/* Left — menu + brand */}
+          <div className="flex min-w-0 items-center gap-3">
             <button
               type="button"
               onClick={() => setMenuOpen(true)}
-              className="-ml-2 flex h-11 w-11 items-center justify-center text-ink transition-opacity hover:opacity-70 lg:hidden"
+              className="-ml-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-ink transition-colors duration-300 hover:bg-ash-900 active:bg-ash-800 lg:hidden"
               aria-label="Open menu"
               aria-expanded={menuOpen}
             >
-              <MenuIcon className="h-6 w-6" />
+              <MenuIcon className="h-5 w-5" />
             </button>
 
             <Link
               href="/"
-              className="group inline-flex items-baseline"
+              className="group inline-flex shrink-0 items-baseline"
               aria-label="AllPastels — home"
             >
-              <span className="font-display text-[1.4rem] leading-none tracking-[0.16em] text-ink transition-colors duration-500 group-hover:text-burnt sm:text-[1.5rem]">
+              <span className="font-display text-[1.15rem] leading-none tracking-[0.13em] text-ink transition-colors duration-500 group-hover:text-burnt sm:text-[1.3rem]">
                 ALL
               </span>
-              <span className="font-display text-[1.4rem] leading-none tracking-[0.16em] text-burnt sm:text-[1.5rem]">
+              <span className="font-display text-[1.15rem] leading-none tracking-[0.13em] text-burnt sm:text-[1.3rem]">
                 PASTELS
               </span>
             </Link>
           </div>
 
-
-          {/* Centre — primary navigation */}
+          {/* Center — primary navigation, dead-centre on desktop */}
           <nav className="hidden lg:block" aria-label="Primary">
-            <ul className="flex items-center gap-9">
-              {navLinks.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className={cn(
-                      "ap-eyebrow relative py-2 transition-colors duration-300",
-                      isActive(link.href) ? "text-burnt" : "text-ink hover:text-burnt",
-                    )}
-                    aria-current={isActive(link.href) ? "page" : undefined}
-                  >
-                    {link.label}
-                    <span
-                      aria-hidden="true"
+            <ul className="flex items-center justify-center gap-5 xl:gap-7">
+                {navLinks.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
                       className={cn(
-                        "absolute inset-x-0 bottom-0 h-px origin-left bg-burnt transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
-                        isActive(link.href) ? "scale-x-100" : "scale-x-0",
+                        "group relative whitespace-nowrap py-2 text-[0.75rem] font-medium uppercase tracking-[0.14em] transition-colors duration-300",
+                        isActive(link.href) ? "text-burnt" : "text-ink/75 hover:text-ink",
                       )}
-                    />
-                  </Link>
-                </li>
-              ))}
-            </ul>
+                      aria-current={isActive(link.href) ? "page" : undefined}
+                    >
+                      {link.label}
+                      <span
+                        aria-hidden="true"
+                        className={cn(
+                          "absolute inset-x-0 -bottom-0.5 h-px origin-left bg-burnt transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                          isActive(link.href)
+                            ? "scale-x-100"
+                            : "scale-x-0 group-hover:scale-x-100",
+                        )}
+                      />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
           </nav>
 
-          {/* Right — actions */}
-          <div className="flex flex-1 items-center justify-end gap-0.5 sm:gap-1">
-            <button
-              type="button"
-              onClick={() => setSearchOpen(true)}
-              className="flex h-11 w-11 items-center justify-center text-ink transition-opacity hover:opacity-70"
-              aria-label="Search products"
-            >
-              <SearchIcon className="h-5 w-5" />
-            </button>
-
+          {/* Right — account, wishlist (desktop), bag */}
+          <div className="flex shrink-0 items-center justify-end gap-0.5 sm:gap-1">
             <Link
               href={session ? "/account#profile" : "/account"}
-              className="hidden h-11 w-11 items-center justify-center text-ink transition-opacity hover:opacity-70 sm:flex"
-              aria-label={session ? `Your profile, signed in as ${session.name}` : "Sign in or create an account"}
+              className={actionClass}
+              aria-label={
+                session ? `Your profile, signed in as ${session.name}` : "Sign in or create an account"
+              }
             >
               {/* Signed in: the monogram replaces the generic icon so the
                   header reflects the session at a glance. */}
@@ -166,7 +158,7 @@ export function Navbar() {
 
             <Link
               href="/wishlist"
-              className="relative flex h-11 w-11 items-center justify-center text-ink transition-opacity hover:opacity-70"
+              className={cn(actionClass, "hidden lg:flex")}
               aria-label={`Wishlist${wishlist.length ? `, ${wishlist.length} items` : ""}`}
             >
               <HeartIcon className="h-5 w-5" />
@@ -183,7 +175,7 @@ export function Navbar() {
             <button
               type="button"
               onClick={openCart}
-              className="relative flex h-11 w-11 items-center justify-center text-ink transition-opacity hover:opacity-70"
+              className={actionClass}
               aria-label={`Open bag${cartCount ? `, ${cartCount} items` : ""}`}
               aria-haspopup="dialog"
             >
@@ -199,7 +191,6 @@ export function Navbar() {
       </header>
 
       <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} />
-      <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} />
     </>
   );
 }

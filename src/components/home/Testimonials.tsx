@@ -85,7 +85,11 @@ export function Testimonials() {
   };
 
   return (
-    <Section space="default" tone="canvas">
+    <Section
+      space="none"
+      tone="canvas"
+      className="pt-14 pb-4 sm:pt-16 sm:pb-6 lg:pt-20 lg:pb-8"
+    >
       <Reveal variant="up">
         <SectionHeading
           eyebrow="In their words"
@@ -94,7 +98,7 @@ export function Testimonials() {
         />
       </Reveal>
 
-      <div className="relative mt-12">
+      <div className="relative mt-10">
         <ul
           ref={trackRef}
           tabIndex={0}
@@ -102,14 +106,14 @@ export function Testimonials() {
           aria-label="Customer reviews"
         >
           {testimonials.map((testimonial) => {
-const product = testimonial.productSlug
-  ? productMap[testimonial.productSlug]
-  : undefined;
+            const product = testimonial.productSlug
+              ? productMap[testimonial.productSlug]
+              : undefined;
 
             return (
               <li
                 key={testimonial.id}
-                className="flex w-[85vw] shrink-0 snap-start flex-col justify-between bg-surface p-7 sm:w-[46vw] lg:w-[31.5%]"
+                className="flex w-[85vw] shrink-0 snap-start flex-col justify-between rounded-lg bg-surface p-6 sm:w-[46vw] sm:p-7 lg:w-[31.5%]"
               >
                 <div>
                   <div className="flex items-center gap-1 text-burnt">
@@ -148,8 +152,8 @@ const product = testimonial.productSlug
         </ul>
 
         {/* Controls */}
-        <div className="mt-8 flex items-center justify-between gap-6">
-          <ul className="flex items-center gap-2">
+        <div className="mt-6 flex items-center justify-between gap-6">
+          <ul className="flex items-center gap-1">
             {testimonials.map((testimonial, index) => {
               const isActive = index === activeIndex;
               return (
@@ -159,13 +163,13 @@ const product = testimonial.productSlug
                     onClick={() => scrollToCard(index)}
                     aria-label={`Go to review ${index + 1}`}
                     aria-current={isActive ? "true" : undefined}
-                    className="flex h-11 min-h-[44px] w-11 min-w-[44px] items-center justify-center"
+                    className="flex h-11 w-6 items-center justify-center"
                   >
                     <span
                       aria-hidden="true"
                       className={cn(
-                        "block h-1.5 transition-all duration-500",
-                        isActive ? "w-8 bg-burnt" : "w-1.5 bg-ink/20 hover:bg-ink/40",
+                        "block h-2 rounded-full transition-all duration-500",
+                        isActive ? "w-6 bg-burnt" : "w-2 bg-ink/20 hover:bg-ink/40",
                       )}
                     />
                   </button>
@@ -180,7 +184,7 @@ const product = testimonial.productSlug
               onClick={() => scrollToCard(activeIndex - 1)}
               disabled={activeIndex === 0}
               aria-label="Previous review"
-              className="flex h-11 w-11 items-center justify-center border border-line text-ink transition-colors hover:border-ink disabled:opacity-30"
+              className="flex h-11 w-11 items-center justify-center rounded-lg border border-line text-ink transition-colors hover:border-ink disabled:opacity-30"
             >
               <ArrowRightIcon className="h-4 w-4 rotate-180" />
             </button>
@@ -189,7 +193,7 @@ const product = testimonial.productSlug
               onClick={() => scrollToCard(activeIndex + 1)}
               disabled={activeIndex >= maxIndex}
               aria-label="Next review"
-              className="flex h-11 w-11 items-center justify-center border border-line text-ink transition-colors hover:border-ink disabled:opacity-30"
+              className="flex h-11 w-11 items-center justify-center rounded-lg border border-line text-ink transition-colors hover:border-ink disabled:opacity-30"
             >
               <ArrowRightIcon className="h-4 w-4" />
             </button>

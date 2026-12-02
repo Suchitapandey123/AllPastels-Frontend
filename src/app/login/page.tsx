@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { AuthShell } from "@/components/auth/AuthShell";
+import Image from "next/image";
 import { SignInForm } from "@/components/auth/SignInForm";
+import { slotUrl } from "@/lib/images";
 
 export const metadata: Metadata = {
   title: "Sign In",
@@ -9,48 +10,55 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
 };
 
-const STEPS = [
-  {
-    number: "01",
-    title: "Pick up where you left off",
-    detail: "Your bag, wishlist and details are exactly as you left them.",
-  },
-  {
-    number: "02",
-    title: "Every order, one place",
-    detail: "Delivery status, invoices and returns without hunting through email.",
-  },
-  {
-    number: "03",
-    title: "Checkout in one step",
-    detail: "Saved addresses and sizes make the next order the quick one.",
-  },
-];
-
 export default function LoginPage() {
   return (
-    <AuthShell
-      eyebrow="Sign in"
-      title={
-        <>
-          Welcome <em className="font-light italic text-burnt">back</em>.
-        </>
-      }
-      subtitle="Good to see you again — your account is waiting."
-      story={{
-        headline: (
-          <>
-            The good stuff,
+    <section className="grid bg-floral lg:grid-cols-2">
+      {/* Left: Full-bleed editorial portrait */}
+      <div className="relative flex min-h-[460px] flex-col justify-end overflow-hidden bg-ash-100 lg:min-h-[calc(100vh-9rem)]">
+        <Image
+          src={slotUrl("loginEditorial", { width: 1400, aspect: "editorial" })}
+          alt="AllPastels editorial portrait in warm natural light"
+          fill
+          priority
+          sizes="(max-width: 1024px) 100vw, 50vw"
+          className="object-cover object-center"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/25 to-ink/10"
+        />
+
+        <div className="ap-anim-rise relative z-10 p-8 sm:p-12 lg:p-14 xl:p-16">
+          <p className="ap-eyebrow text-floral/80">The art of everyday</p>
+          <h2 className="font-display mt-3 text-[clamp(2.35rem,4.2vw,3.75rem)] leading-[1.03] tracking-[-0.02em] text-floral">
+            Made for the
             <br />
-            <em className="font-light italic text-burnt-600">remembered.</em>
-          </>
-        ),
-        body:
-          "Members keep their orders, addresses and saved pieces together — and see small-run drops before anyone else.",
-      }}
-      steps={STEPS}
-    >
-      <SignInForm />
-    </AuthShell>
+            moments that
+            <br />
+            <em className="font-light italic text-burnt-600">feel like you.</em>
+          </h2>
+          <p className="mt-4 text-sm text-floral/80">
+            Considered pieces. Effortless days.
+          </p>
+        </div>
+      </div>
+
+      {/* Right: Clean sign-in panel */}
+      <div className="flex items-center bg-floral px-6 py-14 sm:px-12 lg:px-14 xl:px-20">
+        <div className="ap-anim-rise mx-auto w-full max-w-[400px]">
+          <p className="ap-eyebrow text-burnt">Your world, waiting</p>
+          <h1 className="mt-2.5 text-[clamp(2.15rem,3.5vw,2.85rem)] leading-[1.05] tracking-[-0.025em] text-ink">
+            Welcome <em className="font-light italic text-burnt">back.</em>
+          </h1>
+          <p className="ap-body mt-2.5 text-sm text-ink/60">
+            Sign in to pick up right where you left off.
+          </p>
+
+          <div className="mt-7">
+            <SignInForm />
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }

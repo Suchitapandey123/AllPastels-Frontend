@@ -10,15 +10,15 @@ import type { ProductImageSet } from "@/lib/images";
 /**
  * ProductGallery — the main image stage plus its navigation.
  *
- * Desktop (lg+): a vertical thumbnail rail beside a 3:4 stage. Every
+ * Desktop (lg+): a vertical thumbnail rail beside a tall 3:4 stage. Every
  * photograph of the set is stacked in the stage and crossfades between
  * selections; hovering zooms into the photograph at the cursor's position.
  * Prev/next buttons step through the set and the stage is focusable and
  * arrow-key driven.
  *
  * Mobile & tablet: a full-width swipeable rail with snap points. Pagination
- * is a row of index bars — the active bar widens — which are also buttons,
- * so the gallery can be driven by tap as well as swipe.
+ * is a row of refined coral index bars — the active bar widens — which are
+ * also buttons, so the gallery can be driven by tap as well as swipe.
  */
 
 interface ProductGalleryProps {
@@ -27,6 +27,8 @@ interface ProductGalleryProps {
   productName: string;
   /** Backend alt text; without it a descriptive fallback is generated. */
   imageAlt?: string;
+  /** Optional merchandising badge shown over the stage. */
+  badge?: string;
 }
 
 const pad = (value: number) => String(value).padStart(2, "0");
@@ -36,6 +38,7 @@ export function ProductGallery({
   imageUrls,
   productName,
   imageAlt,
+  badge,
 }: ProductGalleryProps) {
   const images =
     imageUrls && imageUrls.length
@@ -105,7 +108,7 @@ export function ProductGallery({
   }
 
   return (
-    <div data-qa="gallery" className="flex flex-col gap-4 lg:flex-row lg:gap-6">
+    <div data-qa="gallery" className="flex flex-col gap-4 lg:flex-row lg:gap-5">
       {/* Thumbnails — desktop only */}
       {showNav && (
         <ul
@@ -122,19 +125,26 @@ export function ProductGallery({
                 }`}
                 aria-current={index === active ? "true" : undefined}
                 className={cn(
-                  "relative block aspect-[3/4] w-[4.5rem] overflow-hidden rounded-sm border border-transparent bg-surface transition-all duration-300",
+                  "group/thumb relative block aspect-[3/4] w-[4.75rem] overflow-hidden rounded-[2px] bg-surface transition-all duration-300",
                   index === active
-                    ? "border-ink opacity-100"
-                    : "opacity-55 hover:border-line hover:opacity-100",
+                    ? "ring-1 ring-ink"
+                    : "opacity-60 hover:opacity-100 hover:ring-1 hover:ring-line",
                 )}
               >
                 <Image
                   src={src}
                   alt=""
                   fill
-                  sizes="72px"
+                  sizes="76px"
                   loading="lazy"
                   className="object-cover"
+                />
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "absolute inset-x-0 bottom-0 h-[2px] bg-burnt transition-transform duration-300",
+                    index === active ? "scale-x-100" : "scale-x-0",
+                  )}
                 />
               </button>
             </li>
@@ -145,7 +155,7 @@ export function ProductGallery({
       {/* Stage — desktop */}
       <div
         data-qa="stage"
-        className="group/main relative hidden aspect-[3/4] w-full cursor-zoom-in self-start overflow-hidden rounded-sm bg-surface lg:block"
+        className="group/main relative hidden w-full cursor-zoom-in self-start overflow-hidden rounded-[2px] border border-line/60 bg-surface lg:block lg:h-[calc(100vh-8rem)] lg:max-h-[820px] lg:min-h-[560px]"
         onKeyDown={handleKeyDown}
         tabIndex={0}
         aria-label={`${productName} image gallery. Use arrow keys to browse ${count} image${count === 1 ? "" : "s"}.`}
@@ -176,9 +186,15 @@ export function ProductGallery({
           />
         ))}
 
+        {badge && (
+          <span className="ap-eyebrow absolute left-4 top-4 z-10 bg-floral/95 px-3 py-1.5 text-ink/70">
+            {badge}
+          </span>
+        )}
+
         {/* Index */}
         {showNav && (
-          <p className="ap-eyebrow absolute bottom-4 right-4 z-10 rounded-full bg-floral/90 px-3 py-1 text-[10px] tabular-nums text-ink/70">
+          <p className="ap-eyebrow absolute bottom-4 right-4 z-10 bg-floral/90 px-3 py-1 text-[10px] tabular-nums text-ink/70 backdrop-blur-sm">
             {pad(active + 1)} / {pad(count)}
           </p>
         )}
@@ -190,7 +206,7 @@ export function ProductGallery({
               type="button"
               onClick={() => goTo(active - 1)}
               aria-label="Previous image"
-              className="absolute left-4 top-1/2 z-10 flex h-11 w-11 -translate-x-1 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-floral/95 text-ink opacity-0 transition-all duration-300 ease-editorial hover:bg-floral focus-visible:opacity-100 group-hover/main:translate-x-0 group-hover/main:opacity-100"
+              className="absolute left-4 top-1/2 z-10 flex h-11 w-11 -translate-x-1 -translate-y-1/2 items-center justify-center rounded-full border border-line/70 bg-floral/90 text-ink opacity-0 backdrop-blur-sm transition-all duration-300 ease-editorial hover:bg-floral focus-visible:opacity-100 group-hover/main:translate-x-0 group-hover/main:opacity-100"
             >
               <ChevronLeftIcon className="h-5 w-5" />
             </button>
@@ -198,7 +214,7 @@ export function ProductGallery({
               type="button"
               onClick={() => goTo(active + 1)}
               aria-label="Next image"
-              className="absolute right-4 top-1/2 z-10 flex h-11 w-11 translate-x-1 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-floral/95 text-ink opacity-0 transition-all duration-300 ease-editorial hover:bg-floral focus-visible:opacity-100 group-hover/main:translate-x-0 group-hover/main:opacity-100"
+              className="absolute right-4 top-1/2 z-10 flex h-11 w-11 translate-x-1 -translate-y-1/2 items-center justify-center rounded-full border border-line/70 bg-floral/90 text-ink opacity-0 backdrop-blur-sm transition-all duration-300 ease-editorial hover:bg-floral focus-visible:opacity-100 group-hover/main:translate-x-0 group-hover/main:opacity-100"
             >
               <ChevronRightIcon className="h-5 w-5" />
             </button>
@@ -219,7 +235,7 @@ export function ProductGallery({
           {images.map((src, index) => (
             <li
               key={src}
-              className="relative aspect-[3/4] w-full shrink-0 snap-center overflow-hidden rounded-sm bg-surface"
+              className="relative aspect-[3/4] w-full shrink-0 snap-center overflow-hidden rounded-[2px] bg-surface"
             >
               <Image
                 src={src}
@@ -229,6 +245,11 @@ export function ProductGallery({
                 preload={index === 0}
                 className="object-cover"
               />
+              {index === 0 && badge && (
+                <span className="ap-eyebrow absolute left-4 top-4 bg-floral/95 px-3 py-1.5 text-ink/70">
+                  {badge}
+                </span>
+              )}
             </li>
           ))}
         </ul>
@@ -245,7 +266,7 @@ export function ProductGallery({
                 aria-current={index === active ? "true" : undefined}
                 className={cn(
                   "h-[3px] transition-all duration-500 ease-editorial",
-                  index === active ? "w-9 bg-ink" : "w-6 bg-ink/15 hover:bg-ink/30",
+                  index === active ? "w-9 bg-burnt" : "w-6 bg-ink/15 hover:bg-ink/30",
                 )}
               />
             ))}

@@ -1,15 +1,16 @@
-import type { Metadata } from "next";
 import { Reveal } from "@/components/animations/Reveal";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { FaqAccordion } from "@/components/faq/FaqAccordion";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Frequently Asked Questions",
   description:
     "Answers about AllPastels shipping, returns, sizing, fabric care, gifting and tracking your order.",
-};
+  path: "/faq",
+});
 
 export default function FaqPage() {
   return (

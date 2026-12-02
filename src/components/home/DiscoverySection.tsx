@@ -66,7 +66,7 @@ function DiscoveryCard({
         // of its fixed-height grid track on desktop. Sizing the `fill` image's
         // own parent is what guarantees a resolved height — no zero-height
         // parent and no grey band behind the photograph.
-        "group relative block w-full overflow-hidden rounded-2xl bg-ash-800",
+        "group relative block w-full overflow-hidden rounded-lg bg-ash-800",
         large ? "aspect-[4/5]" : "aspect-[16/10]",
         "lg:aspect-auto lg:h-full",
       )}

@@ -27,6 +27,12 @@ interface ProductCardProps {
   showQuickAdd?: boolean;
   /** Colour swatch dots beneath the title. */
   showColors?: boolean;
+  /** `editorial` is the larger, gallery-style card used for new arrivals. */
+  variant?: "default" | "editorial";
+  /** Applies an 8px radius to the card and its image. */
+  rounded?: boolean;
+  /** Shows the category label above the title. */
+  showCategory?: boolean;
   /** Extra classes on the wrapper. */
   className?: string;
   /** `sizes` hint for next/image. */
@@ -42,6 +48,9 @@ export function ProductCard({
   showRating = false,
   showQuickAdd = false,
   showColors = true,
+  variant = "default",
+  rounded = false,
+  showCategory = true,
   className,
   sizes = "(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw",
   preload = false,
@@ -51,16 +60,23 @@ export function ProductCard({
   const discount = product.compareAtPrice
     ? discountPercent(product.price, product.compareAtPrice)
     : 0;
+  const isEditorial = variant === "editorial";
+  const editorialBadge =
+    product.stock === 0
+      ? "Sold out"
+      : discount > 0
+        ? `${discount}% off`
+        : product.badge ?? (product.isNew ? "Just in" : null);
 
   return (
-    <article className={cn("group/card relative flex flex-col", className)}>
+    <article className={cn("group/card relative flex flex-col", rounded && "rounded-lg", className)}>
       {/* Image */}
-      <div className="relative overflow-hidden bg-surface">
+      <div className={cn("relative overflow-hidden bg-surface", rounded && "rounded-lg")}>
         <Link href={href} className="block" tabIndex={-1} aria-hidden="true">
-          <div className="relative aspect-[3/4] w-full">
+          <div className={cn("relative w-full", isEditorial ? "aspect-square" : "aspect-[3/4]")}>
             <Image
               src={productImageUrl(product, 0, { width: 600 })}
-              alt={product.name}
+              alt={product.imageAlt?.trim() || product.name}
               fill
               sizes={sizes}
               // Only above-the-fold product cards are preloaded.
@@ -79,27 +95,42 @@ export function ProductCard({
         </Link>
 
         {/* Badges */}
-        <div className="pointer-events-none absolute left-3 top-3 flex flex-col items-start gap-1.5">
-          {discount > 0 && (
-            <span className="ap-eyebrow bg-burnt px-2.5 py-1 text-floral-900">{discount}% off</span>
-          )}
-{product.isNew && !product.badge && (
-  <span className="ap-eyebrow bg-ash px-2.5 py-1 text-ink">New</span>
-)}
-{product.stock === 0 && (
-  <span className="ap-eyebrow bg-ink/80 px-2.5 py-1 text-floral-900">Out of stock</span>
-)}
-        </div>
+        {isEditorial ? (
+          <div className="pointer-events-none absolute left-3 top-3 flex flex-col items-start gap-1.5">
+            {editorialBadge && (
+              <span className="ap-eyebrow bg-floral/95 px-2.5 py-1 text-ink/70">
+                {editorialBadge}
+              </span>
+            )}
+          </div>
+        ) : (
+          <div className="pointer-events-none absolute left-3 top-3 flex flex-col items-start gap-1.5">
+            {discount > 0 && (
+              <span className="ap-eyebrow bg-burnt px-2.5 py-1 text-floral-900">{discount}% off</span>
+            )}
+            {product.isNew && !product.badge && (
+              <span className="ap-eyebrow bg-ash px-2.5 py-1 text-ink">New</span>
+            )}
+            {product.stock === 0 && (
+              <span className="ap-eyebrow bg-ink/80 px-2.5 py-1 text-floral-900">Out of stock</span>
+            )}
+          </div>
+        )}
 
         <WishlistButton
           productId={product.id}
           productName={product.name}
           size="sm"
-          className="absolute right-3 top-3 opacity-0 transition-opacity duration-500 focus-visible:opacity-100 group-hover/card:opacity-100 max-md:opacity-100"
+          className={cn(
+            "absolute right-3 top-3",
+            isEditorial
+              ? "opacity-100"
+              : "opacity-0 transition-opacity duration-500 focus-visible:opacity-100 group-hover/card:opacity-100 max-md:opacity-100",
+          )}
         />
 
-        {/* Quick add — slides up on hover, always present on touch */}
-        {showQuickAdd && product.stock !== 0 && (
+        {/* Quick add — editorial shows a solid bar below the card, default slides over the image */}
+        {showQuickAdd && product.stock !== 0 && !isEditorial && (
           <div
             className={cn(
               "absolute inset-x-0 bottom-0 translate-y-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
@@ -118,52 +149,83 @@ export function ProductCard({
       </div>
 
       {/* Meta */}
-      <div className="flex min-w-0 flex-1 flex-col pt-4">
-        <p className="ap-eyebrow text-ink/45">{product.categoryLabel}</p>
+      {isEditorial ? (
+        <div className="flex min-w-0 flex-1 flex-col pt-4">
+          {showCategory && <p className="ap-eyebrow text-burnt">{product.categoryLabel}</p>}
 
-        <h3 className="mt-1.5 min-w-0 text-[0.9375rem] leading-snug line-clamp-2">
-          <Link href={href} className="transition-colors duration-300 hover:text-burnt">
-            {product.name}
-          </Link>
-        </h3>
+          <div className={cn("flex items-start justify-between gap-4", showCategory && "mt-3")}>
+            <h3 className="min-w-0 flex-1 font-display text-[1.0625rem] leading-snug line-clamp-2">
+              <Link href={href} className="transition-colors duration-300 hover:text-burnt">
+                {product.name}
+              </Link>
+            </h3>
+            <span className="shrink-0 text-right text-[0.9375rem] tabular-nums text-ink/80">
+              {formatPrice(product.price)}
+            </span>
+          </div>
 
-        {showRating && (
-          <Rating value={product.rating} reviewCount={product.reviewCount} className="mt-2" />
-        )}
-
-        <div className="mt-2 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-          <span className="text-sm tabular-nums text-ink">{formatPrice(product.price)}</span>
-          {product.compareAtPrice && (
-            <>
-              <span className="text-sm tabular-nums text-ink/40 line-through">
-                {formatPrice(product.compareAtPrice)}
-              </span>
-              <span className="ap-eyebrow text-burnt">Save {discount}%</span>
-            </>
+          {showQuickAdd && product.stock !== 0 && (
+            <QuickAdd
+              productId={product.id}
+              productName={product.name}
+              sizes={product.sizes}
+              variant="text"
+              className="mt-3 self-start"
+            />
           )}
         </div>
+      ) : (
+        <div className="flex min-w-0 flex-1 flex-col pt-4">
+          {showCategory && <p className="ap-eyebrow text-ink/45">{product.categoryLabel}</p>}
 
-        {showColors && product.colors.length > 0 && (
-          <ul className="mt-3 flex items-center gap-1.5" aria-label="Available colours">
-            {product.colors.slice(0, 4).map((color) => (
-              <li key={color.name}>
-                <span
-                  title={color.name}
-                  className="block h-3 w-3 rounded-full ring-1 ring-line"
-                  style={{ backgroundColor: color.hex }}
-                >
-                  <span className="sr-only">{color.name}</span>
+          <div className={cn("flex items-start justify-between gap-3", showCategory && "mt-1.5")}>
+            <h3 className="min-w-0 flex-1 text-[0.9375rem] leading-snug line-clamp-2">
+              <Link href={href} className="transition-colors duration-300 hover:text-burnt">
+                {product.name}
+              </Link>
+            </h3>
+
+            <div className="flex shrink-0 flex-col items-end text-right leading-tight">
+              <span className="text-sm font-medium tabular-nums text-ink">
+                {formatPrice(product.price)}
+              </span>
+              {product.compareAtPrice && (
+                <span className="mt-0.5 text-xs tabular-nums text-ink/40 line-through">
+                  {formatPrice(product.compareAtPrice)}
                 </span>
-              </li>
-            ))}
-            {product.colors.length > 4 && (
-              <li className="ap-eyebrow text-ink/40">+{product.colors.length - 4}</li>
-            )}
-          </ul>
-        )}
+              )}
+              {discount > 0 && (
+                <span className="ap-eyebrow mt-1 text-burnt">Save {discount}%</span>
+              )}
+            </div>
+          </div>
 
-        {footer && <div className="mt-4">{footer}</div>}
-      </div>
+          {showRating && (
+            <Rating value={product.rating} reviewCount={product.reviewCount} className="mt-2" />
+          )}
+
+          {showColors && product.colors.length > 0 && (
+            <ul className="mt-3 flex items-center gap-1.5" aria-label="Available colours">
+              {product.colors.slice(0, 4).map((color) => (
+                <li key={color.name}>
+                  <span
+                    title={color.name}
+                    className="block h-3 w-3 rounded-full ring-1 ring-line"
+                    style={{ backgroundColor: color.hex }}
+                  >
+                    <span className="sr-only">{color.name}</span>
+                  </span>
+                </li>
+              ))}
+              {product.colors.length > 4 && (
+                <li className="ap-eyebrow text-ink/40">+{product.colors.length - 4}</li>
+              )}
+            </ul>
+          )}
+
+          {footer && <div className="mt-4">{footer}</div>}
+        </div>
+      )}
     </article>
   );
 }

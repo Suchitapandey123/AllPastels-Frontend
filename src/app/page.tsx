@@ -1,4 +1,3 @@
-import { Bestsellers } from "@/components/home/Bestsellers";
 import { BrandStory } from "@/components/home/BrandStory";
 import { CampaignSection } from "@/components/home/CampaignSection";
 import { CategorySection } from "@/components/home/CategorySection";
@@ -11,6 +10,27 @@ import { NewArrivals } from "@/components/home/NewArrivals";
 import { NewInCollage } from "@/components/home/NewInCollage";
 import { ShopByBudget } from "@/components/home/ShopByBudget";
 import { Testimonials } from "@/components/home/Testimonials";
+import type { Metadata } from "next";
+import { SITE } from "@/data/site";
+
+export const metadata: Metadata = {
+  title: { absolute: SITE.title },
+  description: SITE.description,
+  alternates: { canonical: SITE.url },
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    url: SITE.url,
+    siteName: SITE.name,
+    title: SITE.title,
+    description: SITE.description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE.title,
+    description: SITE.description,
+  },
+};
 
 /**
  * Homepage.
@@ -21,17 +41,12 @@ import { Testimonials } from "@/components/home/Testimonials";
  *   open (hero) → orient (categories) → browse products (new arrivals) →
  *   discover by moment (mood circles) → browse edits (collections) →
  *   shop by budget (gifting) → desire (featured collection) →
- *   social proof (bestsellers) → occasion (discovery mosaic) →
- *   brand voice (editorial, campaign, story) → trust (reviews).
- *
- * The one rule about rhythm: products never arrive twice in a row. The two
- * product grids (New arrivals, Bestsellers) are separated by circles, a
- * merchandising collage and an editorial split, so the page reads as a
- * designed sequence instead of a repeated grid.
+ *   occasion (discovery mosaic) → brand voice (editorial, campaign, story) →
+ *   trust (reviews).
  *
  * Background tones alternate on purpose — Floral White and Surface for
- * product density, Ash Grey / Burnt Peach for the editorial beats, and a
- * soft pastel aura behind the hero — so the scroll has cadence.
+ * product density, Ash Grey / Burnt Peach for the editorial beats — so the
+ * scroll has cadence.
  */
 export default function HomePage() {
   return (
@@ -43,7 +58,6 @@ export default function HomePage() {
       <NewInCollage />
       <ShopByBudget />
       <FeaturedCollection />
-      <Bestsellers />
       <DiscoverySection />
       <EditorialSection />
       <CampaignSection />

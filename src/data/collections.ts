@@ -60,7 +60,7 @@ export const collections: Collection[] = [
     description:
       "Evening pieces in matte satin and brushed cotton rather than gloss — considered enough for a dinner, quiet enough for the walk home.",
     href: "/collections/after-dark",
-    imageSlot: "collectionSoftStructure",
+    imageSlot: "moodParty",
     productSlugs: [
       "powder-blush-satin-slip-dress",
       "burnt-peach-knit-cardigan",
@@ -75,7 +75,7 @@ export const collections: Collection[] = [
     description:
       "Our kids' edit uses the same natural fabrics and considered fits as the rest of the range — built for play, washed without regret.",
     href: "/collections/little-things",
-    imageSlot: "collectionSunlit",
+    imageSlot: "categoryKids",
     productSlugs: [
       "tiny-bloom-cotton-dress",
       "soft-cotton-tee-pair",
@@ -91,7 +91,7 @@ export const collections: Collection[] = [
     description:
       "Shirts, tees and overshirts in dense cotton that layer cleanly and keep their shape through the season.",
     href: "/collections/everyday-layers",
-    imageSlot: "collectionTailored",
+    imageSlot: "editorialSecondary",
     productSlugs: [
       "marigold-cotton-overshirt",
       "floral-white-oxford-shirt",

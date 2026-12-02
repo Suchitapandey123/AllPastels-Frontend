@@ -33,6 +33,9 @@ export function coerceApiProduct(value: unknown): ApiProduct | null {
     description: typeof record.description === "string" ? record.description : "",
     price: record.price,
     category: typeof record.category === "string" ? record.category : "",
+    collections: Array.isArray(record.collections)
+      ? record.collections.filter((item): item is string => typeof item === "string")
+      : undefined,
     images: Array.isArray(record.images)
       ? record.images.filter((item): item is string => typeof item === "string")
       : [],

@@ -5,101 +5,125 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { ArrowRightIcon } from "@/components/ui/icons";
 import { collections } from "@/data/collections";
+import { loadProducts, getProductsForCollection } from "@/lib/catalog";
 import { slotUrl } from "@/lib/images";
+import { pageMetadata } from "@/lib/seo";
 import { pluralize } from "@/lib/utils";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Collections",
   description:
     "Explore the AllPastels collections — curated edits built around a fabric, a season or an occasion.",
-};
+  path: "/collections",
+});
 
 /**
  * Collections index.
  *
- * An editorial index rather than a product grid: each collection leads with
- * a photograph and its story, because a collection is a point of view
- * first and a set of products second.
+ * A compact four-up index of collection cards that match the proportions of
+ * the product grid — portrait imagery, a quiet meta stack and restrained
+ * hover motion — so swapping between a collection and the pieces inside it
+ * feels continuous. The collection's story stays in the data and on its own
+ * page, while the index stays scannable.
  */
-export default function CollectionsPage() {
+export default async function CollectionsPage() {
+  const result = await loadProducts();
+  const catalogue = result.ok ? result.products : [];
+
   return (
     <>
       <section className="border-b border-line bg-surface">
         <Container>
-          <div className="py-12 sm:py-16 lg:py-20">
+          <div className="py-10 sm:py-12 lg:py-14">
             <Reveal variant="up">
-              <p className="ap-eyebrow mb-4 flex items-center gap-3 text-burnt">
+              <p className="ap-eyebrow flex items-center gap-3 text-burnt">
                 <span aria-hidden="true" className="h-px w-8 bg-burnt/50" />
                 Curated edits
               </p>
-              <h1 className="text-[clamp(2.25rem,5vw,4rem)]">Collections</h1>
-              <p className="ap-body mt-5 max-w-xl text-ink/70">
-                Each collection is built around a single idea — a fabric, a
-                season, or the kind of day you are dressing for.
-              </p>
+              <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-10">
+                <h1 className="text-[clamp(2.25rem,5vw,3.5rem)] text-ink">
+                  Collections<span className="text-burnt">.</span>
+                </h1>
+                <p className="ap-body max-w-md text-ink/60 sm:text-right">
+                  Each collection is built around a single idea — a fabric, a
+                  season, or the kind of day you are dressing for.
+                </p>
+              </div>
             </Reveal>
           </div>
         </Container>
       </section>
 
-      <Container className="py-14 sm:py-20">
-        <div className="grid gap-8 md:grid-cols-2 lg:gap-x-10 lg:gap-y-16">
+      <Container className="py-12 sm:py-16 lg:py-20">
+        <div className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 sm:gap-y-12 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-8">
           {collections.map((collection, index) => {
-const pieces: never[] = [];
-
-            const lead = pieces[0];
+            const pieceCount = getProductsForCollection(catalogue, collection).length;
 
             return (
-              <Reveal key={collection.slug} variant="up" delay={(index % 2) * 120}>
-                <article className="group">
-                  <Link href={collection.href} className="block">
-                    <div className="relative aspect-[4/3] w-full overflow-hidden bg-ash-800">
-                      <Image
-                        src={slotUrl(collection.imageSlot, {
-                          width: 1100,
-                          aspect: "landscape",
-                        })}
-                        alt={`${collection.title} — ${collection.tagline}`}
-                        fill
-                        sizes="(max-width: 768px) 100vw, 50vw"
-                        className="object-cover transition-transform duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-ash-100/80 via-ash-100/20 to-transparent" />
-
-                      <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
-                        <h2 className="text-[clamp(1.75rem,3vw,2.5rem)] text-floral">
-                          {collection.title}
-                        </h2>
-                        <p className="ap-body mt-2 max-w-sm text-sm text-floral-700/85">
-                          {collection.tagline}
-                        </p>
-                      </div>
-                    </div>
-                  </Link>
-
-                  <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-                    <p className="ap-body max-w-md text-ink/65">{collection.description}</p>
-                    <span className="ap-eyebrow shrink-0 text-ink/40">
-                      {pluralize(collection.productSlugs.length, "piece")}
-                    </span>
-                  </div>
-
-                  {lead && (
+              <Reveal
+                key={collection.slug}
+                variant="up"
+                delay={Math.min(index * 50, 250)}
+              >
+                <article className="group/card relative flex flex-col">
+                  <div className="relative overflow-hidden rounded-lg bg-surface">
                     <Link
                       href={collection.href}
-                      className="ap-eyebrow mt-5 inline-flex items-center gap-2 text-burnt transition-opacity hover:opacity-70"
+                      className="block"
+                      tabIndex={-1}
+                      aria-hidden="true"
                     >
-                      Shop {collection.title}
-                      <ArrowRightIcon className="h-3.5 w-3.5" />
+                      <div className="relative aspect-[3/4] w-full">
+                        <Image
+                          src={slotUrl(collection.imageSlot, {
+                            width: 800,
+                            aspect: "portrait",
+                          })}
+                          alt={`${collection.title} — ${collection.tagline}`}
+                          fill
+                          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                          className="object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/card:scale-[1.04]"
+                        />
+                      </div>
                     </Link>
-                  )}
+
+                    {pieceCount > 0 && (
+                      <span className="ap-eyebrow pointer-events-none absolute left-3 top-3 bg-floral/95 px-2.5 py-1 text-ink/70">
+                        {pluralize(pieceCount, "piece")}
+                      </span>
+                    )}
+
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 translate-y-2 bg-gradient-to-t from-ash-100/75 to-transparent p-4 opacity-0 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/card:translate-y-0 group-hover/card:opacity-100">
+                      <span className="ap-eyebrow inline-flex items-center gap-2 text-floral">
+                        Shop the edit
+                        <ArrowRightIcon className="h-3 w-3" />
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex min-w-0 flex-1 flex-col pt-4">
+                    <h2 className="min-w-0 font-display text-[1.0625rem] leading-snug">
+                      <Link
+                        href={collection.href}
+                        className="transition-colors duration-300 group-hover/card:text-burnt"
+                      >
+                        {collection.title}
+                      </Link>
+                    </h2>
+                    <p className="mt-2 text-[0.875rem] leading-relaxed text-ink/60 line-clamp-2">
+                      {collection.tagline}
+                    </p>
+                  </div>
                 </article>
               </Reveal>
             );
           })}
         </div>
 
-        <Reveal variant="up" className="mt-20 flex flex-col items-center gap-5 border-t border-line pt-14 text-center">
+        <Reveal
+          variant="up"
+          className="mt-16 flex flex-col items-center gap-4 border-t border-line pt-12 text-center sm:mt-20"
+        >
           <p className="ap-body max-w-md text-ink/60">
             Not sure where to start? The bestsellers are the pieces our customers
             return to most.

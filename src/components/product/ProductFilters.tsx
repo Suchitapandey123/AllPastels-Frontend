@@ -5,7 +5,7 @@ import { CloseIcon } from "@/components/ui/icons";
 import { categories, moods } from "@/data/categories";
 import { collections } from "@/data/collections";
 import { PRICE_BOUNDS, PRICE_STEPS } from "@/lib/catalog";
-import { formatPrice } from "@/lib/utils";
+import { formatPrice, pluralize, cn } from "@/lib/utils";
 import { useProductFilters } from "@/components/product/useProductFilters";
 
 /**
@@ -18,9 +18,19 @@ import { useProductFilters } from "@/components/product/useProductFilters";
 interface ProductFiltersProps {
   className?: string;
   resultCount?: number;
+  /**
+   * `sidebar` keeps the persistent desktop sidebar + mobile sheet.
+   * `drawer` renders only a compact trigger that opens the sheet at every
+   * breakpoint — used by the editorial category layout.
+   */
+  mode?: "sidebar" | "drawer";
 }
 
-export function ProductFilters({ className, resultCount }: ProductFiltersProps) {
+export function ProductFilters({
+  className,
+  resultCount,
+  mode = "sidebar",
+}: ProductFiltersProps) {
   const {
     activeCategories,
     activeMoods,
@@ -34,25 +44,31 @@ export function ProductFilters({ className, resultCount }: ProductFiltersProps) 
   } = useProductFilters();
 
   const [open, setOpen] = useState(false);
+  const isDrawer = mode === "drawer";
 
-  const filters = (
-    <div className="flex flex-col gap-8">
-      <FilterGroup title="Category">
-        <ul className="flex flex-col gap-2.5">
-          {categories.map((category) => (
-            <li key={category.id}>
-              <CheckFilter
-                checked={activeCategories.includes(category.id)}
-                onChange={() => toggleParam("category", category.id)}
-                label={category.title}
-                count={category.productCount}
-              />
-            </li>
-          ))}
-        </ul>
-      </FilterGroup>
+  const filters = ({
+    compact = false,
+    includeCategory = true,
+  }: { compact?: boolean; includeCategory?: boolean } = {}) => (
+    <div className="flex flex-col">
+      {includeCategory && (
+        <FilterGroup title="Category" compact={compact}>
+          <ul className="flex flex-col gap-2.5">
+            {categories.map((category) => (
+              <li key={category.id}>
+                <CheckFilter
+                  checked={activeCategories.includes(category.id)}
+                  onChange={() => toggleParam("category", category.id)}
+                  label={category.title}
+                  count={category.productCount}
+                />
+              </li>
+            ))}
+          </ul>
+        </FilterGroup>
+      )}
 
-      <FilterGroup title="Shop by mood">
+      <FilterGroup title="Shop by mood" compact={compact}>
         <ul className="flex flex-wrap gap-2">
           {moods.map((mood) => {
             const active = activeMoods.includes(mood.id);
@@ -69,7 +85,7 @@ export function ProductFilters({ className, resultCount }: ProductFiltersProps) 
         </ul>
       </FilterGroup>
 
-      <FilterGroup title="Collection">
+      <FilterGroup title="Collection" compact={compact}>
         <ul className="flex flex-col gap-2.5">
           {collections.map((collection) => (
             <li key={collection.slug}>
@@ -84,23 +100,38 @@ export function ProductFilters({ className, resultCount }: ProductFiltersProps) 
         </ul>
       </FilterGroup>
 
-      <FilterGroup title="Price">
+      <FilterGroup title="Price" compact={compact}>
         <ul className="flex flex-wrap gap-2">
-          {PRICE_STEPS.map((step) => (
-            <li key={step}>
-              <ChipToggle
-                active={minPrice === String(step)}
-                onClick={() => setSingle("min", minPrice === String(step) ? null : String(step))}
-                label={`Under ${formatPrice(step)}`}
-              />
+          {PRICE_STEPS.map((step) => {
+            const active = maxPrice === String(step);
+            return (
+              <li key={step}>
+                <ChipToggle
+                  active={active}
+                  onClick={() => setSingle("max", active ? null : String(step))}
+                  label={`Under ${formatPrice(step)}`}
+                />
+              </li>
+            );
+          })}
+          {minPrice && (
+            <li>
+              <button
+                type="button"
+                onClick={() => setSingle("min", null)}
+                className="ap-eyebrow flex items-center gap-1.5 border border-burnt bg-burnt px-3 py-1.5 text-floral transition-colors hover:bg-burnt-600 hover:border-burnt-600"
+              >
+                From {formatPrice(Number(minPrice))}
+                <CloseIcon className="h-3 w-3" />
+              </button>
             </li>
-          ))}
-          {maxPrice && (
+          )}
+          {maxPrice && !(PRICE_STEPS as readonly number[]).includes(Number(maxPrice)) && (
             <li>
               <button
                 type="button"
                 onClick={() => setSingle("max", null)}
-                className="ap-eyebrow flex items-center gap-1.5 border border-ash-100 bg-ash-100 px-3.5 py-2 text-floral-900"
+                className="ap-eyebrow flex items-center gap-1.5 border border-burnt bg-burnt px-3 py-1.5 text-floral transition-colors hover:bg-burnt-600 hover:border-burnt-600"
               >
                 Up to {formatPrice(Number(maxPrice))}
                 <CloseIcon className="h-3 w-3" />
@@ -115,11 +146,149 @@ export function ProductFilters({ className, resultCount }: ProductFiltersProps) 
     </div>
   );
 
+  const sheet = open ? (
+    <div
+      className="fixed inset-0 z-[65]"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Filters"
+    >
+      <button
+        type="button"
+        className="absolute inset-0 h-full w-full bg-ash-100/40 backdrop-blur-sm"
+        onClick={() => setOpen(false)}
+        aria-label="Close filters"
+        tabIndex={-1}
+      />
+      <div className="ap-anim-rise absolute inset-x-0 bottom-0 max-h-[85vh] overflow-y-auto bg-floral">
+        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-line bg-floral px-5 py-4">
+          <h2 className="ap-eyebrow text-ink">Filter</h2>
+          <div className="flex items-center gap-4">
+            {activeCount > 0 && (
+              <button
+                type="button"
+                onClick={clearAll}
+                className="ap-eyebrow text-burnt transition-opacity hover:opacity-70"
+              >
+                Clear all
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              className="-mr-2 flex h-11 w-11 items-center justify-center text-ink"
+              aria-label="Close filters"
+            >
+              <CloseIcon className="h-6 w-6" />
+            </button>
+          </div>
+        </div>
+
+        <div className="px-5 py-2">{filters()}</div>
+
+        <div className="sticky bottom-0 border-t border-line bg-floral px-5 py-4">
+          <button
+            type="button"
+            onClick={() => setOpen(false)}
+            className="ap-eyebrow w-full bg-ash-100 py-4 text-floral transition-colors hover:bg-burnt"
+          >
+            Show {resultCount !== undefined ? pluralize(resultCount, "piece") : "results"}
+          </button>
+        </div>
+      </div>
+    </div>
+  ) : null;
+
+  if (isDrawer) {
+    return (
+      <div className={cn("relative", className)}>
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          aria-expanded={open}
+          aria-haspopup="dialog"
+          className="ap-eyebrow flex items-center gap-2 text-ink/60 transition-colors hover:text-ink"
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={1.4}
+            className="h-3.5 w-3.5"
+          >
+            <path d="M3 5h14M6 10h8M8 15h4" />
+          </svg>
+          Filter{activeCount > 0 ? ` (${activeCount})` : ""}
+        </button>
+
+        {open && (
+          <>
+            <button
+              type="button"
+              className="fixed inset-0 z-[60] cursor-default bg-ash-100/20 backdrop-blur-[2px]"
+              onClick={() => setOpen(false)}
+              aria-label="Close filters"
+              tabIndex={-1}
+            />
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-label="Filters"
+              className={cn(
+                "ap-anim-pop fixed left-0 right-0 top-24 z-[70] mx-auto w-[calc(100vw-2rem)] max-w-sm border border-line bg-floral",
+                "shadow-[0_24px_60px_-24px_rgba(31,42,36,0.4)]",
+                "sm:absolute sm:left-auto sm:right-0 sm:top-full sm:mt-2 sm:w-[21rem]",
+              )}
+            >
+              <div className="flex items-center justify-between border-b border-line px-4 py-3">
+                <h2 className="ap-eyebrow text-ink">Filter</h2>
+                <div className="flex items-center gap-3">
+                  {activeCount > 0 && (
+                    <button
+                      type="button"
+                      onClick={clearAll}
+                      className="ap-eyebrow text-burnt transition-opacity hover:opacity-70"
+                    >
+                      Clear all
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setOpen(false)}
+                    className="-mr-1 flex h-8 w-8 items-center justify-center text-ink/60 transition-colors hover:text-ink"
+                    aria-label="Close filters"
+                  >
+                    <CloseIcon className="h-4 w-4" />
+                  </button>
+                </div>
+              </div>
+
+              <div className="max-h-[62vh] overflow-y-auto px-4 py-1">
+                {filters({ compact: true, includeCategory: false })}
+              </div>
+
+              <div className="border-t border-line p-3">
+                <button
+                  type="button"
+                  onClick={() => setOpen(false)}
+                  className="ap-eyebrow w-full bg-ash-100 py-3 text-floral transition-colors hover:bg-burnt"
+                >
+                  Show {resultCount !== undefined ? pluralize(resultCount, "piece") : "results"}
+                </button>
+              </div>
+            </div>
+          </>
+        )}
+      </div>
+    );
+  }
+
   return (
     <div className={className}>
       {/* Desktop — persistent sidebar */}
       <div className="hidden lg:block">
-        <div className="mb-6 flex items-center justify-between border-b border-line pb-4">
+        <div className="mb-6 flex items-baseline justify-between border-b border-line pb-4">
           <h2 className="ap-eyebrow text-ink">Filter</h2>
           {activeCount > 0 && (
             <button
@@ -127,11 +296,11 @@ export function ProductFilters({ className, resultCount }: ProductFiltersProps) 
               onClick={clearAll}
               className="ap-eyebrow text-burnt transition-opacity hover:opacity-70"
             >
-              Clear ({activeCount})
+              Clear all
             </button>
           )}
         </div>
-        {filters}
+        {filters()}
       </div>
 
 
@@ -164,56 +333,32 @@ export function ProductFilters({ className, resultCount }: ProductFiltersProps) 
           )}
         </div>
 
-        {open && (
-          <div
-            className="fixed inset-0 z-[65]"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Filters"
-          >
-            <button
-              type="button"
-              className="absolute inset-0 h-full w-full bg-ash-100/50"
-              onClick={() => setOpen(false)}
-              aria-label="Close filters"
-              tabIndex={-1}
-            />
-            <div className="ap-anim-rise absolute inset-x-0 bottom-0 max-h-[85vh] overflow-y-auto bg-floral">
-              <div className="sticky top-0 z-10 flex items-center justify-between border-b border-line bg-floral px-5 py-4">
-                <h2 className="ap-eyebrow text-ink">Filter</h2>
-                <button
-                  type="button"
-                  onClick={() => setOpen(false)}
-                  className="-mr-2 flex h-11 w-11 items-center justify-center text-ink"
-                  aria-label="Close filters"
-                >
-                  <CloseIcon className="h-6 w-6" />
-                </button>
-              </div>
-
-              <div className="px-5 py-6">{filters}</div>
-
-              <div className="sticky bottom-0 border-t border-line bg-floral px-5 py-4">
-                <button
-                  type="button"
-                  onClick={() => setOpen(false)}
-                  className="ap-eyebrow w-full bg-ash-100 py-4 text-floral-900 transition-colors hover:bg-burnt"
-                >
-                  Show {resultCount !== undefined ? resultCount : "results"}
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
+        {sheet}
       </div>
     </div>
   );
 }
 
-function FilterGroup({ title, children }: { title: string; children: ReactNode }) {
+function FilterGroup({
+  title,
+  children,
+  compact = false,
+}: {
+  title: string;
+  children: ReactNode;
+  compact?: boolean;
+}) {
   return (
-    <div>
-      <h3 className="ap-eyebrow mb-4 text-ink/45">{title}</h3>
+    <div
+      className={cn(
+        "border-t border-line/70 first:border-t-0 first:pt-0 last:pb-0",
+        compact ? "py-4" : "py-6",
+      )}
+    >
+      <h3 className={cn("ap-eyebrow flex items-center gap-2 text-ink/45", compact ? "mb-3" : "mb-4")}>
+        <span aria-hidden="true" className="h-1 w-1 rounded-full bg-burnt/70" />
+        {title}
+      </h3>
       {children}
     </div>
   );
@@ -236,8 +381,8 @@ function ChipToggle({
       aria-pressed={active}
       className={
         active
-          ? "ap-eyebrow border border-ash-100 bg-ash-100 px-3.5 py-2 text-floral-900 transition-colors"
-          : "ap-eyebrow border border-line px-3.5 py-2 text-ink/70 transition-colors hover:border-ink"
+          ? "ap-eyebrow border border-ash-100 bg-ash-100 px-3 py-1.5 text-floral transition-colors"
+          : "ap-eyebrow border border-line px-3 py-1.5 text-ink/65 transition-colors hover:border-ash-100 hover:text-ink"
       }
     >
       {label}
@@ -267,8 +412,8 @@ function CheckFilter({
         aria-hidden="true"
         className={
           checked
-            ? "flex h-4 w-4 shrink-0 items-center justify-center border border-ash-100 bg-ash-100 text-floral-900"
-            : "flex h-4 w-4 shrink-0 items-center justify-center border border-line transition-colors group-hover:border-ink"
+            ? "flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-[2px] border border-burnt bg-burnt text-floral"
+            : "flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-[2px] border border-line transition-colors group-hover:border-burnt"
         }
       >
         {checked && (
@@ -286,13 +431,15 @@ function CheckFilter({
       <span
         className={
           checked
-            ? "flex-1 text-sm text-ink transition-colors"
-            : "flex-1 text-sm text-ink/65 transition-colors group-hover:text-ink"
+            ? "flex-1 text-[0.9rem] text-ink transition-colors"
+            : "flex-1 text-[0.9rem] text-ink/65 transition-colors group-hover:text-ink"
         }
       >
         {label}
       </span>
-      {count !== undefined && <span className="ap-eyebrow text-ink/35">{count}</span>}
+      {count !== undefined && (
+        <span className="ap-eyebrow tabular-nums text-ink/30">{count}</span>
+      )}
     </button>
   );
 }

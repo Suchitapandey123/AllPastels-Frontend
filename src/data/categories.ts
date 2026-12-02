@@ -7,7 +7,6 @@ export const navLinks: NavLink[] = [
   { label: "Men", href: "/men" },
   { label: "Kids", href: "/kids" },
   { label: "Collections", href: "/collections" },
-  { label: "Sale", href: "/sale" },
 ];
 
 /** Shop-by-category cards on the homepage. */
@@ -91,7 +90,7 @@ export const discoveries: Discovery[] = [
     id: "gifting",
     title: "Gifting",
     description: "Chosen with care, wrapped without extra charge.",
-    href: "/collections?collection=gifting-edit",
+    href: "/collections/gifting-edit",
     imageSlot: "discoveryGifting",
   },
   {

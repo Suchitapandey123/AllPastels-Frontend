@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useStore } from "@/components/store/StoreProvider";
-import { CheckIcon } from "@/components/ui/icons";
+import { ArrowUpRightIcon, CheckIcon } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 
 /**
@@ -18,11 +18,19 @@ interface QuickAddProps {
   productName: string;
   sizes: string[];
   className?: string;
+  /** `bar` = full-width dark bar, `text` = quiet inline link. */
+  variant?: "default" | "bar" | "text";
 }
 
 type QuickAddState = "idle" | "adding" | "added" | "error";
 
-export function QuickAdd({ productId, productName, sizes, className }: QuickAddProps) {
+export function QuickAdd({
+  productId,
+  productName,
+  sizes,
+  className,
+  variant = "default",
+}: QuickAddProps) {
   const { addToCart } = useStore();
   const [status, setStatus] = useState<QuickAddState>("idle");
   const [error, setError] = useState<string | null>(null);
@@ -64,6 +72,15 @@ export function QuickAdd({ productId, productName, sizes, className }: QuickAddP
           ? "Couldn't add"
           : "Quick add";
 
+  const tone =
+    status === "added"
+      ? "bg-ash-200 text-floral-900"
+      : status === "error"
+        ? "bg-burnt-900 text-burnt-200"
+        : "bg-ash-100 text-floral-900 hover:bg-burnt hover:shadow-[0_12px_28px_-12px_rgba(220,121,84,0.75)]";
+
+  const isText = variant === "text";
+
   return (
     <button
       type="button"
@@ -80,18 +97,40 @@ export function QuickAdd({ productId, productName, sizes, className }: QuickAddP
             : `Add ${productName} to bag`
       }
       className={cn(
-        "ap-eyebrow flex items-center justify-center gap-2 transition-all duration-500",
-        "px-4 py-2.5",
-        status === "added"
-          ? "bg-ash-200 text-floral-900"
-          : status === "error"
-            ? "bg-burnt-900 text-burnt-200"
-            : "bg-ash-100 text-floral-900 hover:bg-burnt",
+        "ap-eyebrow group/qa transition-all duration-500",
+        isText
+          ? "inline-flex items-center gap-1 text-ink/60 hover:text-burnt"
+          : cn(
+              variant === "bar"
+                ? "flex w-full items-center justify-between gap-2 px-4 py-3"
+                : "flex items-center justify-center gap-2 px-4 py-2.5",
+              tone,
+            ),
         "disabled:cursor-wait disabled:opacity-70",
         className,
       )}
     >
-      {status === "added" ? (
+      {isText ? (
+        <>
+          {status === "added" ? (
+            <>
+              <CheckIcon className="h-3 w-3" />
+              Added
+            </>
+          ) : (
+            label
+          )}
+          {status !== "added" && <ArrowUpRightIcon className="h-3 w-3 transition-transform duration-300 group-hover/qa:-translate-y-0.5 group-hover/qa:translate-x-0.5" />}
+        </>
+      ) : variant === "bar" ? (
+        <>
+          <span className="flex items-center gap-2">
+            {status === "added" && <CheckIcon className="h-3.5 w-3.5" />}
+            {label}
+          </span>
+          {status !== "added" && <ArrowUpRightIcon className="h-3.5 w-3.5 transition-transform duration-300 group-hover/qa:-translate-y-0.5 group-hover/qa:translate-x-0.5" />}
+        </>
+      ) : status === "added" ? (
         <>
           <CheckIcon className="h-3.5 w-3.5" />
           Added

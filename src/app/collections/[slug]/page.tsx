@@ -6,8 +6,9 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { collections } from "@/data/collections";
-import { loadProducts, getProductBySlug } from "@/lib/catalog";
+import { loadProducts, getProductsForCollection } from "@/lib/catalog";
 import { slotUrl } from "@/lib/images";
+import { pageMetadata } from "@/lib/seo";
 import { pluralize } from "@/lib/utils";
 
 interface CollectionPageProps {
@@ -22,12 +23,15 @@ export async function generateMetadata({ params }: CollectionPageProps): Promise
   const { slug } = await params;
   const collection = collections.find((entry) => entry.slug === slug);
 
-  if (!collection) return { title: "Collection not found" };
+  if (!collection) {
+    return { title: "Collection not found", robots: { index: false, follow: true } };
+  }
 
-  return {
+  return pageMetadata({
     title: collection.title,
     description: `${collection.tagline} — ${collection.description}`,
-  };
+    path: `/collections/${collection.slug}`,
+  });
 }
 
 export default async function CollectionPage({ params }: CollectionPageProps) {
@@ -37,11 +41,7 @@ export default async function CollectionPage({ params }: CollectionPageProps) {
   if (!collection) notFound();
 
   const result = await loadProducts();
-  const products = result.ok
-    ? collection.productSlugs
-        .map((productSlug) => getProductBySlug(result.products, productSlug))
-        .filter((product): product is NonNullable<typeof product> => product !== undefined)
-    : [];
+  const products = result.ok ? getProductsForCollection(result.products, collection) : [];
 
   return (
     <>
@@ -86,7 +86,12 @@ export default async function CollectionPage({ params }: CollectionPageProps) {
       {/* Pieces */}
       <Section space="default" tone="canvas" className="scroll-mt-24" id="pieces">
         <h2 className="sr-only">Pieces in {collection.title}</h2>
-        <ProductGrid products={products} showQuickAdd showRating />
+        <ProductGrid
+          products={products}
+          showQuickAdd
+          showRating
+          emptyMessage="This edit is being restocked. Explore all collections in the meantime."
+        />
       </Section>
 
       {/* Continue shopping */}

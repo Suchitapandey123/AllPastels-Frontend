@@ -13,6 +13,8 @@ export interface ApiProduct {
   description: string;
   price: number;
   category: string;
+  /** Collection slugs this product belongs to, when provided by the API. */
+  collections?: string[];
   images: string[];
   stock: number;
   sizes: string[];

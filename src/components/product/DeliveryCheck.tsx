@@ -56,10 +56,10 @@ export function DeliveryCheck({ product }: { product: Product }) {
   };
 
   return (
-    <div className="mt-10">
+    <div className="mt-7">
       <h3 className="ap-eyebrow text-ink/45">Delivery</h3>
 
-      <form onSubmit={handleSubmit} noValidate className="mt-4">
+      <form onSubmit={handleSubmit} noValidate className="mt-3">
         <label htmlFor="ap-pincode" className="ap-body text-sm text-ink/70">
           Check delivery to your PIN code
         </label>

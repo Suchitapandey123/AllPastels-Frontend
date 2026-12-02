@@ -94,6 +94,14 @@ export function ArrowRightIcon(props: IconProps) {
   );
 }
 
+export function ArrowUpRightIcon(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <path d="M7 17L17 7M9 7h8v8" />
+    </Svg>
+  );
+}
+
 export function ChevronDownIcon(props: IconProps) {
   return (
     <Svg {...props}>
@@ -254,6 +262,27 @@ export function SettingsIcon(props: IconProps) {
       <path d="M4 8.5h8M17.5 8.5H20M4 15.5h2.5M12 15.5h8" />
       <circle cx="14.75" cy="8.5" r="2.25" />
       <circle cx="9.25" cy="15.5" r="2.25" />
+    </Svg>
+  );
+}
+
+/** Eye — reveal password toggle. */
+export function EyeIcon(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z" />
+      <circle cx="12" cy="12" r="2.5" />
+    </Svg>
+  );
+}
+
+/** Crossed eye — hide password toggle. */
+export function EyeOffIcon(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <path d="M3.5 3.5l17 17" />
+      <path d="M10.5 6.2A9.7 9.7 0 0 1 12 6c6 0 9.5 6 9.5 6a16.8 16.8 0 0 1-3.3 4.2" />
+      <path d="M6.6 6.6C4 8.5 2.5 12 2.5 12s3.5 6 9.5 6c1.6 0 3-.4 4.2-1" />
     </Svg>
   );
 }

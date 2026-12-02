@@ -1,4 +1,5 @@
-import { ProductListing } from "@/components/shop/ProductListing";
+import { CategoryListing } from "@/components/shop/CategoryListing";
+import { categories } from "@/data/categories";
 import { loadProducts, queryProducts } from "@/lib/catalog";
 import { buildFilterState } from "@/lib/search-params";
 import type { CategoryId } from "@/lib/types";
@@ -35,13 +36,28 @@ export function createCategoryPage(category: CategoryId) {
       buildFilterState(params, { categories: [category] }),
     );
 
+    const copy = CATEGORY_COPY[category];
+    const imageSlot =
+      categories.find((entry) => entry.id === category)?.imageSlot ??
+      "categoryWomen";
+    const basePath = `/${category}`;
+    const activeSearch =
+      (Array.isArray(params.q) ? params.q[0] : params.q) ?? undefined;
+    const activeSort =
+      (Array.isArray(params.sort) ? params.sort[0] : params.sort) ?? undefined;
+
     return (
-      <ProductListing
+      <CategoryListing
+        title={copy.title}
+        collectionTitle={copy.collectionTitle}
+        heroEyebrow={copy.heroEyebrow}
+        heroSubtitle={copy.heroSubtitle}
+        imageSlot={imageSlot}
         products={products}
-        eyebrow={category}
-        title={CATEGORY_COPY[category].title}
-        description={CATEGORY_COPY[category].description}
-        emptyMessage={`No ${CATEGORY_COPY[category].title.toLowerCase()} pieces match those filters. Try widening your selection.`}
+        basePath={basePath}
+        activeSearch={activeSearch}
+        activeSort={activeSort}
+        emptyMessage={`No ${copy.title.toLowerCase()} pieces match those filters. Try widening your selection.`}
       />
     );
   };
@@ -49,26 +65,35 @@ export function createCategoryPage(category: CategoryId) {
 
 const CATEGORY_COPY: Record<
   CategoryId,
-  { title: string; description: string }
+  {
+    title: string;
+    collectionTitle: string;
+    heroEyebrow: string;
+    heroSubtitle: string;
+  }
 > = {
   women: {
     title: "Women",
-    description:
-      "Fluid dresses, soft tailoring and layers cut from natural fabrics — designed to be worn from a Monday morning to a late evening.",
+    collectionTitle: "Women's collection",
+    heroEyebrow: "AllPastels / The Women's Department",
+    heroSubtitle: "Everyday pieces. Better by design.",
   },
   men: {
     title: "Men",
-    description:
-      "Considered essentials in cotton, linen and merino. Shirts that press well without ironing, and knitwear that keeps its shape.",
+    collectionTitle: "Men's collection",
+    heroEyebrow: "AllPastels / The Men's Department",
+    heroSubtitle: "Everyday pieces. Better by design.",
   },
   kids: {
     title: "Kids",
-    description:
-      "The same natural fabrics and considered fits as the rest of the range, made in small sizes for very active people.",
+    collectionTitle: "Kids' collection",
+    heroEyebrow: "AllPastels / Kids",
+    heroSubtitle: "Play-ready pieces. Better by design.",
   },
   accessories: {
     title: "Accessories",
-    description:
-      "The finishing details — bags, silk, jewellery and footwear chosen to sit alongside everything else we make.",
+    collectionTitle: "The accessories edit",
+    heroEyebrow: "AllPastels / Accessories",
+    heroSubtitle: "The details that finish the look.",
   },
 };

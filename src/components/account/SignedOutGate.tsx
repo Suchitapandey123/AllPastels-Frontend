@@ -1,20 +1,16 @@
+import Image from "next/image";
 import { Button } from "@/components/ui/Button";
-import { Container } from "@/components/ui/Container";
-import { SITE } from "@/data/site";
+import { slotUrl } from "@/lib/images";
 
 /**
  * SignedOutGate — what /account shows without a session.
  *
- * A two-column editorial spread rather than a decorated card. The masthead
- * rule anchors the section to the same baseline grid as the signed-in
- * header; the left column carries the statement and the two routes out
- * (sign in, create account), while the right column — divided by a single
- * hairline — holds a quiet numbered index of what membership keeps for you.
- *
- * The hierarchy comes from type, whitespace and the border system the rest
- * of the site already speaks, so there are no motifs, arches or floating
- * shapes to keep in sync — and the composition simply collapses to one
- * readable column on phones, statement first.
+ * A full-bleed editorial spread: the message occupies the left 45% on a
+ * warm cream canvas, while a tall fashion photograph holds the right 55%.
+ * The same small uppercase label, oversized serif headline and two routes
+ * out (sign in, create account) lead at every width; the membership index
+ * sits quietly beneath the copy rather than in a competing card. On phones
+ * the image follows the statement, so the actions stay the first read.
  */
 
 const PERKS = [
@@ -34,33 +30,35 @@ const PERKS = [
 
 export function SignedOutGate() {
   return (
-    <section className="bg-floral">
-      <Container className="pb-16 pt-10 sm:pb-20 sm:pt-12 lg:pb-24 lg:pt-14">
-        {/* Masthead — label left, house line right, closed by a hairline. */}
-        <div className="ap-anim-fade flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-line pb-5">
-          <p className="ap-eyebrow flex items-center gap-3 text-burnt">
-            <span aria-hidden="true" className="h-px w-6 bg-burnt/50" />
-            AllPastels Members
-          </p>
-          <p className="ap-eyebrow hidden text-ink/40 sm:block">{SITE.tagline}</p>
-        </div>
+    <section className="bg-cream">
+      <div className="grid lg:min-h-[calc(100vh-9rem)] lg:grid-cols-[45%_55%]">
+        {/* Left: statement + routes out */}
+        <div className="flex flex-col justify-center px-6 py-14 sm:px-12 lg:px-14 lg:py-16 xl:px-20">
+          <div className="ap-anim-rise mx-auto w-full max-w-xl">
+            <p className="ap-eyebrow flex items-center gap-3 text-burnt">
+              <span aria-hidden="true" className="h-px w-6 bg-burnt/50" />
+              AllPastels Members
+            </p>
 
-        <div className="mt-10 grid gap-12 sm:mt-14 lg:mt-16 lg:grid-cols-12 lg:gap-x-0">
-          {/* Statement — leads at every width, so the headline is the first read. */}
-          <div className="ap-anim-rise lg:col-span-7 lg:pr-14">
-            <h1 className="text-[clamp(2.5rem,6vw,4.25rem)] leading-[1.02] tracking-[-0.03em]">
+            <h1 className="mt-5 text-[clamp(2.6rem,5vw,4.4rem)] leading-[1.02] tracking-[-0.03em] text-ink">
               Your account,
-              <br className="hidden sm:block" />{" "}
-              <em className="font-light italic text-burnt">waiting for you</em>.
+              <br />
+              <em className="font-light italic text-burnt">waiting for you.</em>
             </h1>
 
-            <p className="ap-body mt-6 max-w-xl text-ink/65 sm:mt-7">
-              Orders, addresses and the pieces you have saved — all waiting where
-              you left them.
+            <p className="ap-body mt-6 max-w-md text-ink/65">
+              Orders, addresses and the pieces you have saved — all waiting
+              where you left them.
             </p>
 
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <Button href="/login" variant="primary" size="lg" withArrow>
+              <Button
+                href="/login"
+                variant="primary"
+                size="lg"
+                withArrow
+                className="border-burnt bg-burnt text-floral-900 hover:border-burnt-400 hover:bg-burnt-400"
+              >
                 Sign in
               </Button>
               <Button href="/signup" variant="outline" size="lg" withArrow>
@@ -68,38 +66,62 @@ export function SignedOutGate() {
               </Button>
             </div>
 
-            <p className="ap-body mt-5 max-w-md text-sm text-ink/50">
-              Ten seconds to open — and everything is right here when you come
-              back.
-            </p>
-          </div>
-
-          {/* Index — what an account quietly keeps hold of. */}
-          <div
-            className="ap-anim-rise lg:col-span-5 lg:border-l lg:border-line lg:pl-14"
-            style={{ animationDelay: "140ms" }}
-          >
-            <h2 className="ap-eyebrow text-ink/45">What membership holds</h2>
-
-            <ul className="mt-6 border-t border-line">
-              {PERKS.map((perk, index) => (
-                <li
-                  key={perk.title}
-                  className="group flex items-baseline gap-5 border-b border-line py-5 transition-colors duration-300 hover:bg-surface"
-                >
-                  <span className="ap-eyebrow shrink-0 text-burnt/60 transition-colors duration-300 group-hover:text-burnt">
-                    0{index + 1}
-                  </span>
-                  <div className="min-w-0">
-                    <p className="font-display text-lg leading-snug">{perk.title}</p>
-                    <p className="ap-body mt-1 text-sm text-ink/60">{perk.detail}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
+            <div className="mt-12 border-t border-line pt-6">
+              <p className="ap-eyebrow text-ink/45">What membership holds</p>
+              <ul className="mt-4">
+                {PERKS.map((perk, index) => (
+                  <li
+                    key={perk.title}
+                    className="flex items-baseline gap-5 border-b border-line py-4 last:border-b-0"
+                  >
+                    <span className="ap-eyebrow shrink-0 text-burnt/60">
+                      0{index + 1}
+                    </span>
+                    <div className="min-w-0">
+                      <p className="font-display text-lg leading-snug text-ink">
+                        {perk.title}
+                      </p>
+                      <p className="ap-body mt-0.5 text-xs text-ink/60">
+                        {perk.detail}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
-      </Container>
+
+        {/* Right: tall editorial fashion image */}
+        <div className="relative min-h-[440px] overflow-hidden bg-ash-900 lg:min-h-full">
+          <Image
+            src={slotUrl("campaign", { width: 1400, aspect: "portrait" })}
+            alt="AllPastels campaign — considered pieces styled for everyday"
+            fill
+            priority
+            sizes="(max-width: 1024px) 100vw, 55vw"
+            className="object-cover object-center"
+          />
+
+          {/* House wordmark — the brand marker on the campaign frame. */}
+          <div className="ap-anim-fade absolute left-6 top-6 border border-line bg-cream px-3 py-2.5 sm:left-8 sm:top-8">
+            <Image
+              src="/allpastels-logo.svg"
+              alt="AllPastels"
+              width={148}
+              height={26}
+              className="h-auto w-[148px]"
+            />
+          </div>
+
+          <div className="ap-anim-rise absolute inset-x-0 bottom-0 bg-ink/75 px-8 py-5 sm:px-10">
+            <p className="ap-eyebrow text-floral/70">AllPastels — Everyday, elevated.</p>
+            <p className="font-display mt-1 text-lg text-floral sm:text-xl">
+              Considered pieces, worn your way.
+            </p>
+          </div>
+        </div>
+      </div>
     </section>
   );
 }

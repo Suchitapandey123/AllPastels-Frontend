@@ -111,6 +111,47 @@ export function getProductsByCollection(items: Product[], collectionSlug: string
   return items.filter((product) => product.collections.includes(collectionSlug));
 }
 
+/**
+ * Resolves a collection's pieces against the current catalogue.
+ *
+ * A collection can define its edit either by an explicit `productSlugs` list
+ * (the editorial order used by the seed data) or by products that carry the
+ * collection slug in `product.collections` (the API-driven path). Both are
+ * supported so the page keeps working as product data moves to the backend;
+ * explicit slugs win, and tagged products are appended without duplicates.
+ */
+export function getProductsForCollection(
+  items: Product[],
+  collection: { slug: string; productSlugs: string[] },
+): Product[] {
+  const bySlug = new Map<string, Product>();
+  const byId = new Map<string, Product>();
+  for (const product of items) {
+    bySlug.set(product.slug, product);
+    byId.set(product.id, product);
+  }
+
+  const seen = new Set<string>();
+  const ordered: Product[] = [];
+
+  for (const slug of collection.productSlugs) {
+    const product = bySlug.get(slug) ?? byId.get(slug);
+    if (product && !seen.has(product.id)) {
+      ordered.push(product);
+      seen.add(product.id);
+    }
+  }
+
+  for (const product of items) {
+    if (!seen.has(product.id) && product.collections.includes(collection.slug)) {
+      ordered.push(product);
+      seen.add(product.id);
+    }
+  }
+
+  return ordered;
+}
+
 export function getProductsByMood(items: Product[], mood: string): Product[] {
   return items.filter((product) => product.moods.includes(mood as never));
 }

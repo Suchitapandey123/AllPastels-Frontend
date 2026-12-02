@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 interface SectionHeadingProps {
   /** Small uppercase label above the title. */
   eyebrow?: string;
-  title: string;
+  title: React.ReactNode;
   description?: string;
   align?: "left" | "center";
   /** Overrides for use on dark or brand-coloured panels. */
@@ -65,7 +65,7 @@ export function SectionHeading({
 
         <Heading
           className={cn(
-            "text-[clamp(2rem,4.5vw,3.5rem)]",
+            "text-[clamp(1.9rem,4vw,3.25rem)]",
             tone === "inverted" ? "text-ash-100" : "text-ink",
           )}
         >

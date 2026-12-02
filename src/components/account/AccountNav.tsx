@@ -75,7 +75,7 @@ function NavIcon({
           ? cn(
               "h-9 w-9 border",
               isActive
-                ? "border-burnt bg-floral text-burnt"
+                ? "border-ink bg-ink text-floral-900"
                 : "border-line bg-floral text-ash-300 group-hover:border-ash-400 group-hover:text-ink",
             )
           : cn("h-7 w-7", isActive ? "text-burnt" : "text-ash-300"),
@@ -93,8 +93,8 @@ function NavIcon({
 export function AccountSidebar({ items, active, onSelect }: NavProps) {
   return (
     <aside className="hidden self-start lg:sticky lg:top-28 lg:block">
-      <nav aria-label="Account sections" className="border border-line bg-floral">
-        <p className="ap-eyebrow px-6 pb-5 pt-6 text-ink/40">Menu</p>
+      <nav aria-label="Account sections" className="border border-line bg-floral shadow-[0_18px_48px_-32px_rgba(41,48,29,0.45)]">
+        <p className="ap-eyebrow px-6 pb-5 pt-6 text-ink/45">Your menu</p>
 
         <ul className="border-t border-line">
           {items.map((item) => {
@@ -122,7 +122,7 @@ export function AccountSidebar({ items, active, onSelect }: NavProps) {
 
                   <span
                     className={cn(
-                      "ap-eyebrow",
+                      "ap-eyebrow tracking-[0.16em]",
                       isActive ? "text-ink" : "text-ink/65 group-hover:text-ink",
                     )}
                   >

@@ -56,9 +56,9 @@ function QuickAction({
   return (
     <Link
       href={href}
-      className="group flex items-center gap-4 border border-line bg-surface/50 px-5 py-4 transition-colors duration-300 hover:border-ash-400 hover:bg-floral"
+      className="group flex items-center gap-4 border border-line bg-surface/50 px-5 py-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-ink/40 hover:bg-floral"
     >
-      <span className="grid h-10 w-10 shrink-0 place-items-center border border-line bg-floral text-ash-300 transition-colors duration-300 group-hover:border-burnt group-hover:text-burnt">
+      <span className="grid h-10 w-10 shrink-0 place-items-center border border-line bg-floral text-ash-300 transition-colors duration-300 group-hover:border-ink group-hover:bg-ink group-hover:text-floral-900">
         <Icon className="h-5 w-5" />
       </span>
       <span className="min-w-0 flex-1">

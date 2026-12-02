@@ -16,9 +16,9 @@ import { slotUrl } from "@/lib/images";
  * category-first shopping behaviour of modern commerce homepages, without
  * turning the hero into a banner grid.
  *
- * Soft pastel auras (Cotton Rose / Powder Blush / Ash Grey) sit behind the
- * content so the band feels warm and playful before a single product is shown.
- * The primary photograph is the LCP element and is preloaded.
+ * The band stays deliberately quiet — type and photography carry it, with no
+ * decorative layers competing for attention. The primary photograph is the
+ * LCP element and is preloaded.
  *
  * Service promises (shipping, returns, fabrics) live in the footer rather than
  * here, so the hero stays uncluttered and nothing is stated twice on the page.
@@ -27,32 +27,18 @@ import { slotUrl } from "@/lib/images";
 export function Hero() {
   return (
     <section className="relative isolate overflow-hidden bg-floral" aria-labelledby="hero-heading">
-      {/* Pastel aura — soft tonal depth, never a gradient over the photography. */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-32 top-0 h-80 w-80 rounded-full bg-cotton-700/60 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-24 top-24 h-96 w-96 rounded-full bg-ash-800/70 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-1/4 h-72 w-72 rounded-full bg-powder-800/50 blur-3xl"
-      />
-
-      <Container className="relative py-12 sm:py-16 lg:py-20">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
+      <Container className="relative py-8 sm:py-10 lg:py-12">
+        <div className="grid items-center gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-14">
           {/* Copy */}
           <div className="lg:col-span-5">
-            <p className="ap-anim-fade mb-5 flex items-center gap-3 text-burnt">
+            <p className="ap-anim-fade ap-eyebrow mb-4 flex items-center gap-3 text-burnt">
               <span aria-hidden="true" className="h-px w-8 bg-burnt/50" />
               Autumn / Winter Edit
             </p>
 
             <h1
               id="hero-heading"
-              className="ap-anim-rise text-[clamp(2.75rem,6vw,5rem)] leading-[0.95] tracking-[-0.03em] text-ink"
+              className="ap-anim-rise text-[clamp(2.5rem,5vw,4.5rem)] leading-[0.98] tracking-[-0.03em] text-ink"
               style={{ animationDelay: "120ms" }}
             >
               Every day,
@@ -61,7 +47,7 @@ export function Hero() {
             </h1>
 
             <p
-              className="ap-anim-rise ap-body mt-6 max-w-md text-ink/70"
+              className="ap-anim-rise ap-body mt-5 max-w-[34ch] text-ink/70"
               style={{ animationDelay: "320ms" }}
             >
               Thoughtfully designed pieces for everyday style, occasions and everything in
@@ -69,15 +55,19 @@ export function Hero() {
             </p>
 
             <div
-              className="ap-anim-rise mt-9 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4"
+              className="ap-anim-rise mt-7 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-7"
               style={{ animationDelay: "480ms" }}
             >
               <Button href="/new-arrivals" variant="primary" size="lg" withArrow>
                 Shop new
               </Button>
-              <Button href="/collections" variant="outline" size="lg" withArrow>
+              <Link
+                href="/collections"
+                className="group inline-flex items-center gap-2 text-[0.7rem] font-medium uppercase tracking-[0.18em] text-ink transition-colors duration-300 hover:text-burnt"
+              >
                 Explore collections
-              </Button>
+                <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+              </Link>
             </div>
           </div>
 
@@ -86,16 +76,17 @@ export function Hero() {
             <Reveal variant="clip" duration={1200}>
               <div className="relative">
                 <ParallaxImage
-                  src={slotUrl("hero", { width: 1800, aspect: "landscape" })}
-                  alt="A model wearing the new AllPastels season in soft natural light"
-                  aspect="landscape"
-                  strength={26}
+                  src={slotUrl("hero", { width: 2000, aspect: "wide" })}
+                  alt="A rail of AllPastels pieces photographed in soft natural light"
+                  aspect="wide"
+                  strength={20}
                   sizes="(max-width: 1024px) 100vw, 58vw"
+                  className="rounded-lg"
                   preload
                 />
 
                 {/* Round badge — nods to the category-first behaviour of modern commerce homepages. */}
-                <div className="absolute -right-3 -top-3 grid h-20 w-20 rotate-6 place-items-center rounded-full bg-burnt text-center leading-tight text-floral-900 shadow-lg sm:h-24 sm:w-24">
+                <div className="absolute right-3 top-3 grid h-16 w-16 place-items-center rounded-full bg-burnt text-center leading-tight text-floral-900 shadow-sm sm:right-4 sm:top-4 sm:h-20 sm:w-20">
                   <span className="ap-eyebrow">
                     New
                     <br />
@@ -106,13 +97,13 @@ export function Hero() {
                 {/* Floating caption card — the merchandising cue from the hero banner. */}
                 <Link
                   href="/new-arrivals"
-                  className="group absolute bottom-4 left-4 flex items-center gap-4 rounded-2xl bg-floral/95 px-4 py-3 shadow-md backdrop-blur-sm transition-colors duration-500 hover:bg-floral sm:bottom-5 sm:left-5 sm:px-5 sm:py-4"
+                  className="group absolute bottom-4 left-4 flex max-w-[calc(100%-2rem)] items-center gap-3 rounded-lg bg-floral/95 px-4 py-3 shadow-sm ring-1 ring-ink/5 backdrop-blur-sm transition-colors duration-500 hover:bg-floral sm:bottom-5 sm:left-5 sm:gap-4 sm:px-5 sm:py-3.5"
                 >
-                  <span>
+                  <span className="min-w-0">
                     <span className="ap-eyebrow block text-ink/50">Comfy jogger sets</span>
                     <span className="mt-1 block text-sm text-ink">350+ styles</span>
                   </span>
-                  <ArrowRightIcon className="h-4 w-4 text-burnt transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1" />
+                  <ArrowRightIcon className="h-4 w-4 shrink-0 text-burnt transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1" />
                 </Link>
               </div>
             </Reveal>

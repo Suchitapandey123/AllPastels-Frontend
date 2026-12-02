@@ -38,7 +38,10 @@ export function AccountPanel({
     <section
       id={id}
       aria-labelledby={titleId}
-      className={cn("border border-line bg-floral", className)}
+      className={cn(
+        "border border-line bg-floral shadow-[0_24px_64px_-48px_rgba(41,48,29,0.5)]",
+        className,
+      )}
     >
       <header className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4 border-b border-line px-5 py-5 sm:px-7 sm:py-6">
         <div className="min-w-0">
@@ -83,7 +86,7 @@ interface AccountCardProps {
 
 export function AccountCard({ header, footer, children, flush, className }: AccountCardProps) {
   return (
-    <div className={cn("flex flex-col border border-line bg-surface/50", className)}>
+    <div className={cn("flex flex-col border border-line bg-surface/60", className)}>
       {header && (
         <div className="border-b border-line px-5 py-4">{header}</div>
       )}

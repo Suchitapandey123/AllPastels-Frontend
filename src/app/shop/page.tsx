@@ -1,13 +1,14 @@
-import type { Metadata } from "next";
 import { ProductListing } from "@/components/shop/ProductListing";
 import { loadProducts, queryProducts } from "@/lib/catalog";
+import { pageMetadata } from "@/lib/seo";
 import { buildFilterState } from "@/lib/search-params";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Shop All",
   description:
     "Browse the complete AllPastels collection — women, men, kids and accessories, filterable by category, mood, collection and price.",
-};
+  path: "/shop",
+});
 
 export default async function ShopPage({
   searchParams,

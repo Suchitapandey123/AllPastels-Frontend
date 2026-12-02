@@ -45,12 +45,12 @@ export function NewInCollage() {
         />
       </Reveal>
 
-      <div className="mt-12 grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4 lg:gap-6">
+      <div className="mt-10 grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4 lg:gap-6">
         {tiles.map((collection, index) => (
           <Reveal key={collection.slug} variant="up" delay={index * 90}>
             <Link
               href={collection.href}
-              className="group relative block overflow-hidden rounded-2xl bg-ash-800 focus-visible:outline-offset-4"
+              className="group relative block overflow-hidden rounded-lg bg-ash-800 focus-visible:outline-offset-4"
             >
               <div className="relative aspect-[3/4] w-full">
                 <Image

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { AuthShell } from "@/components/auth/AuthShell";
+import Image from "next/image";
 import { SignUpForm } from "@/components/auth/SignUpForm";
+import { slotUrl } from "@/lib/images";
 
 export const metadata: Metadata = {
   title: "Create Account",
@@ -9,48 +10,53 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
 };
 
-const STEPS = [
-  {
-    number: "01",
-    title: "Save what you love",
-    detail: "A wishlist that follows you across devices, kept in sync with your bag.",
-  },
-  {
-    number: "02",
-    title: "First look at small runs",
-    detail: "We make in limited quantities — members see new pieces before the drop.",
-  },
-  {
-    number: "03",
-    title: "A little something extra",
-    detail: "Member-only offers, starting with 10% off your first order.",
-  },
-];
-
 export default function SignUpPage() {
   return (
-    <AuthShell
-      eyebrow="Join AllPastels"
-      title={
-        <>
-          Make yourself <em className="font-light italic text-burnt">at home</em>.
-        </>
-      }
-      subtitle="One account for orders, wishlists and every saved address."
-      story={{
-        headline: (
-          <>
+    <section className="grid bg-floral lg:grid-cols-2">
+      {/* Left: Full-bleed editorial portrait */}
+      <div className="relative flex min-h-[460px] flex-col justify-end overflow-hidden bg-ash-100 lg:min-h-[calc(100vh-9rem)]">
+        <Image
+          src={slotUrl("signupEditorial", { width: 1400, aspect: "editorial" })}
+          alt="AllPastels small-run collection in soft natural light"
+          fill
+          priority
+          sizes="(max-width: 1024px) 100vw, 50vw"
+          className="object-cover object-center"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/25 to-ink/10"
+        />
+
+        <div className="ap-anim-rise relative z-10 p-8 sm:p-12 lg:p-14 xl:p-16">
+          <p className="ap-eyebrow text-floral/80">Join the house</p>
+          <h2 className="font-display mt-3 text-[clamp(2.35rem,4.2vw,3.75rem)] leading-[1.03] tracking-[-0.02em] text-floral">
             Made less.
             <br />
             <em className="font-light italic text-burnt-600">Loved longer.</em>
-          </>
-        ),
-        body:
-          "An account takes ten seconds and pays you back every time you check out, track a parcel or come back for the piece you bookmarked.",
-      }}
-      steps={STEPS}
-    >
-      <SignUpForm />
-    </AuthShell>
+          </h2>
+          <p className="mt-4 max-w-sm text-sm text-floral/80">
+            First look at small-run drops, saved wishlists, and one-step checkout.
+          </p>
+        </div>
+      </div>
+
+      {/* Right: Clean registration panel */}
+      <div className="flex items-center bg-floral px-6 py-14 sm:px-12 lg:px-14 xl:px-20">
+        <div className="ap-anim-rise mx-auto w-full max-w-[400px]">
+          <p className="ap-eyebrow text-burnt">New membership</p>
+          <h1 className="mt-2.5 text-[clamp(2.15rem,3.5vw,2.85rem)] leading-[1.05] tracking-[-0.025em] text-ink">
+            Make yourself <em className="font-light italic text-burnt">at home.</em>
+          </h1>
+          <p className="ap-body mt-2.5 text-sm text-ink/60">
+            One account for orders, wishlists and every saved address.
+          </p>
+
+          <div className="mt-7">
+            <SignUpForm />
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }

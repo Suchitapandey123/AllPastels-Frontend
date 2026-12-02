@@ -3,7 +3,7 @@ import { StaggerGrid } from "@/components/animations/StaggerGrid";
 import { ProductCard } from "@/components/product/ProductCard";
 import { Button } from "@/components/ui/Button";
 import type { Product } from "@/lib/types";
-import { pluralize } from "@/lib/utils";
+import { cn, pluralize } from "@/lib/utils";
 
 /**
  * ProductGrid — responsive product layout.
@@ -28,6 +28,14 @@ interface ProductGridProps {
   className?: string;
   /** Optional card footer content, such as wishlist actions. */
   renderActions?: (product: Product) => ReactNode;
+  /** Maximum columns on desktop. `2` and `3` give larger, editorial cards. */
+  columns?: 2 | 3 | 4;
+  /** Card style passed through to each ProductCard. */
+  variant?: "default" | "editorial";
+  /** Applies an 8px radius to each card and its image. */
+  rounded?: boolean;
+  /** Shows the category label above each product title. */
+  showCategory?: boolean;
 }
 
 export function ProductGrid({
@@ -39,6 +47,10 @@ export function ProductGrid({
   preloadFirstRow = false,
   className,
   renderActions,
+  columns = 4,
+  variant = "default",
+  rounded = false,
+  showCategory = true,
 }: ProductGridProps) {
   if (products.length === 0) {
     return (
@@ -62,7 +74,12 @@ export function ProductGrid({
       <StaggerGrid
         step={80}
         maxDelay={640}
-        className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 sm:gap-y-12 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-8"
+        className={cn(
+          "grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 sm:gap-y-12 lg:gap-x-8",
+          columns === 4 && "md:grid-cols-3 lg:grid-cols-4",
+          columns === 3 && "md:grid-cols-3",
+          columns === 2 && "md:grid-cols-2",
+        )}
       >
         {products.map((product, index) => (
           <ProductCard
@@ -70,6 +87,9 @@ export function ProductGrid({
             product={product}
             showRating={showRating}
             showQuickAdd={showQuickAdd}
+            variant={variant}
+            rounded={rounded}
+            showCategory={showCategory}
             preload={preloadFirstRow && index < 4}
             footer={renderActions?.(product)}
           />

@@ -38,7 +38,7 @@ export function toProduct(api: ApiProduct): Product {
     isNew: isNew(api.createdAt),
     isBestseller: false,
     moods: [],
-    collections: [],
+    collections: api.collections ?? [],
     stock: api.stock,
     metaTitle: api.metaTitle.trim() || undefined,
     metaDescription: api.metaDescription.trim() || undefined,

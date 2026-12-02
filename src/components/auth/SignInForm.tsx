@@ -3,11 +3,12 @@
 import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { AuthField, FieldAction } from "@/components/auth/AuthField";
+import { AuthField } from "@/components/auth/AuthField";
 import { GoogleButton } from "@/components/auth/GoogleButton";
 import { PhoneOtpForm } from "@/components/auth/PhoneOtpForm";
 import { useAuth } from "@/components/store/AuthProvider";
 import { Button } from "@/components/ui/Button";
+import { EyeIcon, EyeOffIcon } from "@/components/ui/icons";
 import { isValidEmail } from "@/lib/auth";
 import { resendVerification } from "@/api";
 
@@ -99,22 +100,15 @@ export function SignInForm() {
 
   return (
     <div>
-      <GoogleButton onSuccess={() => router.push("/account")} />
-
-      <div className="my-6 flex items-center gap-3">
-        <span className="h-px flex-1 bg-line" />
-        <span className="ap-eyebrow text-ink/40">or</span>
-        <span className="h-px flex-1 bg-line" />
-      </div>
-
-      <div className="mb-6 grid grid-cols-2 gap-2">
+      {/* Underline tabs: EMAIL | PHONE */}
+      <div className="mb-6 grid grid-cols-2 border-b border-line">
         <button
           type="button"
           onClick={() => setTab("email")}
           className={
             tab === "email"
-              ? "ap-eyebrow border border-burnt bg-burnt px-4 py-2 text-floral"
-              : "ap-eyebrow border border-line px-4 py-2 text-ink/60 transition-colors hover:text-ink"
+              ? "ap-eyebrow -mb-px border-b-2 border-burnt pb-3 text-ink transition-colors"
+              : "ap-eyebrow pb-3 text-ink/45 transition-colors hover:text-ink/75"
           }
         >
           Email
@@ -124,8 +118,8 @@ export function SignInForm() {
           onClick={() => setTab("phone")}
           className={
             tab === "phone"
-              ? "ap-eyebrow border border-burnt bg-burnt px-4 py-2 text-floral"
-              : "ap-eyebrow border border-line px-4 py-2 text-ink/60 transition-colors hover:text-ink"
+              ? "ap-eyebrow -mb-px border-b-2 border-burnt pb-3 text-ink transition-colors"
+              : "ap-eyebrow pb-3 text-ink/45 transition-colors hover:text-ink/75"
           }
         >
           Phone
@@ -137,108 +131,131 @@ export function SignInForm() {
       ) : (
         <form onSubmit={handleSubmit} noValidate>
           {errors.form && (
-        <p
-          role="alert"
-          className="ap-body mb-5 border border-burnt/40 bg-burnt-900 px-4 py-3 text-sm text-burnt-200"
-        >
-          {errors.form}
-        </p>
-      )}
-
-      <div className="grid gap-5">
-        <AuthField
-          id="login-email"
-          label="Email address"
-          type="email"
-          value={email}
-          onChange={(value) => {
-            setEmail(value);
-            if (errors.email || errors.form) setErrors({});
-          }}
-          error={errors.email}
-          autoComplete="email"
-          placeholder="you@example.com"
-        />
-        <AuthField
-          id="login-password"
-          label="Password"
-          type={showPassword ? "text" : "password"}
-          value={password}
-          onChange={(value) => {
-            setPassword(value);
-            if (errors.password || errors.form) setErrors({});
-          }}
-          error={errors.password}
-          autoComplete="current-password"
-          placeholder="••••••••"
-          trailing={
-            <FieldAction active={showPassword} onClick={() => setShowPassword((on) => !on)}>
-              {showPassword ? "Hide" : "Show"}
-            </FieldAction>
-          }
-        />
-      </div>
-
-      <div className="mt-4 text-right">
-        <Link
-          href="/forgot-password"
-          className="ap-eyebrow text-ink/45 transition-colors hover:text-burnt"
-        >
-          Forgot your password?
-        </Link>
-      </div>
-
-      <Button type="submit" variant="primary" size="lg" className="mt-7 w-full" withArrow disabled={pending}>
-        {pending ? "Signing in…" : "Sign in"}
-      </Button>
-
-      {verificationRequired && resendState !== "sent" && (
-        <div className="mt-5 border-l-2 border-burnt bg-burnt-900/50 px-4 py-4">
-          <p className="ap-eyebrow text-ink/50">Waiting on verification</p>
-          <p className="ap-body mt-2 text-xs text-ink/65">
-            Didn&apos;t get the email, or it went stale? Resend the
-            verification link to{" "}
-            <span className="text-ink">{email.trim()}</span>.
-          </p>
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            className="mt-3 w-full"
-            onClick={requestResend}
-            disabled={resendState === "sending"}
-          >
-            {resendState === "sending" ? "Sending…" : "Resend verification email"}
-          </Button>
-          {resendState === "error" && resendError && (
-            <p role="alert" className="ap-body mt-2 text-xs text-burnt-400">
-              {resendError}
+            <p
+              role="alert"
+              className="ap-body mb-5 border border-burnt/40 bg-burnt-900 px-4 py-3 text-sm text-burnt-200"
+            >
+              {errors.form}
             </p>
           )}
-        </div>
-      )}
 
-      {verificationRequired && resendState === "sent" && (
-        <div
-          role="status"
-          className="ap-body mt-5 border-l-2 border-burnt bg-burnt-900/50 px-4 py-4 text-xs text-ink/65"
-        >
-          A new verification email is on its way to{" "}
-          <span className="text-ink">{email.trim()}</span> — open the newest
-          one (check spam if it&apos;s hiding) to confirm your address, then
-          sign in again.
-        </div>
-      )}
+          <div className="grid gap-5">
+            <AuthField
+              id="login-email"
+              label="Email address"
+              type="email"
+              value={email}
+              onChange={(value) => {
+                setEmail(value);
+                if (errors.email || errors.form) setErrors({});
+              }}
+              error={errors.email}
+              autoComplete="email"
+              placeholder="you@example.com"
+            />
+            <AuthField
+              id="login-password"
+              label="Password"
+              type={showPassword ? "text" : "password"}
+              value={password}
+              onChange={(value) => {
+                setPassword(value);
+                if (errors.password || errors.form) setErrors({});
+              }}
+              error={errors.password}
+              autoComplete="current-password"
+              placeholder="Enter your password"
+              labelAction={
+                <Link
+                  href="/forgot-password"
+                  className="text-xs text-ink/50 transition-colors hover:text-burnt"
+                >
+                  Forgot password?
+                </Link>
+              }
+              trailing={
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((on) => !on)}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  className="flex items-center justify-center p-2 text-ink/45 transition-colors hover:text-ink"
+                >
+                  {showPassword ? (
+                    <EyeOffIcon className="h-4 w-4" />
+                  ) : (
+                    <EyeIcon className="h-4 w-4" />
+                  )}
+                </button>
+              }
+            />
+          </div>
 
-      <p className="ap-body mt-6 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 border-t border-line pt-6 text-center text-sm text-ink/60">
-        New to AllPastels?{" "}
-        <Link
-          href="/signup"
-          className="ap-eyebrow text-burnt transition-colors duration-300 hover:text-burnt-400"
-        >
-          Create an account
-        </Link>
-      </p>
+          <Button
+            type="submit"
+            variant="primary"
+            size="lg"
+            className="mt-6 w-full border-ink bg-ink text-floral-900 hover:border-ink/90 hover:bg-ink/90 active:bg-ink"
+            withArrow
+            disabled={pending}
+          >
+            {pending ? "Signing in…" : "Sign in"}
+          </Button>
+
+          {verificationRequired && resendState !== "sent" && (
+            <div className="mt-5 border-l-2 border-burnt bg-burnt-900/50 px-4 py-4">
+              <p className="ap-eyebrow text-ink/50">Waiting on verification</p>
+              <p className="ap-body mt-2 text-xs text-ink/65">
+                Didn&apos;t get the email, or it went stale? Resend the
+                verification link to{" "}
+                <span className="text-ink">{email.trim()}</span>.
+              </p>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="mt-3 w-full"
+                onClick={requestResend}
+                disabled={resendState === "sending"}
+              >
+                {resendState === "sending" ? "Sending…" : "Resend verification email"}
+              </Button>
+              {resendState === "error" && resendError && (
+                <p role="alert" className="ap-body mt-2 text-xs text-burnt-400">
+                  {resendError}
+                </p>
+              )}
+            </div>
+          )}
+
+          {verificationRequired && resendState === "sent" && (
+            <div
+              role="status"
+              className="ap-body mt-5 border-l-2 border-burnt bg-burnt-900/50 px-4 py-4 text-xs text-ink/65"
+            >
+              A new verification email is on its way to{" "}
+              <span className="text-ink">{email.trim()}</span> — open the newest
+              one (check spam if it&apos;s hiding) to confirm your address, then
+              sign in again.
+            </div>
+          )}
+
+          <div className="my-6 flex items-center gap-3">
+            <span className="h-px flex-1 bg-line" />
+            <span className="ap-eyebrow text-[10px] text-ink/40">Or continue with</span>
+            <span className="h-px flex-1 bg-line" />
+          </div>
+
+          <GoogleButton onSuccess={() => router.push("/account")} />
+
+          <p className="ap-body mt-7 flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 text-center text-sm text-ink/60">
+            New to AllPastels?{" "}
+            <Link
+              href="/signup"
+              className="font-medium text-ink underline-offset-4 transition-colors duration-300 hover:text-burnt hover:underline"
+            >
+              Create an account
+            </Link>
+          </p>
         </form>
       )}
     </div>

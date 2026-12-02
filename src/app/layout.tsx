@@ -53,25 +53,9 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: SITE.name }],
   creator: SITE.name,
-  openGraph: {
-    type: "website",
-    locale: "en_IN",
-    url: SITE.url,
-    siteName: SITE.name,
-    title: SITE.title,
-    description: SITE.description,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: SITE.title,
-    description: SITE.description,
-  },
   robots: {
     index: true,
     follow: true,
-  },
-  alternates: {
-    canonical: SITE.url,
   },
 };
 

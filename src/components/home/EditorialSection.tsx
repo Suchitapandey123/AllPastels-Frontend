@@ -14,7 +14,7 @@ import { slotUrl } from "@/lib/images";
  * reads as a single composition instead of two stacked halves.
  *
  * The headline is deliberately one step below the hero in the type scale
- * (4rem cap against the hero's 5rem) and carries no manual indent, so it sets
+ * (4rem cap against the hero's 4.5rem) and carries no manual indent, so it sets
  * a confident editorial beat without out-weighing the page's opening
  * statement — and, with no ragged indent, it can never be clipped at narrow
  * widths. It is the only headline in the band, so the eye has one entry point.
@@ -25,17 +25,7 @@ import { slotUrl } from "@/lib/images";
 
 export function EditorialSection() {
   return (
-    <section className="relative overflow-hidden bg-floral py-20 sm:py-28 lg:py-36">
-      {/* Two soft pastel auras — warmth on the right, blush balance on the left. */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-24 top-16 h-80 w-80 rounded-full bg-cotton-800/60 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-20 bottom-10 h-72 w-72 rounded-full bg-powder-800/40 blur-3xl"
-      />
-
+    <section className="relative overflow-hidden bg-floral py-16 sm:py-20 lg:py-24">
       <Container className="relative z-10">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
           {/* Copy — first in the DOM so it leads on phones. On large screens it
@@ -98,6 +88,7 @@ export function EditorialSection() {
                 aspect="editorial"
                 strength={34}
                 sizes="(max-width: 1024px) 100vw, 50vw"
+                className="rounded-lg"
               />
             </Reveal>
 
@@ -106,13 +97,14 @@ export function EditorialSection() {
               delay={260}
               className="absolute -bottom-8 -left-6 z-20 hidden w-36 lg:block xl:w-44"
             >
-              <div className="rotate-[-5deg] bg-floral p-2 shadow-xl">
+              <div className="rotate-[-4deg] rounded-lg bg-floral p-2 shadow-lg">
                 <ParallaxImage
                   src={slotUrl("editorialSecondary", { width: 700, aspect: "square" })}
                   alt="A detail of AllPastels natural fabric and stitching"
                   aspect="square"
                   strength={0}
                   sizes="(max-width: 1280px) 144px, 176px"
+                  className="rounded-lg"
                 />
               </div>
             </Reveal>

@@ -1,13 +1,14 @@
-import type { Metadata } from "next";
 import { ProductListing } from "@/components/shop/ProductListing";
 import { loadProducts, queryProducts } from "@/lib/catalog";
+import { pageMetadata } from "@/lib/seo";
 import { buildFilterState } from "@/lib/search-params";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "New Arrivals",
   description:
     "The latest additions to AllPastels — fresh pieces made for your everyday, updated every week.",
-};
+  path: "/new-arrivals",
+});
 
 export default async function NewArrivalsPage({
   searchParams,

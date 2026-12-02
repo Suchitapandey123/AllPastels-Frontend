@@ -4,7 +4,7 @@ import type { NavLink } from "@/lib/types";
 
 export const SITE = {
   name: "AllPastels",
-  url: "http://allpastels.com",
+  url: "https://allpastels.com",
   title: "AllPastels — Modern Style, Made for You",
   description:
     "Discover AllPastels — thoughtfully designed pieces for everyday style, occasions and everything in between.",

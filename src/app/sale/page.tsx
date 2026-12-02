@@ -1,15 +1,16 @@
-import type { Metadata } from "next";
 import { ProductListing } from "@/components/shop/ProductListing";
 import { loadProducts, queryProducts } from "@/lib/catalog";
+import { pageMetadata } from "@/lib/seo";
 import { buildFilterState } from "@/lib/search-params";
 import { FREE_SHIPPING_THRESHOLD } from "@/data/site";
 import { formatPrice } from "@/lib/utils";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Sale",
   description:
     "Reduced AllPastels pieces — the same fabrics and construction, at a lower price, while sizes last.",
-};
+  path: "/sale",
+});
 
 export default async function SalePage({
   searchParams,

@@ -1,18 +1,19 @@
-import type { Metadata } from "next";
 import { ProductGrid } from "@/components/product/ProductGrid";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/animations/Reveal";
 import { loadProducts, queryProducts } from "@/lib/catalog";
+import { pageMetadata } from "@/lib/seo";
 import { buildFilterState } from "@/lib/search-params";
 import { pluralize } from "@/lib/utils";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Search",
   description: "Search the AllPastels collection by name, category, colour or occasion.",
+  path: "/search",
   // Search result pages have no standalone value in an index.
-  robots: { index: false, follow: true },
-};
+  noIndex: true,
+});
 
 export default async function SearchPage({
   searchParams,

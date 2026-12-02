@@ -1,16 +1,17 @@
-import type { Metadata } from "next";
 import { ParallaxImage } from "@/components/animations/ParallaxImage";
 import { Reveal } from "@/components/animations/Reveal";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { slotUrl } from "@/lib/images";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Our Story",
   description:
     "AllPastels began with a frustration: beautiful clothes that lasted one season. Here is how we decided to do it differently.",
-};
+  path: "/about",
+});
 
 const PRINCIPLES = [
   {

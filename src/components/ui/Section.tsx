@@ -35,9 +35,9 @@ interface SectionProps {
 
 const SPACING = {
   none: "",
-  tight: "py-14 sm:py-16",
-  default: "py-16 sm:py-20 lg:py-24",
-  loose: "py-20 sm:py-28 lg:py-36",
+  tight: "py-12 sm:py-14",
+  default: "py-14 sm:py-16 lg:py-20",
+  loose: "py-16 sm:py-20 lg:py-24",
 } as const;
 
 export function Section({

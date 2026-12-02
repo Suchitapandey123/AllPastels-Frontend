@@ -7,23 +7,16 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Section } from "@/components/ui/Section";
 import { categories } from "@/data/categories";
 import { slotUrl } from "@/lib/images";
-import { cn } from "@/lib/utils";
 
 /**
- * ShopByCategory — four large entry points into the catalogue.
+ * ShopByCategory — four entry points into the catalogue.
  *
- * A clean, pastel-forward grid rather than full-bleed overlay cards: the
- * photograph sits on top and the label lives in a soft pastel panel beneath
- * it. Rounded corners, a hairline ring and a gentle lift on hover keep the
- * presentation premium (DailyObjects); the pastel panels keep it warm and
- * playful (Fancy Pastels).
- *
- * Two cards per row at every breakpoint, so each category keeps enough
- * presence to read as a doorway rather than a thumbnail.
+ * A compact, editorial strip rather than boxy tiles: every card shares the
+ * same 4:5 crop, soft 8px corners and a caption that sits beneath the
+ * photograph instead of over it. The restraint keeps the section feeling
+ * considered (COS/Aesop) while the cream surface, Fraunces titles and coral
+ * hover accent stay true to AllPastels.
  */
-
-/** Soft pastel footers, cycled per card. */
-const PANEL_TONES = ["bg-cotton-800", "bg-powder-800", "bg-ash-800", "bg-floral-400/50"];
 
 export function CategorySection() {
   return (
@@ -39,9 +32,7 @@ export function CategorySection() {
         }
       />
 
-      {/* A clean, pastel-forward grid — two large cards per row on every
-          breakpoint, so each category reads as a doorway rather than a tile. */}
-      <div className="mt-12 grid grid-cols-2 gap-4 sm:gap-5 lg:gap-6">
+      <div className="mt-10 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-4 lg:grid-cols-4 lg:gap-5">
         {categories.map((category, index) => (
           <CategoryCard key={category.id} category={category} index={index} />
         ))}
@@ -58,42 +49,42 @@ function CategoryCard({
   index: number;
 }) {
   return (
-    <Reveal variant="up" delay={index * 100} className="h-full">
+    <Reveal variant="up" delay={index * 80} className="h-full">
       <Link
         href={category.href}
-        className="group flex h-full flex-col overflow-hidden rounded-2xl bg-floral shadow-sm ring-1 ring-line transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-xl focus-visible:outline-offset-4"
+        className="group flex h-full flex-col focus-visible:outline-offset-4"
       >
-        <div className="relative aspect-[4/5] w-full overflow-hidden bg-ash-800 sm:aspect-[16/11]">
+        <div className="relative aspect-[4/5] w-full overflow-hidden rounded-lg bg-ash-800 ring-1 ring-line/70">
           <Image
-            src={slotUrl(category.imageSlot, { width: 1000, aspect: "editorial" })}
+            src={slotUrl(category.imageSlot, { width: 900, aspect: "editorial" })}
             alt={`Shop ${category.title} at AllPastels`}
             fill
-            sizes="50vw"
-            className="object-cover transition-transform duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]"
+            sizes="(max-width: 1024px) 50vw, 25vw"
+            className="object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
           />
 
-          {/* Piece count as a translucent pill so the photograph stays unobstructed. */}
-          <span className="ap-eyebrow absolute left-4 top-4 rounded-full bg-floral/90 px-3 py-1.5 text-ink/70 backdrop-blur-sm">
+          {/* Piece count — small and translucent so the photograph stays clear. */}
+          <span className="ap-eyebrow absolute left-2.5 top-2.5 rounded-full bg-floral/90 px-2.5 py-1 leading-none text-ink/70 backdrop-blur-sm sm:left-3 sm:top-3">
             {category.productCount} pieces
           </span>
         </div>
 
-        {/* Pastel footer — the label sits below the image, DailyObjects-style. */}
-        <div
-          className={cn(
-            "flex flex-1 items-center justify-between gap-3 px-4 py-4 sm:px-6 sm:py-5",
-            PANEL_TONES[index % PANEL_TONES.length],
-          )}
-        >
+        {/* Caption below the image — quiet hierarchy, no pastel panel. */}
+        <div className="mt-3.5 flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <h3 className="text-lg text-ink sm:text-2xl">{category.title}</h3>
-            <p className="ap-body mt-1 line-clamp-2 text-xs text-ink/60 sm:text-sm">
+            <h3 className="text-[1.0625rem] leading-tight text-ink transition-colors duration-300 group-hover:text-burnt sm:text-lg">
+              {category.title}
+            </h3>
+            <p className="mt-1 line-clamp-1 text-[0.8125rem] leading-snug text-ink/55 sm:line-clamp-2">
               {category.description}
             </p>
           </div>
 
-          <span className="hidden h-10 w-10 shrink-0 place-items-center rounded-full bg-floral text-ink shadow-sm transition-colors duration-500 group-hover:bg-ink group-hover:text-floral sm:grid">
-            <ArrowRightIcon className="h-4 w-4 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5" />
+          <span
+            aria-hidden="true"
+            className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line text-ink/50 transition-colors duration-300 group-hover:border-ink group-hover:bg-ink group-hover:text-floral"
+          >
+            <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5" />
           </span>
         </div>
       </Link>

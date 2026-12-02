@@ -14,17 +14,7 @@ import { slotUrl } from "@/lib/images";
 
 export function CampaignSection() {
   return (
-    <section className="relative overflow-hidden bg-burnt py-20 sm:py-28 lg:py-36">
-      {/* Soft tonal shapes for depth — no gradients over the photography. */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-cotton/25 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-32 -right-16 h-96 w-96 rounded-full bg-powder/25 blur-3xl"
-      />
-
+    <section className="relative overflow-hidden bg-burnt py-16 sm:py-20 lg:py-24">
       <Container className="relative">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
@@ -36,7 +26,7 @@ export function CampaignSection() {
             </Reveal>
 
             <Reveal variant="up" delay={120}>
-              <h2 className="text-[clamp(2.75rem,8vw,6rem)] font-normal leading-[0.92] tracking-[-0.03em] text-ink">
+              <h2 className="text-[clamp(2.25rem,5.5vw,4.5rem)] font-normal leading-[0.95] tracking-[-0.03em] text-ink">
                 Your style,
                 <br />
                 <span className="italic text-floral">your story.</span>
@@ -44,13 +34,13 @@ export function CampaignSection() {
             </Reveal>
 
             <Reveal variant="up" delay={240}>
-              <p className="ap-body mt-7 max-w-lg text-lg text-ink/80">
+              <p className="ap-body mt-6 max-w-lg text-lg text-ink/80">
                 This season is about the pieces that sound like you — worn your way,
                 mixed your way, until they are unmistakably yours.
               </p>
             </Reveal>
 
-            <Reveal variant="up" delay={340} className="mt-10">
+            <Reveal variant="up" delay={340} className="mt-8">
               <Button href="/collections" variant="light" size="lg" withArrow>
                 Shop the edit
               </Button>
@@ -64,7 +54,7 @@ export function CampaignSection() {
               aspect="editorial"
               strength={22}
               sizes="(max-width: 1024px) 100vw, 40vw"
-              className="shadow-xl"
+              className="rounded-lg shadow-lg"
             />
           </Reveal>
         </div>

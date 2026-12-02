@@ -18,15 +18,17 @@ const SOURCES = {
   campaign: "photo-1469334031218-e382a71b716b",
 
   // Category cards
-  categoryWomen: "photo-1483985988355-763728e1935b",
-  categoryMen: "photo-1507003211169-0a1dd7228f2d",
-  categoryKids: "photo-1503454537195-1dcabb73ffb9",
-  categoryAccessories: "photo-1523170335258-f5ed11844a49",
+  categoryWomen: "photo-1496747611176-843222e1e57c",
+  categoryMen: "photo-1488161628813-04466f872be2",
+  categoryKids: "photo-1519238263530-99bdd11df2ea",
+  categoryAccessories: "photo-1599643478518-a784e5dc4c8f",
 
   // Editorial
   editorial: "photo-1515886657613-9f3515b0c78f",
   editorialSecondary: "photo-1503342217505-b0a15ec3261c",
-  brandStory: "photo-1483118714900-540cf339fd46",
+  loginEditorial: "photo-1539109136881-3be0616acf4b",
+  signupEditorial: "photo-1594633312681-425c7b97ccd1",
+  brandStory: "photo-1445205170230-053b83016050",
   brandStorySecondary: "photo-1441984904996-e0b6ba687e04",
 
   // Moods / occasions
@@ -44,7 +46,7 @@ const SOURCES = {
   discoveryCelebration: "photo-1502823403499-6ccfcf4fb453",
 
   // Collections
-  collectionSoftStructure: "photo-1594633312681-425c7b97ccd1",
+  collectionSoftStructure: "photo-1485968579580-b6d095142e6e",
   collectionSunlit: "photo-1529626455594-4ff0802cfb7e",
   collectionTailored: "photo-1507003211169-0a1dd7228f2d",
   collectionGifting: "photo-1515562141207-7a88fb7ce338",

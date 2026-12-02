@@ -152,22 +152,23 @@ export function AccountPage() {
     router.push("/");
   };
 
-  const stats = [
-    { label: "Orders", value: orders.length },
-    { label: "Saved", value: wishlist.length },
-    { label: "Addresses", value: addresses.length },
+  const stats: { id: AccountSectionId; label: string; value: number }[] = [
+    { id: "orders", label: "Orders", value: orders.length },
+    { id: "wishlist", label: "Saved", value: wishlist.length },
+    { id: "addresses", label: "Addresses", value: addresses.length },
   ];
 
   return (
-    <section className="pb-16 pt-10 sm:pb-20 sm:pt-12 lg:pb-24 lg:pt-14">
+    <section className="bg-cream pb-16 pt-8 sm:pb-20 sm:pt-12 lg:pb-24 lg:pt-14">
       <Container>
         {/* ---------------------------------------------- Profile header */}
-        <header className="ap-anim-rise border border-line bg-surface/60">
-          <div className="flex flex-col gap-6 p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
-            <div className="flex min-w-0 items-center gap-5 sm:gap-6">
+        <header className="ap-anim-rise overflow-hidden border border-line bg-ash-900">
+          {/* Editorial greeting band */}
+          <div className="relative flex flex-col gap-7 p-7 sm:p-10 lg:flex-row lg:items-end lg:justify-between lg:gap-10 lg:p-12">
+            <div className="flex min-w-0 items-center gap-5 sm:gap-7">
               <span
                 aria-hidden="true"
-                className="grid h-16 w-16 shrink-0 place-items-center rounded-full border border-line bg-floral font-display text-2xl text-burnt sm:h-20 sm:w-20 sm:text-[1.75rem]"
+                className="grid h-16 w-16 shrink-0 place-items-center rounded-full border border-ink/10 bg-ink font-display text-2xl text-floral-900 shadow-lg sm:h-24 sm:w-24 sm:text-[2rem]"
               >
                 {initialsOf(session.name)}
               </span>
@@ -175,45 +176,55 @@ export function AccountPage() {
               <div className="min-w-0">
                 <p className="ap-eyebrow flex items-center gap-3 text-burnt">
                   <span aria-hidden="true" className="h-px w-6 bg-burnt/50" />
-                  Your account
+                  Members&apos; space
                 </p>
-                <h1 className="mt-2.5 text-[clamp(1.75rem,4vw,2.5rem)]">
+                <h1 className="mt-2.5 text-[clamp(2rem,4.5vw,3.15rem)] leading-[1.02] tracking-[-0.025em]">
                   Hello, <em className="font-light italic text-burnt">{firstName}</em>.
                 </h1>
                 <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5">
-                  <p className="ap-body min-w-0 truncate text-sm text-ink/60">
+                  <p className="ap-body min-w-0 truncate text-sm text-ink/70">
                     {session.email ?? session.phone}
                   </p>
                   <span aria-hidden="true" className="hidden h-3 w-px bg-line sm:block" />
-                  <p className="ap-eyebrow text-ink/45">Member since {joined}</p>
+                  <p className="ap-eyebrow text-[10px] text-ink/45">Member since {joined}</p>
                 </div>
               </div>
             </div>
 
             <div className="flex shrink-0 flex-wrap items-center gap-3">
-              <Button href="/shop" variant="outline" size="sm" withArrow>
+              <Button
+                href="/shop"
+                variant="primary"
+                size="sm"
+                className="border-ink bg-ink text-floral-900 hover:border-ink/90 hover:bg-ink/90"
+                withArrow
+              >
                 Continue shopping
               </Button>
-              <Button type="button" variant="ghost" size="sm" onClick={handleSignOut}>
+              <Button type="button" variant="outline" size="sm" onClick={handleSignOut}>
                 Sign out
               </Button>
             </div>
           </div>
 
-          <dl className="grid grid-cols-3 border-t border-line">
+          <dl className="grid grid-cols-3 border-t border-line bg-floral/80">
             {stats.map((stat, index) => (
-              <div
+              <button
                 key={stat.label}
+                type="button"
+                onClick={() => selectSection(stat.id)}
                 className={cn(
-                  "px-4 py-4 sm:px-7 sm:py-5",
+                  "group px-4 py-5 text-left transition-colors duration-300 hover:bg-surface sm:px-8 sm:py-6",
                   index > 0 && "border-l border-line",
                 )}
               >
-                <dt className="text-xs text-ink/50">{stat.label}</dt>
-                <dd className="mt-1.5 font-display text-2xl leading-none text-ink sm:text-[1.75rem]">
+                <dt className="ap-eyebrow text-[10px] text-ink/50 transition-colors group-hover:text-burnt">
+                  {stat.label}
+                </dt>
+                <dd className="mt-2 font-display text-3xl leading-none text-ink sm:text-[2.15rem]">
                   {stat.value}
                 </dd>
-              </div>
+              </button>
             ))}
           </dl>
         </header>
