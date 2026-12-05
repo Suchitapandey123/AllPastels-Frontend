@@ -10,10 +10,10 @@ import { STRENGTH_LABELS, passwordStrength } from "@/lib/auth";
 
 const FILL_BY_SCORE = [
   "bg-line",
-  "bg-burnt",
-  "bg-floral-300",
-  "bg-ash-400",
-  "bg-ash-300",
+  "bg-rose-300",
+  "bg-sand-500",
+  "bg-sage-400",
+  "bg-sage-300",
 ] as const;
 
 export function StrengthMeter({ value }: { value: string }) {
@@ -36,7 +36,7 @@ export function StrengthMeter({ value }: { value: string }) {
       <p
         className={cn(
           "ap-body mt-2 text-xs transition-colors duration-300",
-          value.length === 0 ? "text-ink/40" : score <= 1 ? "text-burnt-400" : "text-ash-200",
+          value.length === 0 ? "text-body" : score <= 1 ? "text-rose-300" : "text-sage-200",
         )}
       >
         {value.length === 0

@@ -50,7 +50,7 @@ export function CategoryListing({
   return (
     <>
       {/* Full-bleed editorial banner with the collection title */}
-      <section className="relative overflow-hidden bg-ash-100">
+      <section className="relative overflow-hidden bg-charcoal-200">
         <Image
           src={slotUrl(imageSlot, { width: 2000, aspect: "wide" })}
           alt={`${title} at AllPastels`}
@@ -59,23 +59,19 @@ export function CategoryListing({
           preload
           className="object-cover"
         />
-        <div aria-hidden="true" className="absolute inset-0 bg-ash-100/60" />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-ash-100/75 via-transparent to-ash-100/15"
-        />
+        <div aria-hidden="true" className="absolute inset-0 bg-charcoal-200/55" />
 
         <Container className="relative py-12 sm:py-16 lg:py-20">
           <Reveal variant="up">
-            <p className="ap-eyebrow text-floral/75">{heroEyebrow}</p>
+            <p className="ap-eyebrow text-ivory/75">{heroEyebrow}</p>
 
             <div className="mt-8 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
               <div>
-                <h1 className="font-display text-[clamp(2.25rem,6vw,4.5rem)] font-medium uppercase leading-[0.95] tracking-[-0.01em] text-floral">
+                <h1 className="font-display text-[clamp(2.25rem,6vw,4.5rem)] font-medium uppercase leading-[0.95] tracking-[-0.01em] text-ivory">
                   {collectionTitle}
-                  <span className="text-burnt-600">.</span>
+                  <span className="text-sage-700">.</span>
                 </h1>
-                <p className="ap-body mt-3 max-w-md text-floral/80">{heroSubtitle}</p>
+                <p className="ap-body mt-3 max-w-md text-ivory/80">{heroSubtitle}</p>
               </div>
 
               <Button
@@ -89,7 +85,7 @@ export function CategoryListing({
               </Button>
             </div>
 
-            <p className="ap-eyebrow mt-10 text-right text-floral/50">
+            <p className="ap-eyebrow mt-10 text-right text-ivory/50">
               New season / 01—26
             </p>
           </Reveal>
@@ -97,7 +93,7 @@ export function CategoryListing({
       </section>
 
       {/* Quiet toolbar — search, filters, sort */}
-      <div className="border-y border-line/80 bg-floral">
+      <div className="border-y border-line/80 bg-ivory">
         <Container>
           <div className="flex flex-col gap-3 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
             <form
@@ -107,14 +103,14 @@ export function CategoryListing({
               className="relative flex-1 sm:flex-none"
             >
               {activeSort ? <input type="hidden" name="sort" value={activeSort} /> : null}
-              <SearchIcon className="pointer-events-none absolute left-0 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink/40" />
+              <SearchIcon className="pointer-events-none absolute left-0 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-body" />
               <input
                 type="search"
                 name="q"
                 defaultValue={activeSearch ?? ""}
                 placeholder="Search the edit"
                 aria-label="Search this collection"
-                className="w-full border-b border-transparent bg-transparent py-2 pl-6 pr-1 text-sm text-ink outline-none transition-colors placeholder:text-ink/40 focus:border-line sm:w-48"
+                className="w-full border-b border-transparent bg-transparent py-2 pl-6 pr-1 text-sm text-ink outline-none transition-colors placeholder:text-body/80 focus:border-line sm:w-48"
               />
             </form>
 
@@ -134,10 +130,10 @@ export function CategoryListing({
       {/* Results */}
       <Container id="products" className="pb-16 pt-4 sm:pt-6">
         <div className="flex items-center justify-between gap-4 border-b border-line/70 pb-4">
-          <p className="ap-eyebrow text-ink/45" role="status">
+          <p className="ap-eyebrow text-body" role="status">
             {formattedCount} Products
           </p>
-          <p className="ap-eyebrow hidden text-ink/35 sm:block">
+          <p className="ap-eyebrow hidden text-body/80 sm:block">
             Designed to be worn on repeat
           </p>
         </div>

@@ -63,14 +63,14 @@ export function AccountWishlist() {
     >
       {wishlistLoading || catalogLoading ? (
         <div className="border border-line bg-surface/40 px-6 py-16 text-center">
-          <p className="ap-eyebrow text-ink/40">Loading your saved items…</p>
+          <p className="ap-eyebrow text-body">Loading your saved items…</p>
         </div>
       ) : wishlistError || catalogError ? (
         <div className="flex flex-col items-center gap-6 border border-dashed border-line bg-surface/40 px-6 py-16 text-center">
-          <HeartIcon className="h-9 w-9 text-burnt" />
+          <HeartIcon className="h-9 w-9 text-rose-300" />
           <div>
             <p className="text-lg text-ink">We couldn&apos;t load your wishlist</p>
-            <p role="alert" className="ap-body mx-auto mt-2 max-w-sm text-sm text-ink/60">
+            <p role="alert" className="ap-body mx-auto mt-2 max-w-sm text-sm text-body">
               {wishlistError ?? catalogError}
             </p>
           </div>
@@ -89,10 +89,10 @@ export function AccountWishlist() {
         </div>
       ) : saved.length === 0 ? (
         <div className="flex flex-col items-center gap-6 border border-dashed border-line bg-surface/40 px-6 py-16 text-center">
-          <HeartIcon className="h-9 w-9 text-burnt" />
+          <HeartIcon className="h-9 w-9 text-rose-300" />
           <div>
             <p className="text-lg text-ink">Nothing saved yet</p>
-            <p className="ap-body mx-auto mt-2 max-w-sm text-sm text-ink/60">
+            <p className="ap-body mx-auto mt-2 max-w-sm text-sm text-body">
               Tap the heart on any piece to keep it here while you think about it.
             </p>
           </div>

@@ -75,10 +75,10 @@ function NavIcon({
           ? cn(
               "h-9 w-9 border",
               isActive
-                ? "border-ink bg-ink text-floral-900"
-                : "border-line bg-floral text-ash-300 group-hover:border-ash-400 group-hover:text-ink",
+                ? "border-primary bg-primary text-on-primary"
+                : "border-line bg-ivory text-sage-300 group-hover:border-primary/60 group-hover:text-primary-hover",
             )
-          : cn("h-7 w-7", isActive ? "text-burnt" : "text-ash-300"),
+          : cn("h-7 w-7", isActive ? "text-rose-300" : "text-sage-300"),
       )}
     >
       <Icon className={variant === "tile" ? "h-5 w-5" : "h-4 w-4"} />
@@ -93,8 +93,8 @@ function NavIcon({
 export function AccountSidebar({ items, active, onSelect }: NavProps) {
   return (
     <aside className="hidden self-start lg:sticky lg:top-28 lg:block">
-      <nav aria-label="Account sections" className="border border-line bg-floral shadow-[0_18px_48px_-32px_rgba(41,48,29,0.45)]">
-        <p className="ap-eyebrow px-6 pb-5 pt-6 text-ink/45">Your menu</p>
+      <nav aria-label="Account sections" className="border border-line bg-ivory shadow-[0_18px_48px_-32px_rgba(56,45,42,0.4)]">
+        <p className="ap-eyebrow px-6 pb-5 pt-6 text-body">Your menu</p>
 
         <ul className="border-t border-line">
           {items.map((item) => {
@@ -108,13 +108,13 @@ export function AccountSidebar({ items, active, onSelect }: NavProps) {
                   aria-current={isActive ? "page" : undefined}
                   className={cn(
                     "group relative flex w-full items-center gap-4 px-5 py-4 text-left transition-colors duration-300",
-                    isActive ? "bg-burnt-900" : "hover:bg-surface",
+                    isActive ? "bg-rose-900" : "hover:bg-surface",
                   )}
                 >
                   {isActive && (
                     <span
                       aria-hidden="true"
-                      className="absolute inset-y-0 left-0 w-0.5 bg-burnt"
+                      className="absolute inset-y-0 left-0 w-0.5 bg-rose-300"
                     />
                   )}
 
@@ -123,7 +123,7 @@ export function AccountSidebar({ items, active, onSelect }: NavProps) {
                   <span
                     className={cn(
                       "ap-eyebrow tracking-[0.16em]",
-                      isActive ? "text-ink" : "text-ink/65 group-hover:text-ink",
+                      isActive ? "text-ink" : "text-body group-hover:text-ink",
                     )}
                   >
                     {item.label}
@@ -133,7 +133,7 @@ export function AccountSidebar({ items, active, onSelect }: NavProps) {
                     <span
                       className={cn(
                         "ml-auto text-xs tabular-nums",
-                        isActive ? "text-ink/50" : "text-ink/35",
+                        isActive ? "text-body" : "text-body/80",
                       )}
                     >
                       {item.count}
@@ -148,8 +148,8 @@ export function AccountSidebar({ items, active, onSelect }: NavProps) {
 
       {/* Support card — the sidebar's second job: reassurance, not navigation. */}
       <div className="mt-5 border border-line bg-surface/60 p-5">
-        <p className="ap-eyebrow text-ink/45">Need a hand?</p>
-        <p className="ap-body mt-2 text-xs text-ink/60">
+        <p className="ap-eyebrow text-body">Need a hand?</p>
+        <p className="ap-body mt-2 text-xs text-body">
           Our stylists reply within a day, Monday to Saturday.
         </p>
         <Button href="/contact" variant="outline" size="sm" withArrow className="mt-4 w-full">
@@ -182,14 +182,14 @@ export function AccountNavRail({ items, active, onSelect }: NavProps) {
                 aria-current={isActive ? "page" : undefined}
                 className={cn(
                   "flex items-center gap-2.5 whitespace-nowrap border px-4 py-3 transition-colors duration-300",
-                  isActive ? "border-burnt bg-burnt-900" : "border-line bg-floral hover:bg-surface",
+                  isActive ? "border-rose-300 bg-rose-900" : "border-line bg-ivory hover:bg-surface",
                 )}
               >
                 <NavIcon item={item} isActive={isActive} variant="plain" />
                 <span
                   className={cn(
                     "ap-eyebrow",
-                    isActive ? "text-ink" : "text-ink/65",
+                    isActive ? "text-ink" : "text-body",
                   )}
                 >
                   {item.label}
@@ -198,7 +198,7 @@ export function AccountNavRail({ items, active, onSelect }: NavProps) {
                   <span
                     className={cn(
                       "text-xs tabular-nums",
-                      isActive ? "text-ink/50" : "text-ink/35",
+                      isActive ? "text-body" : "text-body/80",
                     )}
                   >
                     {item.count}

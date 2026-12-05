@@ -7,6 +7,9 @@ import { SITE, socialLinks } from "@/data/site";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+const footerLink =
+  "text-sm text-warm-white/75 underline-offset-4 decoration-blush/60 transition-colors duration-300 hover:text-warm-white hover:underline focus-visible:text-warm-white";
+
 export function Footer() {
   const year = new Date().getFullYear();
   const [email, setEmail] = useState("");
@@ -24,7 +27,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="border-t border-line bg-surface/80">
+    <footer className="border-t border-warm-white/10 bg-espresso">
       <Container>
         {/* ── Row 1: Brand (Left) + Links + Newsletter ──────────────── */}
         <div className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8 lg:py-16">
@@ -32,11 +35,11 @@ export function Footer() {
           <div className="lg:col-span-4 lg:pr-8">
             <Link
               href="/"
-              className="inline-block font-display text-2xl uppercase tracking-[0.22em] text-ink transition-opacity hover:opacity-80"
+              className="inline-block font-display text-2xl uppercase tracking-[0.18em] text-warm-white transition-opacity hover:opacity-80"
             >
-              ALL<span className="text-burnt">PASTELS</span>
+              ALL<span className="text-blush">PASTELS</span>
             </Link>
-            <p className="ap-body mt-4 max-w-xs text-sm text-ink/60">
+            <p className="ap-body mt-4 max-w-xs text-sm text-warm-white/65">
               Thoughtfully designed pieces for everyday style, occasions and everything in between — made in small runs from natural fabrics.
             </p>
             <div className="mt-6 flex items-center gap-5">
@@ -46,7 +49,7 @@ export function Footer() {
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="ap-eyebrow text-[10px] text-ink/50 transition-colors hover:text-burnt"
+                  className="ap-eyebrow text-[10px] text-warm-white/75 transition-colors hover:text-blush"
                 >
                   {link.label}
                 </Link>
@@ -57,25 +60,25 @@ export function Footer() {
           {/* Middle: Curated Link Columns */}
           <div className="grid grid-cols-3 gap-6 sm:col-span-2 lg:col-span-5">
             <nav aria-label="Shop">
-              <p className="ap-eyebrow mb-4 text-[10px] text-ink/45">Shop</p>
+              <p className="ap-eyebrow mb-4 text-[10px] text-blush/80">Shop</p>
               <ul className="flex flex-col gap-2.5">
                 <li>
-                  <Link href="/new-arrivals" className="text-sm text-ink/75 transition-colors hover:text-burnt">
+                  <Link href="/new-arrivals" className={footerLink}>
                     New Arrivals
                   </Link>
                 </li>
                 <li>
-                  <Link href="/women" className="text-sm text-ink/75 transition-colors hover:text-burnt">
+                  <Link href="/women" className={footerLink}>
                     Women
                   </Link>
                 </li>
                 <li>
-                  <Link href="/men" className="text-sm text-ink/75 transition-colors hover:text-burnt">
+                  <Link href="/men" className={footerLink}>
                     Men
                   </Link>
                 </li>
                 <li>
-                  <Link href="/collections" className="text-sm text-ink/75 transition-colors hover:text-burnt">
+                  <Link href="/collections" className={footerLink}>
                     Collections
                   </Link>
                 </li>
@@ -83,25 +86,25 @@ export function Footer() {
             </nav>
 
             <nav aria-label="Client Care">
-              <p className="ap-eyebrow mb-4 text-[10px] text-ink/45">Client Care</p>
+              <p className="ap-eyebrow mb-4 text-[10px] text-blush/80">Client Care</p>
               <ul className="flex flex-col gap-2.5">
                 <li>
-                  <Link href="/faq#tracking" className="text-sm text-ink/75 transition-colors hover:text-burnt">
+                  <Link href="/faq#tracking" className={footerLink}>
                     Track Order
                   </Link>
                 </li>
                 <li>
-                  <Link href="/faq#shipping" className="text-sm text-ink/75 transition-colors hover:text-burnt">
+                  <Link href="/faq#shipping" className={footerLink}>
                     Shipping
                   </Link>
                 </li>
                 <li>
-                  <Link href="/faq#returns" className="text-sm text-ink/75 transition-colors hover:text-burnt">
+                  <Link href="/faq#returns" className={footerLink}>
                     Returns &amp; Exchange
                   </Link>
                 </li>
                 <li>
-                  <Link href="/faq" className="text-sm text-ink/75 transition-colors hover:text-burnt">
+                  <Link href="/faq" className={footerLink}>
                     FAQs
                   </Link>
                 </li>
@@ -109,25 +112,25 @@ export function Footer() {
             </nav>
 
             <nav aria-label="The House">
-              <p className="ap-eyebrow mb-4 text-[10px] text-ink/45">The House</p>
+              <p className="ap-eyebrow mb-4 text-[10px] text-blush/80">The House</p>
               <ul className="flex flex-col gap-2.5">
                 <li>
-                  <Link href="/about" className="text-sm text-ink/75 transition-colors hover:text-burnt">
+                  <Link href="/about" className={footerLink}>
                     Our Story
                   </Link>
                 </li>
                 <li>
-                  <Link href="/about#heritage" className="text-sm text-ink/75 transition-colors hover:text-burnt">
+                  <Link href="/about#heritage" className={footerLink}>
                     Craft Heritage
                   </Link>
                 </li>
                 <li>
-                  <Link href="/about#journal" className="text-sm text-ink/75 transition-colors hover:text-burnt">
+                  <Link href="/about#journal" className={footerLink}>
                     Journal
                   </Link>
                 </li>
                 <li>
-                  <Link href="/contact" className="text-sm text-ink/75 transition-colors hover:text-burnt">
+                  <Link href="/contact" className={footerLink}>
                     Contact
                   </Link>
                 </li>
@@ -137,17 +140,17 @@ export function Footer() {
 
           {/* Right: Newsletter */}
           <div className="sm:col-span-2 lg:col-span-3">
-            <p className="ap-eyebrow mb-3 text-[10px] text-burnt">Join the list</p>
-            <p className="ap-body mb-4 text-xs text-ink/60">
+            <p className="ap-eyebrow mb-3 text-[10px] text-blush">Join the list</p>
+            <p className="ap-body mb-4 text-xs text-warm-white/65">
               First look at small-run drops, seasonal edits, and private offers.
             </p>
             {status === "done" ? (
-              <p className="border border-line bg-floral px-4 py-3 text-sm text-ink/75">
+              <p className="rounded-[var(--radius-control)] border border-warm-white/20 bg-warm-white/10 px-4 py-3 text-sm text-warm-white">
                 Thank you — you&apos;re on the list!
               </p>
             ) : (
               <form onSubmit={handleSubmit} noValidate>
-                <div className="flex overflow-hidden border border-line bg-floral transition-colors focus-within:border-ink">
+                <div className="flex overflow-hidden rounded-[var(--radius-control)] border border-warm-white/20 bg-warm-white/5 transition-colors focus-within:border-blush">
                   <label htmlFor="footer-nl" className="sr-only">
                     Email for offers
                   </label>
@@ -161,30 +164,30 @@ export function Footer() {
                     }}
                     placeholder="you@example.com"
                     autoComplete="email"
-                    className="min-w-0 flex-1 bg-transparent px-3.5 py-2.5 text-sm text-ink outline-none placeholder:text-ink/35"
+                    className="min-w-0 flex-1 bg-transparent px-3.5 py-2.5 text-sm text-warm-white outline-none placeholder:text-warm-white/45"
                   />
                   <button
                     type="submit"
-                    className="shrink-0 bg-ink px-4 py-2.5 text-[11px] font-medium uppercase tracking-[0.18em] text-floral-900 transition-colors hover:bg-burnt"
+                    className="shrink-0 bg-blush px-4 py-2.5 text-[11px] font-medium uppercase tracking-[0.18em] text-ink transition-colors hover:bg-warm-white"
                   >
                     Join
                   </button>
                 </div>
                 {status === "error" && (
-                  <p role="alert" className="mt-1.5 text-xs text-burnt-400">
+                  <p role="alert" className="mt-1.5 text-xs text-blush">
                     Enter a valid email.
                   </p>
                 )}
-                <label className="mt-3 flex cursor-pointer items-start gap-2 text-[11px] leading-relaxed text-ink/50">
+                <label className="mt-3 flex cursor-pointer items-start gap-2 text-[11px] leading-relaxed text-warm-white/65">
                   <input
                     type="checkbox"
                     checked={agreed}
                     onChange={(e) => setAgreed(e.target.checked)}
-                    className="mt-0.5 shrink-0 accent-burnt"
+                    className="mt-0.5 shrink-0 accent-blush"
                   />
                   <span>
                     I agree to the{" "}
-                    <Link href="/faq#terms" className="underline underline-offset-2 hover:text-burnt">
+                    <Link href="/faq#terms" className="underline underline-offset-2 hover:text-blush">
                       Terms &amp; Privacy Policy
                     </Link>{" "}
                     and consent to updates.
@@ -196,11 +199,11 @@ export function Footer() {
         </div>
 
         {/* ── Row 2: Payment + Trade info + Legal ──────────────── */}
-        <div className="border-t border-line py-6">
+        <div className="border-t border-warm-white/15 py-6">
           <div className="flex flex-col items-center gap-5 lg:flex-row lg:items-center lg:justify-between">
             {/* Payment icons */}
             <div className="flex items-center gap-2.5">
-              <span className="flex h-7 w-11 items-center justify-center border border-line bg-floral px-1.5">
+              <span className="flex h-7 w-11 items-center justify-center rounded-[var(--radius-badge)] border border-warm-white/15 bg-warm-white px-1.5">
                 <svg viewBox="0 0 38 24" className="h-4 w-auto" aria-label="Visa">
                   <rect width="38" height="24" rx="3" fill="white" />
                   <path
@@ -209,7 +212,7 @@ export function Footer() {
                   />
                 </svg>
               </span>
-              <span className="flex h-7 w-11 items-center justify-center border border-line bg-floral px-1.5">
+              <span className="flex h-7 w-11 items-center justify-center rounded-[var(--radius-badge)] border border-warm-white/15 bg-warm-white px-1.5">
                 <svg viewBox="0 0 38 24" className="h-4 w-auto" aria-label="Mastercard">
                   <rect width="38" height="24" rx="3" fill="white" />
                   <circle cx="15" cy="12" r="7" fill="#EB001B" />
@@ -217,42 +220,42 @@ export function Footer() {
                   <path d="M19 6.8a7 7 0 0 1 0 10.4A7 7 0 0 1 19 6.8z" fill="#FF5F00" />
                 </svg>
               </span>
-              <span className="flex h-7 items-center justify-center border border-line bg-floral px-2.5">
+              <span className="flex h-7 items-center justify-center rounded-[var(--radius-badge)] border border-warm-white/15 bg-warm-white px-2.5">
                 <span className="text-[10px] font-bold tracking-wide text-[#097939]">UPI</span>
               </span>
-              <span className="flex h-7 items-center justify-center border border-line bg-floral px-2">
-                <span className="text-[9px] font-medium uppercase leading-none tracking-wide text-ink/60">
+              <span className="flex h-7 items-center justify-center rounded-[var(--radius-badge)] border border-warm-white/15 bg-warm-white px-2">
+                <span className="text-[9px] font-medium uppercase leading-none tracking-wide text-ink">
                   COD
                 </span>
               </span>
             </div>
 
             {/* Trade info */}
-            <div className="text-center text-xs leading-relaxed text-ink/50">
+            <div className="text-center text-xs leading-relaxed text-warm-white/65">
               <p>
                 {SITE.name.toUpperCase()} ATELIER &nbsp;·&nbsp; GSTIN: 07DFPB5512I1ZL &nbsp;·&nbsp; New Delhi
               </p>
               <p>
-                <a href="mailto:support@allpastels.com" className="transition-colors hover:text-burnt">
+                <a href="mailto:support@allpastels.com" className="transition-colors hover:text-blush">
                   support@allpastels.com
                 </a>
                 &nbsp;|&nbsp;
-                <a href="tel:+919220927241" className="transition-colors hover:text-burnt">
+                <a href="tel:+919220927241" className="transition-colors hover:text-blush">
                   +91 9220927241
                 </a>
               </p>
             </div>
 
             {/* Copyright + legal */}
-            <div className="flex items-center gap-4 text-xs text-ink/50">
+            <div className="flex items-center gap-4 text-xs text-warm-white/65">
               <span>© {year} {SITE.name}</span>
-              <Link href="/faq#privacy" className="transition-colors hover:text-burnt">
+              <Link href="/faq#privacy" className="transition-colors hover:text-blush">
                 Privacy
               </Link>
-              <Link href="/faq#terms" className="transition-colors hover:text-burnt">
+              <Link href="/faq#terms" className="transition-colors hover:text-blush">
                 Terms
               </Link>
-              <Link href="/faq#cookies" className="transition-colors hover:text-burnt">
+              <Link href="/faq#cookies" className="transition-colors hover:text-blush">
                 Cookies
               </Link>
             </div>

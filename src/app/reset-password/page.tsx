@@ -34,14 +34,14 @@ export default function ResetPasswordPage() {
       eyebrow="New password"
       title={
         <>
-          Pick a new <em className="font-light italic text-burnt">password</em>.
+          Pick a new <em className="font-light italic text-rose-300">password</em>.
         </>
       }
       subtitle="One new password and everything is exactly where you left it."
       story={{
         headline: (
           <>
-            Right back <em className="font-light italic text-burnt-600">where you left it</em>.
+            Right back <em className="font-light italic text-rose-600">where you left it</em>.
           </>
         ),
         body:
@@ -50,7 +50,7 @@ export default function ResetPasswordPage() {
       steps={STEPS}
     >
       {/* useSearchParams lives behind Suspense so the route still prerenders. */}
-      <Suspense fallback={<p className="ap-eyebrow text-ink/45">Preparing your link…</p>}>
+      <Suspense fallback={<p className="ap-eyebrow text-body">Preparing your link…</p>}>
         <ResetPasswordForm />
       </Suspense>
     </AuthShell>

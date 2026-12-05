@@ -85,7 +85,7 @@ export function GoogleButton({ onSuccess }: GoogleButtonProps) {
           onClick={() =>
             setError("Google sign-in is not configured in this environment. Please use email or phone.")
           }
-          className="flex w-full items-center justify-center gap-3 border border-line bg-floral px-4 py-3.5 text-sm font-medium text-ink transition-colors hover:border-ink/40 hover:bg-surface"
+          className="flex w-full items-center justify-center gap-3 border border-line bg-ivory px-4 py-3.5 text-sm font-medium text-ink transition-colors hover:border-ink/40 hover:bg-surface"
         >
           <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 shrink-0">
             <path
@@ -108,7 +108,7 @@ export function GoogleButton({ onSuccess }: GoogleButtonProps) {
           <span>Continue with Google</span>
         </button>
         {error && (
-          <p role="alert" className="ap-body text-center text-xs text-burnt-400">
+          <p role="alert" className="ap-body text-center text-xs text-rose-300">
             {error}
           </p>
         )}
@@ -121,7 +121,7 @@ export function GoogleButton({ onSuccess }: GoogleButtonProps) {
       {error && (
         <p
           role="alert"
-          className="ap-body mb-5 border border-burnt/40 bg-burnt-900 px-4 py-3 text-sm text-burnt-200"
+          className="ap-body mb-5 border border-rose-300/40 bg-rose-900 px-4 py-3 text-sm text-rose-200"
         >
           {error}
         </p>

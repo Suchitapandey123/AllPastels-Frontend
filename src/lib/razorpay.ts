@@ -92,7 +92,7 @@ export async function openRazorpay(
       name: "AllPastels",
       description: opts.orderNumber,
       prefill: opts.prefill,
-      theme: { color: "#dc7954" },
+      theme: { color: "#98645f" },
       handler: async (response: RazorpayResponse) => {
         try {
           const result = await verifyRazorpay({

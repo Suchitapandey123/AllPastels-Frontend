@@ -107,7 +107,7 @@ export function ProductReviews({ product }: { product: Product }) {
       {/* Heading — mirrored with "The Details" for a balanced two-column band */}
       <div className="mb-6 flex items-center gap-4">
         <span className="h-px flex-1 bg-line" aria-hidden="true" />
-        <h2 className="font-display text-xl italic text-burnt">Customer Reviews</h2>
+        <h2 className="font-display text-xl italic text-rose-300">Customer Reviews</h2>
         <span className="h-px flex-1 bg-line" aria-hidden="true" />
       </div>
 
@@ -115,28 +115,32 @@ export function ProductReviews({ product }: { product: Product }) {
       <div className="flex items-center gap-5 border-b border-line pb-6">
         <div className="flex shrink-0 flex-col items-center">
           <span className="font-display text-[3.25rem] leading-none tabular-nums text-ink">
-            {summary.average.toFixed(1)}
+            {summary.total > 0 ? summary.average.toFixed(1) : "\u2014"}
           </span>
-          <span className="ap-eyebrow mt-2 text-[0.55rem] text-ink/45">Out of 5</span>
+          {summary.total > 0 && (
+            <span className="ap-eyebrow mt-2 text-[0.55rem] text-body">Out of 5</span>
+          )}
         </div>
         <div className="h-14 w-px shrink-0 bg-line" aria-hidden="true" />
         <div className="flex min-w-0 flex-col gap-2">
           <Rating value={summary.average} size="md" />
-          <p className="ap-body text-xs leading-relaxed text-ink/55">
-            Based on {pluralize(summary.total, "review")} from our community
+          <p className="ap-body text-xs leading-relaxed text-body">
+            {summary.total > 0
+              ? `Based on ${pluralize(summary.total, "review")} from our community`
+              : "No reviews yet. Be the first to share how this piece fits."}
           </p>
         </div>
       </div>
 
-      {summary.breakdown.length > 0 && (
+      {summary.total > 0 && summary.breakdown.length > 0 && (
         <div className="mt-5 flex flex-col gap-2.5">
           {summary.breakdown.map((row) => (
             <div key={row.stars} className="flex items-center gap-3">
-              <span className="ap-eyebrow w-6 shrink-0 tabular-nums text-ink/45">{row.stars}★</span>
+              <span className="ap-eyebrow w-6 shrink-0 tabular-nums text-body">{row.stars}★</span>
               <span className="h-1 flex-1 overflow-hidden rounded-full bg-line" role="img" aria-label={`${row.percent}%`}>
-                <span className="block h-full rounded-full bg-burnt-400" style={{ width: `${row.percent}%` }} />
+                <span className="block h-full rounded-full bg-rose-300" style={{ width: `${row.percent}%` }} />
               </span>
-              <span className="ap-eyebrow w-8 shrink-0 text-right tabular-nums text-ink/40">{row.percent}%</span>
+              <span className="ap-eyebrow w-8 shrink-0 text-right tabular-nums text-body">{row.percent}%</span>
             </div>
           ))}
         </div>
@@ -148,7 +152,7 @@ export function ProductReviews({ product }: { product: Product }) {
           {signedIn(session) ? (
             <button
               onClick={() => { setNotice(null); setFormOpen(true); }}
-              className="group flex w-full items-center justify-center gap-2.5 border border-ink/25 px-6 py-3.5 text-[0.65rem] uppercase tracking-[0.22em] text-ink transition-all duration-500 ease-editorial hover:border-burnt hover:bg-burnt hover:text-floral-900"
+              className="group flex w-full items-center justify-center gap-2.5 rounded-[var(--radius-control)] border border-ink/25 px-6 py-3.5 text-[0.65rem] uppercase tracking-[0.22em] text-ink transition-all duration-500 ease-editorial hover:border-primary hover:bg-primary hover:text-on-primary"
             >
               {currentReview ? "Edit your review" : "Write a review"}
               <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-500 group-hover:translate-x-0.5" />
@@ -156,7 +160,7 @@ export function ProductReviews({ product }: { product: Product }) {
           ) : (
             <a
               href="/login"
-              className="group flex w-full items-center justify-center gap-2.5 border border-ink/25 px-6 py-3.5 text-[0.65rem] uppercase tracking-[0.22em] text-ink transition-all duration-500 ease-editorial hover:border-burnt hover:bg-burnt hover:text-floral-900"
+              className="group flex w-full items-center justify-center gap-2.5 rounded-[var(--radius-control)] border border-ink/25 px-6 py-3.5 text-[0.65rem] uppercase tracking-[0.22em] text-ink transition-all duration-500 ease-editorial hover:border-primary hover:bg-primary hover:text-on-primary"
             >
               Sign in to write a review
               <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-500 group-hover:translate-x-0.5" />
@@ -186,7 +190,7 @@ export function ProductReviews({ product }: { product: Product }) {
           <Button variant="outline" size="sm" disabled={page <= 1} onClick={() => setPage((c) => Math.max(1, c - 1))}>
             Previous
           </Button>
-          <p className="ap-eyebrow tabular-nums text-ink/60">Page {list.page} of {list.pageCount}</p>
+          <p className="ap-eyebrow tabular-nums text-body">Page {list.page} of {list.pageCount}</p>
           <Button variant="outline" size="sm" disabled={page >= list.pageCount} onClick={() => setPage((c) => Math.min(list.pageCount, c + 1))}>
             Next
           </Button>
@@ -244,7 +248,7 @@ function ReviewList({
     return (
       <div className="border border-line bg-surface px-6 py-10">
         <h3 className="font-display text-xl text-ink">Reviews couldn&apos;t load</h3>
-        <p className="ap-body mt-2 text-sm text-ink/70">{error}</p>
+        <p className="ap-body mt-2 text-sm text-body">{error}</p>
         <Button onClick={onRetry} variant="outline" size="md" className="mt-5">Try again</Button>
       </div>
     );
@@ -254,10 +258,10 @@ function ReviewList({
     return (
       <div className="border-t border-line py-10 text-center">
         <div className="flex justify-center gap-1.5" aria-hidden="true">
-          {[0,1,2,3,4].map((s) => <StarIcon key={s} filled={false} className="h-5 w-5 text-ink/15" />)}
+          {[0,1,2,3,4].map((s) => <StarIcon key={s} filled={false} className="h-5 w-5 text-ink/25" />)}
         </div>
         <p className="mt-4 font-display text-lg text-ink">No reviews yet</p>
-        <p className="ap-body mt-1.5 text-sm text-ink/55">Be the first to share how this piece fits and wears.</p>
+        <p className="ap-body mt-1.5 text-sm text-body">Be the first to share how this piece fits and wears.</p>
       </div>
     );
   }
@@ -265,10 +269,10 @@ function ReviewList({
   return (
     <div>
       {notice && (
-        <p role="status" className="mb-4 border-l-2 border-burnt-400 bg-surface px-4 py-3 text-sm text-ink/70">{notice}</p>
+        <p role="status" className="mb-4 border-l-2 border-rose-300 bg-surface px-4 py-3 text-sm text-body">{notice}</p>
       )}
       {actionError && (
-        <p role="alert" className="mb-4 border-l-2 border-burnt bg-surface px-4 py-3 text-sm text-ink/70">{actionError}</p>
+        <p role="alert" className="mb-4 border-l-2 border-rose-300 bg-surface px-4 py-3 text-sm text-body">{actionError}</p>
       )}
       <ul className="flex flex-col">
         {reviews.map((review) => {
@@ -280,25 +284,25 @@ function ReviewList({
                   <Rating value={review.rating} />
                   <h3 className="mt-2 font-display text-base leading-snug text-ink">{review.title}</h3>
                 </div>
-                <time dateTime={review.date} className="ap-eyebrow shrink-0 pt-0.5 text-[0.6rem] tabular-nums text-ink/40">
+                <time dateTime={review.date} className="ap-eyebrow shrink-0 pt-0.5 text-[0.6rem] tabular-nums text-body">
                   {new Date(review.date).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
                 </time>
               </div>
-              <p className="mt-2 text-sm leading-relaxed text-ink/70">{review.body}</p>
+              <p className="mt-2 text-sm leading-relaxed text-body">{review.body}</p>
               <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs">
                 <span className="font-medium text-ink">{review.author}</span>
-                {review.sizePurchased && <span className="text-ink/50">Size {review.sizePurchased}</span>}
+                {review.sizePurchased && <span className="text-body">Size {review.sizePurchased}</span>}
                 {review.verifiedPurchase && (
-                  <span className="flex items-center gap-1 text-ash-200">
+                  <span className="flex items-center gap-1 text-sage-200">
                     <CheckIcon className="h-3 w-3" /> Verified
                   </span>
                 )}
-                {isMine && <span className="text-burnt-300">Your review</span>}
+                {isMine && <span className="text-rose-300">Your review</span>}
               </div>
               {isMine && (
                 <div className="mt-2 flex gap-2">
                   <Button onClick={onEdit} variant="ghost" size="sm">Edit</Button>
-                  <Button onClick={onDelete} variant="ghost" size="sm" disabled={deleting} className="text-burnt-300 hover:text-burnt">
+                  <Button onClick={onDelete} variant="ghost" size="sm" disabled={deleting} className="text-rose-300 hover:text-rose-300">
                     {deleting ? "Deleting…" : "Delete"}
                   </Button>
                 </div>
@@ -354,12 +358,12 @@ function WriteReviewForm({ product, existing, onClose, onSubmit }: {
   };
 
   const field = (name: keyof ReviewInput) =>
-    `w-full border bg-floral-900 px-4 py-3 text-sm text-ink placeholder:text-ink/30 focus:outline-none ${errors[name] ? "border-burnt" : "border-line focus:border-ink"}`;
+    `w-full rounded-[var(--radius-control)] border bg-ivory-50 px-4 py-3 text-sm text-ink placeholder:text-ink/30 focus:outline-none ${errors[name] ? "border-rose-300" : "border-line focus:border-ink"}`;
   const labelCls = "ap-body mb-2 block text-sm text-ink";
 
   return (
     <PdpModal open onClose={onClose} labelledBy="ap-write-review-title" eyebrow={product.name} title={existing ? "Edit your review" : "Write a review"}>
-      <p className="ap-body text-ink/65">
+      <p className="ap-body text-body">
         {existing ? "Update your rating or words." : "Share how it fits and how it wears."}
       </p>
       <form onSubmit={handleSubmit} noValidate className="mt-7">
@@ -368,7 +372,7 @@ function WriteReviewForm({ product, existing, onClose, onSubmit }: {
           <div className="flex gap-1.5">
             {[1,2,3,4,5].map((star) => (
               <button key={star} type="button" onClick={() => update("rating", star)} aria-pressed={values.rating === star} aria-label={`${star} star${star > 1 ? "s" : ""}`} className="flex h-11 w-11 items-center justify-center transition-transform hover:scale-110">
-                <StarIcon filled={star <= values.rating} className={`h-6 w-6 ${star <= values.rating ? "text-burnt" : "text-ink/15"}`} />
+                <StarIcon filled={star <= values.rating} className={`h-6 w-6 ${star <= values.rating ? "text-rose-300" : "text-ink/25"}`} />
               </button>
             ))}
           </div>
@@ -376,11 +380,11 @@ function WriteReviewForm({ product, existing, onClose, onSubmit }: {
         <div className="mt-5">
           <label htmlFor="ap-review-title" className={labelCls}>Review title</label>
           <input id="ap-review-title" value={values.title} onChange={(e) => update("title", e.target.value)} aria-invalid={errors.title ? true : undefined} maxLength={120} className={field("title")} placeholder="Sums up your experience" />
-          {errors.title && <p role="alert" className="mt-2 text-xs text-burnt">{errors.title}</p>}
+          {errors.title && <p role="alert" className="mt-2 text-xs text-rose-300">{errors.title}</p>}
         </div>
         <div className="mt-5">
           <label htmlFor="ap-review-size" className={labelCls}>Size you purchased</label>
-          <select id="ap-review-size" value={values.sizePurchased} onChange={(e) => update("sizePurchased", e.target.value)} className="w-full border border-line bg-floral-900 px-4 py-3 text-sm text-ink focus:border-ink focus:outline-none">
+          <select id="ap-review-size" value={values.sizePurchased} onChange={(e) => update("sizePurchased", e.target.value)} className="w-full border border-line bg-ivory-50 px-4 py-3 text-sm text-ink focus:border-ink focus:outline-none">
             <option value="">Not specified</option>
             {product.sizes.map((s) => <option key={s} value={s}>{s}</option>)}
           </select>
@@ -388,12 +392,12 @@ function WriteReviewForm({ product, existing, onClose, onSubmit }: {
         <div className="mt-5">
           <label htmlFor="ap-review-body" className={labelCls}>Your review</label>
           <textarea id="ap-review-body" rows={4} value={values.body} onChange={(e) => update("body", e.target.value)} aria-invalid={errors.body ? true : undefined} maxLength={2000} className={`${field("body")} resize-y`} placeholder="How does it fit? How is the fabric?" />
-          {errors.body && <p role="alert" className="mt-2 text-xs text-burnt">{errors.body}</p>}
+          {errors.body && <p role="alert" className="mt-2 text-xs text-rose-300">{errors.body}</p>}
         </div>
-        {serverError && <p role="alert" className="mt-5 border-l-2 border-burnt-400 bg-surface px-4 py-3 text-sm text-ink/70">{serverError}</p>}
+        {serverError && <p role="alert" className="mt-5 border-l-2 border-rose-300 bg-surface px-4 py-3 text-sm text-body">{serverError}</p>}
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-end">
           <Button onClick={onClose} variant="ghost" size="md" disabled={submitting}>Cancel</Button>
-          <button type="submit" disabled={submitting} className="ap-eyebrow bg-ink px-8 py-4 text-floral-900 transition-colors duration-500 hover:bg-burnt disabled:pointer-events-none disabled:opacity-50">
+          <button type="submit" disabled={submitting} className="ap-eyebrow rounded-[var(--radius-control)] bg-primary px-8 py-4 text-on-primary transition-colors duration-500 hover:bg-primary-hover disabled:pointer-events-none disabled:opacity-50">
             {submitting ? "Saving…" : existing ? "Save changes" : "Post review"}
           </button>
         </div>

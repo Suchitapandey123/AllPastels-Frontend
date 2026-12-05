@@ -57,13 +57,13 @@ export default function AboutPage() {
       {/* Masthead — ledger row, oversized statement, studio portrait.
           One bold move: the headline set at poster scale against the
           portrait; everything below stays quiet. */}
-      <section className="relative overflow-hidden bg-floral">
+      <section className="relative overflow-hidden bg-ivory">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <span className="absolute -top-20 left-[35%] h-56 w-56 rounded-full bg-powder/40 blur-3xl" />
-          <span className="absolute -bottom-24 right-[-2%] h-64 w-64 rounded-full bg-ash/60 blur-3xl" />
+          <span className="absolute -top-20 left-[35%] h-56 w-56 rounded-full bg-rose-700/40 blur-3xl" />
+          <span className="absolute -bottom-24 right-[-2%] h-64 w-64 rounded-full bg-sage-800/60 blur-3xl" />
         </div>
         <Container width="wide" className="relative pb-14 pt-10 sm:pb-20 sm:pt-14">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-y border-ink/15 py-3 text-[0.78rem] text-ink/60">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-y border-ink/15 py-3 text-[0.78rem] text-body">
             <p>Our story</p>
             <p className="hidden sm:block">Jaipur studio · natural fabrics</p>
             <p>Small runs, made to last</p>
@@ -75,9 +75,9 @@ export default function AboutPage() {
                 <h1 className="text-[clamp(2.5rem,5.5vw,4.75rem)] leading-[1.0] tracking-[-0.02em] text-ink">
                   More than
                   <br />
-                  <em className="font-light text-burnt">what you wear.</em>
+                  <em className="font-light text-rose-300">what you wear.</em>
                 </h1>
-                <p className="mt-6 max-w-[52ch] text-[1.02rem] leading-relaxed text-ink/70 first-letter:font-display first-letter:text-[2.6em] first-letter:leading-[0.9] first-letter:float-left first-letter:mr-2 first-letter:text-burnt">
+                <p className="mt-6 max-w-[52ch] text-[1.02rem] leading-relaxed text-body first-letter:font-display first-letter:text-[2.6em] first-letter:leading-[0.9] first-letter:float-left first-letter:mr-2 first-letter:text-rose-300">
                   We started AllPastels because we were tired of loving clothes
                   that stopped being wearable within a season. So we built a
                   brand around making less, better — out of fabrics that get
@@ -107,7 +107,7 @@ export default function AboutPage() {
                 sizes="(max-width: 1024px) 100vw, 32vw"
                 preload
               />
-              <p className="mt-3 text-[0.8rem] leading-relaxed text-ink/50">
+              <p className="mt-3 text-[0.8rem] leading-relaxed text-body">
                 Cut from cloth that gets better with every wash.
               </p>
             </Reveal>
@@ -123,7 +123,7 @@ export default function AboutPage() {
           <h2 className="text-[clamp(2rem,4.5vw,3.5rem)] text-ink">
             Four things we hold to
           </h2>
-          <p className="ap-body mt-5 max-w-xl text-ink/70">
+          <p className="ap-body mt-5 max-w-xl text-body">
             These shape every decision from which fabric we source to when we
             retire a style.
           </p>
@@ -146,7 +146,7 @@ export default function AboutPage() {
                 <h3 className="font-display text-[1.3rem] leading-snug text-ink">
                   {principle.title}
                 </h3>
-                <p className="ap-body max-w-xl text-ink/70">{principle.body}</p>
+                <p className="ap-body max-w-xl text-body">{principle.body}</p>
               </article>
             </Reveal>
           ))}
@@ -160,7 +160,7 @@ export default function AboutPage() {
             <h2 className="text-[clamp(2rem,4.5vw,3.5rem)] text-ink">
               The story so far
             </h2>
-            <p className="ap-body mt-5 max-w-md text-ink/70">
+            <p className="ap-body mt-5 max-w-md text-body">
               Three chapters, one principle throughout: make less, better.
             </p>
             <div className="mt-8 overflow-hidden">
@@ -175,7 +175,7 @@ export default function AboutPage() {
                 sizes="(max-width: 1024px) 100vw, 45vw"
               />
             </div>
-            <p className="mt-3 text-[0.8rem] leading-relaxed text-ink/50">
+            <p className="mt-3 text-[0.8rem] leading-relaxed text-body">
               From the AllPastels lookbook.
             </p>
           </div>
@@ -185,12 +185,12 @@ export default function AboutPage() {
               <Reveal key={entry.year} as="li" variant="up" delay={index * 100} className="relative py-7 first:pt-1 last:pb-1">
                 <span
                   aria-hidden="true"
-                  className="absolute -left-[37px] top-9 h-3 w-3 rounded-full border-2 border-surface bg-burnt first:top-3"
+                  className="absolute -left-[37px] top-9 h-3 w-3 rounded-full border-2 border-surface bg-rose-300 first:top-3"
                 />
                 <p className="font-display text-[1.35rem] text-ink">
                   {entry.year}
                 </p>
-                <p className="ap-body mt-3 max-w-xl text-ink/70">{entry.body}</p>
+                <p className="ap-body mt-3 max-w-xl text-body">{entry.body}</p>
               </Reveal>
             ))}
           </ol>
@@ -198,13 +198,13 @@ export default function AboutPage() {
       </Section>
 
       {/* Careers — sage band, quiet close. */}
-      <Section space="default" tone="ash" id="careers">
+      <Section space="default" tone="sage" id="careers">
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <Reveal variant="up" className="min-w-0">
             <h2 className="text-[clamp(2rem,4vw,3.25rem)] text-ink">
               Work with us
             </h2>
-            <p className="ap-body mt-5 max-w-md text-ink/70">
+            <p className="ap-body mt-5 max-w-md text-body">
               We are a small team and we hire slowly. If you care about
               construction, fabric and the details that make clothing last, we
               would like to hear from you.

@@ -69,7 +69,7 @@ export function CancelOrderButton({
         <button
           type="button"
           onClick={openDialog}
-          className="ap-eyebrow text-ink/50 transition-colors duration-300 hover:text-burnt"
+          className="ap-eyebrow text-body transition-colors duration-300 hover:text-rose-300"
         >
           Cancel order
         </button>
@@ -84,7 +84,7 @@ export function CancelOrderButton({
       >
         {success ? (
           <div aria-live="polite">
-            <p className="ap-body text-sm text-ink/70">
+            <p className="ap-body text-sm text-body">
               Order <span className="text-ink">{order.id}</span> has been
               cancelled. Any reserved stock has been returned to the boutique.
             </p>
@@ -101,14 +101,14 @@ export function CancelOrderButton({
           </div>
         ) : (
           <div>
-            <p className="ap-body text-sm text-ink/70">
+            <p className="ap-body text-sm text-body">
               Order <span className="text-ink">{order.id}</span> will be
               cancelled and this cannot be undone. If you need a different
               arrangement, contact the boutique instead.
             </p>
 
             {error && (
-              <p role="alert" className="ap-body mt-4 text-sm text-burnt">
+              <p role="alert" className="ap-body mt-4 text-sm text-rose-300">
                 {error}
               </p>
             )}

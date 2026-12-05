@@ -66,7 +66,7 @@ function DiscoveryCard({
         // of its fixed-height grid track on desktop. Sizing the `fill` image's
         // own parent is what guarantees a resolved height — no zero-height
         // parent and no grey band behind the photograph.
-        "group relative block w-full overflow-hidden rounded-lg bg-ash-800",
+        "group relative block w-full overflow-hidden rounded-[var(--radius-media)] bg-sage-800 ring-1 ring-line/70",
         large ? "aspect-[4/5]" : "aspect-[16/10]",
         "lg:aspect-auto lg:h-full",
       )}
@@ -81,14 +81,14 @@ function DiscoveryCard({
         sizes={large ? "(max-width: 1024px) 100vw, 50vw" : "(max-width: 1024px) 100vw, 25vw"}
         className="object-cover transition-transform duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-ash-100/80 via-ash-100/20 to-transparent" />
+      <div className="absolute inset-0 bg-charcoal-200/35" />
 
       <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7">
         <h3
           className={
             large
-              ? "text-[clamp(1.75rem,3.5vw,2.75rem)] text-floral"
-              : "text-xl text-floral sm:text-2xl"
+              ? "text-[clamp(1.75rem,3.5vw,2.75rem)] text-ivory"
+              : "text-xl text-ivory sm:text-2xl"
           }
         >
           {item.title}
@@ -96,14 +96,14 @@ function DiscoveryCard({
         <p
           className={
             large
-              ? "ap-body mt-3 max-w-sm text-sm text-floral-700/85"
-              : "ap-body mt-2 max-w-xs text-xs text-floral-700/80"
+              ? "ap-body mt-3 max-w-sm text-sm text-ivory-100/90"
+              : "ap-body mt-2 max-w-xs text-xs text-ivory-100/85"
           }
         >
           {item.description}
         </p>
 
-        <ArrowRightIcon className="mt-4 h-5 w-5 -translate-x-2 text-cotton opacity-0 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0 group-hover:opacity-100" />
+        <ArrowRightIcon className="mt-4 h-5 w-5 -translate-x-2 text-rose-700 opacity-0 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0 group-hover:opacity-100" />
       </div>
     </Link>
   );

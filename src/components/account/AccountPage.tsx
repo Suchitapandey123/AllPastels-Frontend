@@ -162,31 +162,31 @@ export function AccountPage() {
     <section className="bg-cream pb-16 pt-8 sm:pb-20 sm:pt-12 lg:pb-24 lg:pt-14">
       <Container>
         {/* ---------------------------------------------- Profile header */}
-        <header className="ap-anim-rise overflow-hidden border border-line bg-ash-900">
+        <header className="ap-anim-rise overflow-hidden border border-line bg-sage-900">
           {/* Editorial greeting band */}
           <div className="relative flex flex-col gap-7 p-7 sm:p-10 lg:flex-row lg:items-end lg:justify-between lg:gap-10 lg:p-12">
             <div className="flex min-w-0 items-center gap-5 sm:gap-7">
               <span
                 aria-hidden="true"
-                className="grid h-16 w-16 shrink-0 place-items-center rounded-full border border-ink/10 bg-ink font-display text-2xl text-floral-900 shadow-lg sm:h-24 sm:w-24 sm:text-[2rem]"
+                className="grid h-16 w-16 shrink-0 place-items-center rounded-full border border-primary/20 bg-primary font-display text-2xl text-on-primary shadow-lg sm:h-24 sm:w-24 sm:text-[2rem]"
               >
                 {initialsOf(session.name)}
               </span>
 
               <div className="min-w-0">
-                <p className="ap-eyebrow flex items-center gap-3 text-burnt">
-                  <span aria-hidden="true" className="h-px w-6 bg-burnt/50" />
+                <p className="ap-eyebrow flex items-center gap-3 text-rose-300">
+                  <span aria-hidden="true" className="h-px w-6 bg-rose-300/50" />
                   Members&apos; space
                 </p>
                 <h1 className="mt-2.5 text-[clamp(2rem,4.5vw,3.15rem)] leading-[1.02] tracking-[-0.025em]">
-                  Hello, <em className="font-light italic text-burnt">{firstName}</em>.
+                  Hello, <em className="font-light italic text-rose-300">{firstName}</em>.
                 </h1>
                 <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5">
-                  <p className="ap-body min-w-0 truncate text-sm text-ink/70">
+                  <p className="ap-body min-w-0 truncate text-sm text-body">
                     {session.email ?? session.phone}
                   </p>
                   <span aria-hidden="true" className="hidden h-3 w-px bg-line sm:block" />
-                  <p className="ap-eyebrow text-[10px] text-ink/45">Member since {joined}</p>
+                  <p className="ap-eyebrow text-[10px] text-body">Member since {joined}</p>
                 </div>
               </div>
             </div>
@@ -196,7 +196,6 @@ export function AccountPage() {
                 href="/shop"
                 variant="primary"
                 size="sm"
-                className="border-ink bg-ink text-floral-900 hover:border-ink/90 hover:bg-ink/90"
                 withArrow
               >
                 Continue shopping
@@ -207,7 +206,7 @@ export function AccountPage() {
             </div>
           </div>
 
-          <dl className="grid grid-cols-3 border-t border-line bg-floral/80">
+          <dl className="grid grid-cols-3 border-t border-line bg-ivory/80">
             {stats.map((stat, index) => (
               <button
                 key={stat.label}
@@ -218,7 +217,7 @@ export function AccountPage() {
                   index > 0 && "border-l border-line",
                 )}
               >
-                <dt className="ap-eyebrow text-[10px] text-ink/50 transition-colors group-hover:text-burnt">
+                <dt className="ap-eyebrow text-[10px] text-body transition-colors group-hover:text-rose-300">
                   {stat.label}
                 </dt>
                 <dd className="mt-2 font-display text-3xl leading-none text-ink sm:text-[2.15rem]">
@@ -300,7 +299,7 @@ function AccountLoading() {
   return (
     <div className="flex min-h-[45svh] flex-col items-center justify-center gap-4 py-24 text-center">
       <span aria-hidden="true" className="h-px w-16 bg-line" />
-      <p className="ap-eyebrow text-ink/45">Loading your account…</p>
+      <p className="ap-eyebrow text-body">Loading your account…</p>
     </div>
   );
 }

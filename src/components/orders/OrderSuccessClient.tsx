@@ -57,7 +57,7 @@ export function OrderSuccessClient({
     return (
       <Container className="py-20 sm:py-28">
         <div className="mx-auto max-w-2xl" aria-busy="true">
-          <div className="mx-auto h-16 w-16 animate-pulse rounded-full bg-line" />
+          <div className="mx-auto h-16 w-16 animate-pulse rounded-[var(--radius-media)] bg-line" />
           <div className="mx-auto mt-7 h-8 w-64 animate-pulse rounded-sm bg-line" />
           <div className="mx-auto mt-4 h-4 w-80 animate-pulse rounded-sm bg-line" />
           <div className="mt-10 h-72 animate-pulse rounded-sm bg-line" />
@@ -70,11 +70,11 @@ export function OrderSuccessClient({
     return (
       <Container className="py-20 sm:py-28">
         <div className="mx-auto max-w-lg text-center">
-          <p className="ap-eyebrow text-burnt">Order confirmation</p>
+          <p className="ap-eyebrow text-rose-300">Order confirmation</p>
           <h1 className="mt-4 text-[clamp(2rem,5vw,3.25rem)]">
             We could not load this order
           </h1>
-          <p role="alert" className="ap-body mx-auto mt-4 max-w-md text-ink/65">
+          <p role="alert" className="ap-body mx-auto mt-4 max-w-md text-body">
             {error ??
               "The order may still be processing. Please check your email or look it up with your order number."}
           </p>

@@ -37,7 +37,7 @@ export function CartPage() {
   if (!hydrated || (cartLoading && cart.length === 0)) {
     return (
       <div className="py-24 text-center">
-        <p className="ap-eyebrow text-ink/40">Loading your bag…</p>
+        <p className="ap-eyebrow text-body">Loading your bag…</p>
       </div>
     );
   }
@@ -47,7 +47,7 @@ export function CartPage() {
       <div className="flex flex-col items-center gap-7 px-5 py-24 text-center sm:py-32">
         <div>
           <h1 className="text-[clamp(2rem,5vw,3.25rem)]">Sign in to see your bag</h1>
-          <p className="ap-body mx-auto mt-4 max-w-sm text-ink/65">
+          <p className="ap-body mx-auto mt-4 max-w-sm text-body">
             Your bag is saved to your account. Sign in to pick up where you left
             off, or create an account to start one.
           </p>
@@ -69,7 +69,7 @@ export function CartPage() {
       <div className="flex flex-col items-center gap-7 px-5 py-24 text-center sm:py-32">
         <div>
           <h1 className="text-[clamp(2rem,5vw,3.25rem)]">We couldn&apos;t load your bag</h1>
-          <p role="alert" className="ap-body mx-auto mt-4 max-w-sm text-ink/65">
+          <p role="alert" className="ap-body mx-auto mt-4 max-w-sm text-body">
             {cartError}
           </p>
         </div>
@@ -85,7 +85,7 @@ export function CartPage() {
       <div className="flex flex-col items-center gap-7 px-5 py-24 text-center sm:py-32">
         <div>
           <h1 className="text-[clamp(2rem,5vw,3.25rem)]">Your bag is empty</h1>
-          <p className="ap-body mx-auto mt-4 max-w-sm text-ink/65">
+          <p className="ap-body mx-auto mt-4 max-w-sm text-body">
             Nothing here yet. Start with the pieces everyone comes back for, or
             browse the new arrivals.
           </p>
@@ -112,14 +112,14 @@ export function CartPage() {
   return (
     <div className="mx-auto w-full max-w-[1400px] px-5 py-10 sm:px-8 sm:py-14 lg:px-12">
       <h1 className="text-[clamp(2rem,4.5vw,3.25rem)]">Your bag</h1>
-      <p className="ap-eyebrow mt-3 text-ink/45">{pluralize(cartCount, "item")}</p>
+      <p className="ap-eyebrow mt-3 text-body">{pluralize(cartCount, "item")}</p>
 
       {cartError && (
         <div
           role="alert"
-          className="mt-6 flex flex-wrap items-center justify-between gap-3 border border-burnt/40 bg-burnt-900 px-4 py-3"
+          className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-control)] border border-rose-300/40 bg-rose-900 px-4 py-3"
         >
-          <p className="ap-body text-sm text-burnt-200">{cartError}</p>
+          <p className="ap-body text-sm text-rose-200">{cartError}</p>
           <div className="flex items-center gap-4">
             <button
               type="button"
@@ -127,14 +127,14 @@ export function CartPage() {
                 clearCartError();
                 void refreshCart();
               }}
-              className="ap-eyebrow text-burnt underline underline-offset-4"
+              className="ap-eyebrow text-rose-300 underline underline-offset-4"
             >
               Retry
             </button>
             <button
               type="button"
               onClick={clearCartError}
-              className="ap-eyebrow text-ink/45 underline underline-offset-4"
+              className="ap-eyebrow text-body underline underline-offset-4"
             >
               Dismiss
             </button>
@@ -153,7 +153,7 @@ export function CartPage() {
               >
                 <Link
                   href={`/products/${line.product.slug}`}
-                  className="relative h-32 w-24 shrink-0 overflow-hidden bg-surface sm:h-40 sm:w-32"
+                  className="relative h-32 w-24 shrink-0 overflow-hidden rounded-[var(--radius-media)] bg-surface sm:h-40 sm:w-32"
                 >
                   <Image
                     src={productImageUrl(line.product, 0, { width: 260 })}
@@ -167,20 +167,20 @@ export function CartPage() {
                 <div className="flex min-w-0 flex-1 flex-col">
                   <div className="flex items-start justify-between gap-4">
                     <div className="min-w-0">
-                      <p className="ap-eyebrow text-ink/45">{line.product.categoryLabel}</p>
+                      <p className="ap-eyebrow text-body">{line.product.categoryLabel}</p>
                       <h2 className="mt-1.5">
                         <Link
                           href={`/products/${line.product.slug}`}
-                          className="text-sm transition-colors hover:text-burnt sm:text-base"
+                          className="text-sm transition-colors hover:text-sage-300 sm:text-base"
                         >
                           {line.product.name}
                         </Link>
                       </h2>
-                      <p className="ap-body mt-1.5 text-xs text-ink/55">
+                      <p className="ap-body mt-1.5 text-xs text-body">
                         {line.product.colors[0]?.name} · Size {line.size}
                       </p>
                       {cartStockIssue(line.product.stock, line.quantity) && (
-                        <p role="alert" className="ap-body mt-2 text-xs font-medium text-burnt">
+                        <p role="alert" className="ap-body mt-2 text-xs font-medium text-rose-300">
                           {cartStockIssue(line.product.stock, line.quantity)}
                         </p>
                       )}
@@ -192,14 +192,14 @@ export function CartPage() {
                       disabled={isLinePending(line.productId)}
                       aria-label={`Remove ${line.product.name} from bag`}
                       aria-busy={isLinePending(line.productId)}
-                      className="-mr-2 -mt-2 flex h-10 w-10 shrink-0 items-center justify-center text-ink/50 transition-colors hover:text-burnt disabled:cursor-wait disabled:opacity-40"
+                      className="-mr-2 -mt-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-control)] text-body transition-colors hover:bg-surface hover:text-sage-300 disabled:cursor-wait disabled:opacity-40"
                     >
                       <CloseIcon className="h-4 w-4" />
                     </button>
                   </div>
 
                   <div className="mt-auto flex flex-wrap items-end justify-between gap-4 pt-5">
-                    <div className="flex items-center border border-line">
+                    <div className="flex items-center overflow-hidden rounded-[var(--radius-control)] border border-line">
                       <button
                         type="button"
                         onClick={() => void setQuantity(line.productId, line.quantity - 1)}
@@ -234,7 +234,7 @@ export function CartPage() {
                     <div className="text-right">
                       <p className="text-sm tabular-nums text-ink">{formatPrice(line.lineTotal)}</p>
                       {line.quantity > 1 && (
-                        <p className="ap-eyebrow mt-0.5 text-ink/40">
+                        <p className="ap-eyebrow mt-0.5 text-body">
                           {formatPrice(line.product.price)} each
                         </p>
                       )}
@@ -247,7 +247,7 @@ export function CartPage() {
 
           <Link
             href="/shop"
-            className="ap-eyebrow mt-8 inline-flex items-center gap-2 text-burnt transition-opacity hover:opacity-70"
+            className="ap-eyebrow mt-8 inline-flex items-center gap-2 text-sage-300 transition-opacity hover:opacity-70"
           >
             Continue shopping
             <ArrowRightIcon className="h-3.5 w-3.5" />
@@ -256,31 +256,31 @@ export function CartPage() {
 
         {/* Summary */}
         <aside className="lg:sticky lg:top-28 lg:self-start">
-          <div className="bg-surface p-6 sm:p-8">
+          <div className="rounded-[var(--radius-media)] border border-line bg-surface p-6 sm:p-8">
             <h2 className="text-xl">Order summary</h2>
 
             {/* Free shipping progress */}
             <div className="mt-6">
               {shippingQuote.flatRate === 0 ? (
-                <p className="ap-body text-sm text-ash-200">
+                <p className="ap-body text-sm text-sage-200">
                   Shipping is free on every order.
                 </p>
               ) : shippingQuote.hasFreeShippingTier ? (
                 shippingQuote.remaining > 0 ? (
-                  <p className="ap-body text-sm text-ink/70">
+                  <p className="ap-body text-sm text-body">
                     You are{" "}
-                    <span className="text-burnt">
+                    <span className="text-rose-300">
                       {formatPrice(shippingQuote.remaining)}
                     </span>{" "}
                     away from complimentary shipping.
                   </p>
                 ) : (
-                  <p className="ap-body text-sm text-ash-200">
+                  <p className="ap-body text-sm text-sage-200">
                     Your order ships free — nice one.
                   </p>
                 )
               ) : (
-                <p className="ap-body text-sm text-ink/70">
+                <p className="ap-body text-sm text-body">
                   Shipping is {formatPrice(shippingQuote.shipping)}.
                 </p>
               )}
@@ -295,14 +295,14 @@ export function CartPage() {
                   aria-label="Progress toward free shipping"
                 >
                   <div
-                    className="h-full bg-burnt transition-[width] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                    className="h-full bg-sage-300 transition-[width] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
                     style={{ width: `${shippingQuote.progress}%` }}
                   />
                 </div>
               )}
             </div>
 
-            <dl className="ap-body mt-7 flex flex-col gap-3 border-t border-line pt-6 text-ink/70">
+            <dl className="ap-body mt-7 flex flex-col gap-3 border-t border-line pt-6 text-body">
               <div className="flex justify-between gap-4">
                 <dt>Subtotal</dt>
                 <dd className="tabular-nums text-ink">{formatPrice(cartSubtotal)}</dd>
@@ -337,7 +337,7 @@ export function CartPage() {
                 >
                   Checkout unavailable
                 </Button>
-                <p role="alert" className="ap-body mt-4 text-center text-xs text-burnt">
+                <p role="alert" className="ap-body mt-4 text-center text-xs text-rose-300">
                   Remove out-of-stock items or reduce quantities to continue.
                 </p>
               </>
@@ -347,7 +347,7 @@ export function CartPage() {
               </Button>
             )}
 
-            <p className="ap-body mt-4 text-center text-xs text-ink/50">
+            <p className="ap-body mt-4 text-center text-xs text-body">
               {taxQuote.ratePercent > 0
                 ? "Taxes calculated at checkout."
                 : "Taxes included."}{" "}

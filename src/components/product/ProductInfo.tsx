@@ -57,12 +57,12 @@ function Accordion({
         aria-controls={`${baseId}-panel`}
         className="group flex w-full items-center justify-between gap-4 py-4 text-left"
       >
-        <span className="ap-eyebrow text-ink/65 transition-colors duration-300 group-hover:text-ink">
+        <span className="ap-eyebrow text-body transition-colors duration-300 group-hover:text-ink">
           {label}
         </span>
         <PlusIcon
           className={cn(
-            "h-4 w-4 shrink-0 text-ink/60 transition-transform duration-500 ease-editorial",
+            "h-4 w-4 shrink-0 text-body transition-transform duration-500 ease-editorial",
             open && "rotate-45",
           )}
         />
@@ -161,12 +161,12 @@ export function ProductInfo({
     <div className="flex flex-col">
       {/* Category + wishlist */}
       <div className="flex items-start justify-between gap-4">
-        <p className="ap-eyebrow text-burnt">{product.categoryLabel}</p>
+        <p className="ap-eyebrow text-rose-300">{product.categoryLabel}</p>
         <WishlistButton
           productId={product.id}
           productName={product.name}
           size="md"
-          className="-mt-1.5 shrink-0 border border-line bg-floral hover:border-ink/40 hover:bg-floral"
+          className="-mt-1.5 shrink-0 border border-line bg-ivory hover:border-ink/40 hover:bg-ivory"
         />
       </div>
 
@@ -180,9 +180,11 @@ export function ProductInfo({
         href="#reviews"
         className="mt-3 inline-flex w-fit items-center gap-3 transition-opacity hover:opacity-75"
       >
-        <Rating value={product.rating} reviewCount={product.reviewCount} size="md" />
-        <span className="ap-eyebrow normal-case tracking-normal text-burnt underline underline-offset-4">
-          Read reviews
+        {product.reviewCount > 0 && (
+          <Rating value={product.rating} reviewCount={product.reviewCount} size="md" />
+        )}
+        <span className="ap-eyebrow normal-case tracking-normal text-rose-300 underline underline-offset-4">
+          {product.reviewCount > 0 ? "Read reviews" : "Be the first to review"}
         </span>
       </a>
 
@@ -193,21 +195,21 @@ export function ProductInfo({
         </span>
         {product.compareAtPrice && (
           <>
-            <span className="text-base tabular-nums text-ink/40 line-through">
+            <span className="text-base tabular-nums text-body line-through">
               {formatPrice(product.compareAtPrice)}
             </span>
-            <span className="ap-eyebrow bg-cotton-500 px-2.5 py-1 text-[0.625rem] text-ash-100">
+            <span className="ap-eyebrow bg-rose-500 px-2.5 py-1 text-[0.625rem] text-on-primary">
               Save {discount}%
             </span>
           </>
         )}
       </div>
-      <p className="ap-body mt-2 text-xs text-ink/55">Inclusive of all taxes</p>
+      <p className="ap-body mt-2 text-xs text-body">Inclusive of all taxes</p>
 
       {/* Colours */}
       {product.colors.length > 0 && (
         <fieldset className="mt-4 border-t border-line pt-4">
-          <legend className="ap-eyebrow mb-3 text-ink/55">
+          <legend className="ap-eyebrow mb-3 text-body">
             Colour <span className="text-ink">· {color}</span>
           </legend>
           <div className="flex flex-wrap gap-2.5">
@@ -222,8 +224,8 @@ export function ProductInfo({
                 className={cn(
                   "h-9 w-9 rounded-full ring-offset-[3px] ring-offset-canvas transition-all duration-300",
                   color === option.name
-                    ? "ring-2 ring-ink"
-                    : "ring-1 ring-line hover:scale-105 hover:ring-ink/40",
+                    ? "ring-2 ring-primary"
+                    : "ring-1 ring-line hover:scale-105 hover:ring-primary/40",
                 )}
                 style={{ backgroundColor: option.hex }}
               />
@@ -234,20 +236,20 @@ export function ProductInfo({
 
       {/* Sizes */}
       <fieldset className={cn("mt-3", product.colors.length === 0 && "border-t border-line pt-4")}>
-        <legend className="ap-eyebrow mb-3 flex w-full items-center justify-between gap-4 text-ink/55">
+        <legend className="ap-eyebrow mb-3 flex w-full items-center justify-between gap-4 text-body">
           <span>
             Size
             {size ? (
               <span className="text-ink"> · {size}</span>
             ) : (
-              <span aria-hidden="true" className="text-burnt"> *</span>
+              <span aria-hidden="true" className="text-rose-300"> *</span>
             )}
             <span className="sr-only">required</span>
           </span>
           <button
             type="button"
             onClick={() => setSizeGuideOpen(true)}
-            className="ap-eyebrow normal-case tracking-normal text-burnt underline underline-offset-4 transition-opacity hover:opacity-70"
+            className="ap-eyebrow normal-case tracking-normal text-rose-300 underline underline-offset-4 transition-opacity hover:opacity-70"
           >
             Size guide
           </button>
@@ -264,10 +266,10 @@ export function ProductInfo({
               }}
               aria-pressed={size === option}
               className={cn(
-                "flex min-h-10 items-center justify-center rounded-[2px] border px-3 text-[0.8125rem] tracking-wider transition-all duration-300",
+                "flex min-h-10 items-center justify-center rounded-[var(--radius-control)] border px-3 text-[0.8125rem] tracking-wider transition-all duration-300",
                 size === option
-                  ? "border-ink bg-ink text-floral shadow-[inset_0_0_0_1px_rgba(255,248,239,0.12)]"
-                  : "border-line bg-transparent text-ink hover:border-burnt/60 hover:bg-surface",
+                  ? "border-primary bg-blush text-ink shadow-[inset_0_0_0_1px_rgba(152,100,95,0.22)]"
+                  : "border-line bg-transparent text-heading hover:border-primary/40 hover:bg-blush/35",
                 soldOut && "cursor-not-allowed opacity-50 hover:border-line hover:bg-transparent",
               )}
               disabled={soldOut}
@@ -278,7 +280,7 @@ export function ProductInfo({
         </div>
 
         {error && (
-          <p role="alert" className="ap-body mt-3 text-xs text-burnt">
+          <p role="alert" className="ap-body mt-3 text-xs text-rose-300">
             Please select a size to continue.
           </p>
         )}
@@ -287,18 +289,18 @@ export function ProductInfo({
       {/* Quantity */}
       <div className="mt-3 flex items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <span className="ap-eyebrow text-ink/55">Qty</span>
+          <span className="ap-eyebrow text-body">Qty</span>
           <div
             role="group"
             aria-label="Quantity"
-            className="flex h-10 items-center rounded-full border border-line bg-surface transition-colors duration-300 hover:border-ink/40"
+            className="flex h-10 items-center rounded-[var(--radius-control)] border border-line bg-surface transition-colors duration-300 hover:border-ink/40"
           >
             <button
               type="button"
               onClick={() => setQty((value) => Math.max(1, value - 1))}
               disabled={qty <= 1 || soldOut}
               aria-label="Decrease quantity"
-              className="flex h-full w-10 items-center justify-center rounded-l-full text-ink/75 transition-all duration-300 hover:text-burnt active:scale-90 disabled:cursor-not-allowed disabled:text-ink/25 disabled:hover:text-ink/25"
+              className="flex h-full w-10 items-center justify-center rounded-l-[var(--radius-control)] text-body transition-all duration-300 hover:text-sage-300 active:scale-90 disabled:cursor-not-allowed disabled:text-ink/25 disabled:hover:text-ink/25"
             >
               <MinusIcon className="h-4 w-4" />
             </button>
@@ -313,7 +315,7 @@ export function ProductInfo({
               onClick={() => setQty((value) => Math.min(qtyMax, value + 1))}
               disabled={qty >= qtyMax || soldOut}
               aria-label="Increase quantity"
-              className="flex h-full w-10 items-center justify-center rounded-r-full text-ink/75 transition-all duration-300 hover:text-burnt active:scale-90 disabled:cursor-not-allowed disabled:text-ink/25 disabled:hover:text-ink/25"
+              className="flex h-full w-10 items-center justify-center rounded-r-[var(--radius-control)] text-body transition-all duration-300 hover:text-sage-300 active:scale-90 disabled:cursor-not-allowed disabled:text-ink/25 disabled:hover:text-ink/25"
             >
               <PlusIcon className="h-4 w-4" />
             </button>
@@ -321,13 +323,13 @@ export function ProductInfo({
         </div>
 
         {lowStock && (
-          <p className="ap-eyebrow text-burnt-300">Only {product.stock} left</p>
+          <p className="ap-eyebrow text-rose-300">Only {product.stock} left</p>
         )}
       </div>
 
       {/* Actions */}
       {soldOut && (
-        <span className="ap-eyebrow mt-4 inline-flex w-fit items-center bg-cotton-500 px-2.5 py-1 text-[0.625rem] text-ash-100">
+        <span className="ap-eyebrow mt-4 inline-flex w-fit items-center bg-rose-500 px-2.5 py-1 text-[0.625rem] text-on-primary">
           Out of stock
         </span>
       )}
@@ -340,8 +342,8 @@ export function ProductInfo({
         className={cn(
           "mt-3 flex h-11 w-full items-center justify-center gap-2.5 px-6 text-[0.6875rem] font-medium uppercase tracking-[0.24em] transition-all duration-500 ease-editorial active:scale-[0.99]",
           soldOut
-            ? "cursor-not-allowed bg-ink/10 text-ink/50"
-            : "bg-burnt text-floral-900 hover:bg-burnt-400 hover:shadow-[0_1.25rem_2rem_-1.25rem_rgba(220,121,84,0.55)]",
+            ? "cursor-not-allowed bg-ink/10 text-body/70"
+            : "bg-primary text-on-primary hover:bg-primary-hover hover:shadow-[0_1.25rem_2rem_-1.25rem_rgba(152,100,95,0.45)]",
           (adding || buying) && "cursor-wait opacity-70",
         )}
       >
@@ -366,7 +368,7 @@ export function ProductInfo({
           "mt-2 flex h-11 w-full items-center justify-center gap-2.5 border px-6 text-[0.6875rem] font-medium uppercase tracking-[0.24em] transition-all duration-500 ease-editorial active:scale-[0.99]",
           soldOut
             ? "cursor-not-allowed border-line text-ink/35"
-            : "border-ink/25 text-ink hover:border-ink hover:bg-ink hover:text-floral",
+            : "border-ink/25 text-ink hover:border-ink hover:bg-ink hover:text-on-primary",
           (buying || adding) && "cursor-wait opacity-70",
         )}
       >
@@ -381,7 +383,7 @@ export function ProductInfo({
       </button>
 
       {addError && (
-        <p role="alert" className="ap-body mt-3 text-xs text-burnt">
+        <p role="alert" className="ap-body mt-3 text-xs text-rose-300">
           {addError}
         </p>
       )}
@@ -389,29 +391,29 @@ export function ProductInfo({
       {/* Service promises */}
       <ul className="mt-3 grid grid-cols-3 gap-2 border-y border-line py-2.5">
         <li className="flex flex-col items-center gap-1 text-center">
-          <TruckIcon className="h-5 w-5 text-burnt" />
-          <span className="ap-eyebrow text-[0.6rem] text-ink/55">Free shipping</span>
+          <TruckIcon className="h-5 w-5 text-rose-300" />
+          <span className="ap-eyebrow text-[0.6rem] text-body">Free shipping</span>
         </li>
         <li className="flex flex-col items-center gap-1 border-x border-line text-center">
-          <ReturnIcon className="h-5 w-5 text-burnt" />
-          <span className="ap-eyebrow text-[0.6rem] text-ink/55">15-day returns</span>
+          <ReturnIcon className="h-5 w-5 text-rose-300" />
+          <span className="ap-eyebrow text-[0.6rem] text-body">15-day returns</span>
         </li>
         <li className="flex flex-col items-center gap-1 text-center">
-          <LockIcon className="h-5 w-5 text-burnt" />
-          <span className="ap-eyebrow text-[0.6rem] text-ink/55">Secure checkout</span>
+          <LockIcon className="h-5 w-5 text-rose-300" />
+          <span className="ap-eyebrow text-[0.6rem] text-body">Secure checkout</span>
         </li>
       </ul>
 
       {/* Shipping & returns accordion */}
       <div className="mt-3 border-t border-line">
         <Accordion label="Shipping & returns">
-          <ul className="ap-body flex flex-col gap-3 text-sm text-ink/70">
+          <ul className="ap-body flex flex-col gap-3 text-sm text-body">
             <li className="flex items-center gap-3">
-              <TruckIcon className="h-4 w-4 shrink-0 text-burnt" />
+              <TruckIcon className="h-4 w-4 shrink-0 text-rose-300" />
               Complimentary shipping on orders over ₹2,999
             </li>
             <li className="flex items-center gap-3">
-              <ReturnIcon className="h-4 w-4 shrink-0 text-burnt" />
+              <ReturnIcon className="h-4 w-4 shrink-0 text-rose-300" />
               Free 15-day returns, no questions asked
             </li>
           </ul>

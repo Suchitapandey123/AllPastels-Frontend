@@ -29,14 +29,14 @@ interface ParallaxImageProps {
   preload?: boolean;
   className?: string;
   imageClassName?: string;
-  /** Overlays a soft brand-tinted gradient to keep text legible on top. */
+  /** Overlays a soft charcoal scrim to keep text legible on top. */
   overlay?: "none" | "bottom" | "full";
 }
 
 const OVERLAY_STYLES: Record<NonNullable<ParallaxImageProps["overlay"]>, string> = {
   none: "",
-  bottom: "bg-gradient-to-t from-ash-100/70 via-ash-100/15 to-transparent",
-  full: "bg-gradient-to-t from-ash-100/80 via-ash-100/25 to-ash-100/10",
+  bottom: "bg-charcoal-200/45",
+  full: "bg-charcoal-200/55",
 };
 
 export function ParallaxImage({
@@ -94,7 +94,7 @@ export function ParallaxImage({
   return (
     <div
       ref={frameRef}
-      className={cn("relative overflow-hidden bg-ash-800", className)}
+      className={cn("relative overflow-hidden bg-sage-800", className)}
       style={{ aspectRatio: `${ratio.width} / ${ratio.height}` }}
     >
       <Image

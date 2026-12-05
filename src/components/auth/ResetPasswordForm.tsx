@@ -85,14 +85,14 @@ export function ResetPasswordForm() {
   if (!linkComplete) {
     return (
       <div className="ap-anim-rise">
-        <p className="ap-eyebrow flex items-center gap-3 text-burnt">
-          <span aria-hidden="true" className="h-px w-6 bg-burnt/50" />
+        <p className="ap-eyebrow flex items-center gap-3 text-rose-300">
+          <span aria-hidden="true" className="h-px w-6 bg-rose-300/50" />
           Link not found
         </p>
         <h2 className="mt-4 text-[clamp(1.6rem,3vw,2.1rem)]">
-          That link didn’t <em className="font-light italic text-burnt">work</em>.
+          That link didn’t <em className="font-light italic text-rose-300">work</em>.
         </h2>
-        <p className="ap-body mt-4 text-ink/65">
+        <p className="ap-body mt-4 text-body">
           Reset links are personal and expire after fifteen minutes — request a
           fresh one and you will be straight back in.
         </p>
@@ -113,14 +113,14 @@ export function ResetPasswordForm() {
   if (done) {
     return (
       <div className="ap-anim-rise">
-        <p className="ap-eyebrow flex items-center gap-3 text-burnt">
-          <span aria-hidden="true" className="h-px w-6 bg-burnt/50" />
+        <p className="ap-eyebrow flex items-center gap-3 text-rose-300">
+          <span aria-hidden="true" className="h-px w-6 bg-rose-300/50" />
           Password updated
         </p>
         <h2 className="mt-4 text-[clamp(1.6rem,3vw,2.1rem)]">
-          All set — you’re <em className="font-light italic text-burnt">back in</em>.
+          All set — you’re <em className="font-light italic text-rose-300">back in</em>.
         </h2>
-        <p className="ap-body mt-4 text-ink/65">
+        <p className="ap-body mt-4 text-body">
           Your new password is live. Orders, addresses and every saved piece are
           exactly where you left them. Taking you to sign in…
         </p>
@@ -137,7 +137,7 @@ export function ResetPasswordForm() {
       {errors.form && (
         <p
           role="alert"
-          className="ap-body mb-5 border border-burnt/40 bg-burnt-900 px-4 py-3 text-sm text-burnt-200"
+          className="ap-body mb-5 border border-rose-300/40 bg-rose-900 px-4 py-3 text-sm text-rose-200"
         >
           {errors.form}{" "}
           <Link href="/forgot-password" className="underline underline-offset-4">
@@ -187,11 +187,11 @@ export function ResetPasswordForm() {
         {pending ? "Setting your password…" : "Set new password"}
       </Button>
 
-      <p className="ap-body mt-6 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 border-t border-line pt-6 text-center text-sm text-ink/60">
+      <p className="ap-body mt-6 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 border-t border-line pt-6 text-center text-sm text-body">
         Remembered it?{" "}
         <Link
           href="/login"
-          className="ap-eyebrow text-burnt transition-colors duration-300 hover:text-burnt-400"
+          className="ap-eyebrow text-rose-300 transition-colors duration-300 hover:text-rose-300"
         >
           Back to sign in
         </Link>

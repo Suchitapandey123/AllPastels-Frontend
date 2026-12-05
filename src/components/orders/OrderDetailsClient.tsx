@@ -59,11 +59,11 @@ export function OrderDetailsClient({
     return (
       <Container className="py-20 sm:py-28">
         <div className="mx-auto max-w-lg text-center">
-          <p className="ap-eyebrow text-burnt">Order lookup</p>
+          <p className="ap-eyebrow text-rose-300">Order lookup</p>
           <h1 className="mt-4 text-[clamp(2rem,5vw,3.25rem)]">
             We could not show this order
           </h1>
-          <p role="alert" className="ap-body mx-auto mt-4 max-w-md text-ink/65">
+          <p role="alert" className="ap-body mx-auto mt-4 max-w-md text-body">
             {error ??
               "Sign in with the account used to order, or look it up with the email used at checkout."}
           </p>

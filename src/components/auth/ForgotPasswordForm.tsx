@@ -52,30 +52,30 @@ export function ForgotPasswordForm() {
   if (requested !== null) {
     return (
       <div className="ap-anim-rise">
-        <p className="ap-eyebrow flex items-center gap-3 text-burnt">
-          <span aria-hidden="true" className="h-px w-6 bg-burnt/50" />
+        <p className="ap-eyebrow flex items-center gap-3 text-rose-300">
+          <span aria-hidden="true" className="h-px w-6 bg-rose-300/50" />
           {requested.emailSent ? "Email sent" : "Request received"}
         </p>
         <h2 className="mt-4 text-[clamp(1.6rem,3vw,2.1rem)]">
           {requested.emailSent ? (
             <>
-              Check your <em className="font-light italic text-burnt">inbox</em>.
+              Check your <em className="font-light italic text-rose-300">inbox</em>.
             </>
           ) : (
             <>
-              Noted — <em className="font-light italic text-burnt">almost</em>.
+              Noted — <em className="font-light italic text-rose-300">almost</em>.
             </>
           )}
         </h2>
-        <p className="ap-body mt-4 text-ink/65" role="status">
+        <p className="ap-body mt-4 text-body" role="status">
           {requested.message}
         </p>
 
-        <p className="ap-body mt-6 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 border-t border-line pt-6 text-center text-sm text-ink/60">
+        <p className="ap-body mt-6 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 border-t border-line pt-6 text-center text-sm text-body">
           Remembered it?{" "}
           <Link
             href="/login"
-            className="ap-eyebrow text-burnt transition-colors duration-300 hover:text-burnt-400"
+            className="ap-eyebrow text-rose-300 transition-colors duration-300 hover:text-rose-300"
           >
             Back to sign in
           </Link>
@@ -89,7 +89,7 @@ export function ForgotPasswordForm() {
       {formError && (
         <p
           role="alert"
-          className="ap-body mb-5 border border-burnt/40 bg-burnt-900 px-4 py-3 text-sm text-burnt-200"
+          className="ap-body mb-5 border border-rose-300/40 bg-rose-900 px-4 py-3 text-sm text-rose-200"
         >
           {formError}
         </p>
@@ -118,11 +118,11 @@ export function ForgotPasswordForm() {
         {pending ? "Requesting…" : "Request reset link"}
       </Button>
 
-      <p className="ap-body mt-6 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 border-t border-line pt-6 text-center text-sm text-ink/60">
+      <p className="ap-body mt-6 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 border-t border-line pt-6 text-center text-sm text-body">
         Remembered it?{" "}
         <Link
           href="/login"
-          className="ap-eyebrow text-burnt transition-colors duration-300 hover:text-burnt-400"
+          className="ap-eyebrow text-rose-300 transition-colors duration-300 hover:text-rose-300"
         >
           Back to sign in
         </Link>

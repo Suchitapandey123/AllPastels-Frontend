@@ -133,7 +133,7 @@ export function CartDrawer() {
       {/* Scrim — a full-area button so a click anywhere outside closes. */}
       <button
         type="button"
-        className="absolute inset-0 h-full w-full animate-[ap-fade_300ms_ease-out] bg-ash-100/50 backdrop-blur-[2px]"
+        className="absolute inset-0 h-full w-full animate-[ap-fade_300ms_ease-out] bg-charcoal-200/50 backdrop-blur-[2px]"
         onClick={closeCart}
         aria-label="Close bag"
         tabIndex={-1}
@@ -146,7 +146,7 @@ export function CartDrawer() {
             <h2 id="cart-drawer-title" className="text-lg">
               Your bag
             </h2>
-            <p className="ap-eyebrow mt-1 text-ink/45">
+            <p className="ap-eyebrow mt-1 text-body">
               {hydrated && !(cartLoading && cart.length === 0)
                 ? pluralize(cartCount, "item")
                 : "Loading…"}
@@ -157,7 +157,7 @@ export function CartDrawer() {
             ref={closeRef}
             type="button"
             onClick={closeCart}
-            className="-mr-2 flex h-11 w-11 items-center justify-center text-ink transition-opacity hover:opacity-70"
+            className="-mr-2 flex h-11 w-11 items-center justify-center rounded-[var(--radius-control)] text-ink transition-colors hover:bg-surface"
             aria-label="Close bag"
           >
             <CloseIcon className="h-5 w-5" />
@@ -167,17 +167,17 @@ export function CartDrawer() {
         {!hydrated || (cartLoading && cart.length === 0) ? (
           /* Never flash "empty bag" while the server cart is still loading. */
           <div className="flex flex-1 items-center justify-center px-6 py-16">
-            <p className="ap-eyebrow text-ink/40">Loading your bag…</p>
+            <p className="ap-eyebrow text-body">Loading your bag…</p>
           </div>
         ) : cart.length === 0 && cartNeedsAuth ? (
           <div className="flex flex-1 flex-col items-center justify-center gap-6 px-6 py-16 text-center">
-            <span className="grid h-16 w-16 place-items-center rounded-full bg-surface text-ink/45">
+            <span className="grid h-16 w-16 place-items-center rounded-[var(--radius-media)] bg-surface text-body">
               <BagIcon className="h-7 w-7" />
             </span>
 
             <div>
               <h3 className="text-xl text-ink">Sign in to see your bag</h3>
-              <p className="ap-body mx-auto mt-3 max-w-xs text-ink/65">
+              <p className="ap-body mx-auto mt-3 max-w-xs text-body">
                 Your bag is saved to your account, ready when you sign back in.
               </p>
             </div>
@@ -207,13 +207,13 @@ export function CartDrawer() {
           </div>
         ) : cart.length === 0 && cartError ? (
           <div className="flex flex-1 flex-col items-center justify-center gap-6 px-6 py-16 text-center">
-            <span className="grid h-16 w-16 place-items-center rounded-full bg-surface text-ink/45">
+            <span className="grid h-16 w-16 place-items-center rounded-[var(--radius-media)] bg-surface text-body">
               <BagIcon className="h-7 w-7" />
             </span>
 
             <div>
               <h3 className="text-xl text-ink">We couldn&apos;t load your bag</h3>
-              <p role="alert" className="ap-body mx-auto mt-3 max-w-xs text-ink/65">
+              <p role="alert" className="ap-body mx-auto mt-3 max-w-xs text-body">
                 {cartError}
               </p>
             </div>
@@ -232,13 +232,13 @@ export function CartDrawer() {
         ) : cart.length === 0 ? (
           /* Empty state */
           <div className="flex flex-1 flex-col items-center justify-center gap-6 px-6 py-16 text-center">
-            <span className="grid h-16 w-16 place-items-center rounded-full bg-surface text-ink/45">
+            <span className="grid h-16 w-16 place-items-center rounded-[var(--radius-media)] bg-surface text-body">
               <BagIcon className="h-7 w-7" />
             </span>
 
             <div>
               <h3 className="text-xl text-ink">Your bag is empty</h3>
-              <p className="ap-body mx-auto mt-3 max-w-xs text-ink/65">
+              <p className="ap-body mx-auto mt-3 max-w-xs text-body">
                 Nothing here yet. Start with the pieces everyone comes back for.
               </p>
             </div>
@@ -271,9 +271,9 @@ export function CartDrawer() {
             {cartError && (
               <div
                 role="alert"
-                className="flex flex-wrap items-center justify-between gap-3 border-b border-burnt/40 bg-burnt-900 px-5 py-3 sm:px-6"
+                className="flex flex-wrap items-center justify-between gap-3 border-b border-rose-300/40 bg-rose-900 px-5 py-3 sm:px-6"
               >
-                <p className="ap-body text-xs text-burnt-200">{cartError}</p>
+                <p className="ap-body text-xs text-rose-200">{cartError}</p>
                 <div className="flex items-center gap-3">
                   <button
                     type="button"
@@ -281,14 +281,14 @@ export function CartDrawer() {
                       clearCartError();
                       void refreshCart();
                     }}
-                    className="ap-eyebrow text-burnt underline underline-offset-4"
+                    className="ap-eyebrow text-rose-300 underline underline-offset-4"
                   >
                     Retry
                   </button>
                   <button
                     type="button"
                     onClick={clearCartError}
-                    className="ap-eyebrow text-ink/45 underline underline-offset-4"
+                    className="ap-eyebrow text-body underline underline-offset-4"
                   >
                     Dismiss
                   </button>
@@ -307,7 +307,7 @@ export function CartDrawer() {
                     <Link
                       href={`/products/${line.product.slug}`}
                       onClick={closeCart}
-                      className="relative h-28 w-20 shrink-0 overflow-hidden rounded-2xl bg-surface"
+                      className="relative h-28 w-20 shrink-0 overflow-hidden rounded-[var(--radius-media)] bg-surface"
                     >
                       <Image
                         src={productImageUrl(line.product, 0, { width: 200 })}
@@ -321,21 +321,21 @@ export function CartDrawer() {
                     <div className="flex min-w-0 flex-1 flex-col">
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0">
-                          <p className="ap-eyebrow text-ink/45">{line.product.categoryLabel}</p>
+                          <p className="ap-eyebrow text-body">{line.product.categoryLabel}</p>
                           <h3 className="mt-1 text-sm leading-snug">
                             <Link
                               href={`/products/${line.product.slug}`}
                               onClick={closeCart}
-                              className="transition-colors hover:text-burnt"
+                              className="transition-colors hover:text-sage-300"
                             >
                               {line.product.name}
                             </Link>
                           </h3>
-                          <p className="ap-body mt-1 text-xs text-ink/55">
+                          <p className="ap-body mt-1 text-xs text-body">
                             {line.product.colors[0]?.name} · Size {line.size}
                           </p>
                           {cartStockIssue(line.product.stock, line.quantity) && (
-                            <p role="alert" className="ap-body mt-1.5 text-xs font-medium text-burnt">
+                            <p role="alert" className="ap-body mt-1.5 text-xs font-medium text-rose-300">
                               {cartStockIssue(line.product.stock, line.quantity)}
                             </p>
                           )}
@@ -347,20 +347,20 @@ export function CartDrawer() {
                           disabled={isLinePending(line.productId)}
                           aria-label={`Remove ${line.product.name} from bag`}
                           aria-busy={isLinePending(line.productId)}
-                          className="-mr-1.5 -mt-1.5 flex h-9 w-9 shrink-0 items-center justify-center text-ink/45 transition-colors hover:text-burnt disabled:cursor-wait disabled:opacity-40"
+                          className="-mr-1.5 -mt-1.5 flex h-9 w-9 shrink-0 items-center justify-center text-body transition-colors hover:text-sage-300 disabled:cursor-wait disabled:opacity-40"
                         >
                           <CloseIcon className="h-4 w-4" />
                         </button>
                       </div>
 
                       <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-4">
-                        <div className="flex items-center rounded-full border border-line">
+                        <div className="flex items-center rounded-[var(--radius-control)] border border-line">
                           <button
                             type="button"
                             onClick={() => void setQuantity(line.productId, line.quantity - 1)}
                             disabled={isLinePending(line.productId)}
                             aria-label={`Decrease quantity of ${line.product.name}`}
-                            className="flex h-9 w-9 items-center justify-center rounded-full text-ink transition-colors hover:bg-surface disabled:cursor-wait disabled:opacity-40"
+                            className="flex h-9 w-9 items-center justify-center rounded-[4px] text-ink transition-colors hover:bg-surface disabled:cursor-wait disabled:opacity-40"
                           >
                             <span aria-hidden="true" className="text-base leading-none">
                               &minus;
@@ -383,7 +383,7 @@ export function CartDrawer() {
                                 line.quantity >= line.product.stock)
                             }
                             aria-label={`Increase quantity of ${line.product.name}`}
-                            className="flex h-9 w-9 items-center justify-center rounded-full text-ink transition-colors hover:bg-surface disabled:cursor-not-allowed disabled:opacity-40"
+                            className="flex h-9 w-9 items-center justify-center rounded-[4px] text-ink transition-colors hover:bg-surface disabled:cursor-not-allowed disabled:opacity-40"
                           >
                             <span aria-hidden="true" className="text-base leading-none">
                               +
@@ -404,27 +404,27 @@ export function CartDrawer() {
             <div className="border-t border-line bg-surface px-5 py-5 sm:px-6">
               <div>
                 {shippingQuote.flatRate === 0 ? (
-                  <p className="ap-body flex items-center gap-2 text-xs text-ash-200">
+                  <p className="ap-body flex items-center gap-2 text-xs text-sage-200">
                     <TruckIcon className="h-4 w-4 shrink-0" />
                     Shipping is free on every order.
                   </p>
                 ) : shippingQuote.hasFreeShippingTier ? (
                   shippingQuote.remaining > 0 ? (
-                    <p className="ap-body text-xs text-ink/70">
+                    <p className="ap-body text-xs text-body">
                       You are{" "}
-                      <span className="text-burnt">
+                      <span className="text-rose-300">
                         {formatPrice(shippingQuote.remaining)}
                       </span>{" "}
                       away from complimentary shipping.
                     </p>
                   ) : (
-                    <p className="ap-body flex items-center gap-2 text-xs text-ash-200">
+                    <p className="ap-body flex items-center gap-2 text-xs text-sage-200">
                       <TruckIcon className="h-4 w-4 shrink-0" />
                       Your order ships free — nice one.
                     </p>
                   )
                 ) : (
-                  <p className="ap-body flex items-center gap-2 text-xs text-ink/70">
+                  <p className="ap-body flex items-center gap-2 text-xs text-body">
                     <TruckIcon className="h-4 w-4 shrink-0" />
                     Shipping is {formatPrice(shippingQuote.shipping)}.
                   </p>
@@ -440,14 +440,14 @@ export function CartDrawer() {
                     aria-label="Progress toward free shipping"
                   >
                     <div
-                      className="h-full bg-burnt transition-[width] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                      className="h-full bg-sage-300 transition-[width] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
                       style={{ width: `${shippingQuote.progress}%` }}
                     />
                   </div>
                 )}
               </div>
 
-              <dl className="ap-body mt-6 flex flex-col gap-2.5 border-t border-line pt-5 text-sm text-ink/70">
+              <dl className="ap-body mt-6 flex flex-col gap-2.5 border-t border-line pt-5 text-sm text-body">
                 <div className="flex justify-between gap-4">
                   <dt>Subtotal</dt>
                   <dd className="tabular-nums text-ink">{formatPrice(cartSubtotal)}</dd>
@@ -483,7 +483,7 @@ export function CartDrawer() {
                     >
                       Checkout unavailable
                     </Button>
-                    <p role="alert" className="ap-body text-center text-xs text-burnt">
+                    <p role="alert" className="ap-body text-center text-xs text-rose-300">
                       Remove out-of-stock items or reduce quantities to continue.
                     </p>
                   </>
@@ -511,7 +511,7 @@ export function CartDrawer() {
                 </Button>
               </div>
 
-              <p className="ap-body mt-4 text-center text-[0.6875rem] text-ink/50">
+              <p className="ap-body mt-4 text-center text-[0.6875rem] text-body">
                 {taxQuote.ratePercent > 0
                   ? "Taxes calculated at checkout."
                   : "Taxes included."}{" "}

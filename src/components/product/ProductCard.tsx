@@ -69,9 +69,9 @@ export function ProductCard({
         : product.badge ?? (product.isNew ? "Just in" : null);
 
   return (
-    <article className={cn("group/card relative flex flex-col", rounded && "rounded-lg", className)}>
+    <article className={cn("group/card relative flex flex-col", rounded && "rounded-[var(--radius-media)]", className)}>
       {/* Image */}
-      <div className={cn("relative overflow-hidden bg-surface", rounded && "rounded-lg")}>
+      <div className={cn("relative overflow-hidden bg-surface ring-1 ring-line/50 transition-[box-shadow,background-color] duration-500 group-hover/card:ring-primary/25", rounded && "rounded-[var(--radius-media)]")}>
         <Link href={href} className="block" tabIndex={-1} aria-hidden="true">
           <div className={cn("relative w-full", isEditorial ? "aspect-square" : "aspect-[3/4]")}>
             <Image
@@ -98,7 +98,7 @@ export function ProductCard({
         {isEditorial ? (
           <div className="pointer-events-none absolute left-3 top-3 flex flex-col items-start gap-1.5">
             {editorialBadge && (
-              <span className="ap-eyebrow bg-floral/95 px-2.5 py-1 text-ink/70">
+              <span className="ap-eyebrow rounded-[4px] bg-ivory/95 px-2.5 py-1 text-heading">
                 {editorialBadge}
               </span>
             )}
@@ -106,13 +106,13 @@ export function ProductCard({
         ) : (
           <div className="pointer-events-none absolute left-3 top-3 flex flex-col items-start gap-1.5">
             {discount > 0 && (
-              <span className="ap-eyebrow bg-burnt px-2.5 py-1 text-floral-900">{discount}% off</span>
+              <span className="ap-eyebrow rounded-[4px] bg-rose-300 px-2.5 py-1 text-ivory-50">{discount}% off</span>
             )}
             {product.isNew && !product.badge && (
-              <span className="ap-eyebrow bg-ash px-2.5 py-1 text-ink">New</span>
+              <span className="ap-eyebrow bg-sage-800 px-2.5 py-1 text-ink">New</span>
             )}
             {product.stock === 0 && (
-              <span className="ap-eyebrow bg-ink/80 px-2.5 py-1 text-floral-900">Out of stock</span>
+              <span className="ap-eyebrow rounded-[4px] bg-ink/80 px-2.5 py-1 text-on-primary">Out of stock</span>
             )}
           </div>
         )}
@@ -151,15 +151,15 @@ export function ProductCard({
       {/* Meta */}
       {isEditorial ? (
         <div className="flex min-w-0 flex-1 flex-col pt-4">
-          {showCategory && <p className="ap-eyebrow text-burnt">{product.categoryLabel}</p>}
+          {showCategory && <p className="ap-eyebrow text-rose-300">{product.categoryLabel}</p>}
 
           <div className={cn("flex items-start justify-between gap-4", showCategory && "mt-3")}>
             <h3 className="min-w-0 flex-1 font-display text-[1.0625rem] leading-snug line-clamp-2">
-              <Link href={href} className="transition-colors duration-300 hover:text-burnt">
+              <Link href={href} className="transition-colors duration-300 hover:text-sage-300">
                 {product.name}
               </Link>
             </h3>
-            <span className="shrink-0 text-right text-[0.9375rem] tabular-nums text-ink/80">
+            <span className="shrink-0 text-right text-[0.9375rem] tabular-nums text-logo">
               {formatPrice(product.price)}
             </span>
           </div>
@@ -176,31 +176,31 @@ export function ProductCard({
         </div>
       ) : (
         <div className="flex min-w-0 flex-1 flex-col pt-4">
-          {showCategory && <p className="ap-eyebrow text-ink/45">{product.categoryLabel}</p>}
+          {showCategory && <p className="ap-eyebrow text-body">{product.categoryLabel}</p>}
 
           <div className={cn("flex items-start justify-between gap-3", showCategory && "mt-1.5")}>
             <h3 className="min-w-0 flex-1 text-[0.9375rem] leading-snug line-clamp-2">
-              <Link href={href} className="transition-colors duration-300 hover:text-burnt">
+              <Link href={href} className="transition-colors duration-300 hover:text-sage-300">
                 {product.name}
               </Link>
             </h3>
 
             <div className="flex shrink-0 flex-col items-end text-right leading-tight">
-              <span className="text-sm font-medium tabular-nums text-ink">
+              <span className="text-sm font-medium tabular-nums text-logo">
                 {formatPrice(product.price)}
               </span>
               {product.compareAtPrice && (
-                <span className="mt-0.5 text-xs tabular-nums text-ink/40 line-through">
+                <span className="mt-0.5 text-xs tabular-nums text-body line-through">
                   {formatPrice(product.compareAtPrice)}
                 </span>
               )}
               {discount > 0 && (
-                <span className="ap-eyebrow mt-1 text-burnt">Save {discount}%</span>
+                <span className="ap-eyebrow mt-1 text-rose-300">Save {discount}%</span>
               )}
             </div>
           </div>
 
-          {showRating && (
+          {showRating && product.reviewCount > 0 && (
             <Rating value={product.rating} reviewCount={product.reviewCount} className="mt-2" />
           )}
 
@@ -218,7 +218,7 @@ export function ProductCard({
                 </li>
               ))}
               {product.colors.length > 4 && (
-                <li className="ap-eyebrow text-ink/40">+{product.colors.length - 4}</li>
+                <li className="ap-eyebrow text-body">+{product.colors.length - 4}</li>
               )}
             </ul>
           )}

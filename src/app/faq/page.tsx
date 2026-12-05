@@ -19,14 +19,14 @@ export default function FaqPage() {
         <Container>
           <div className="py-14 sm:py-20">
             <Reveal variant="up">
-              <p className="ap-eyebrow mb-4 flex items-center gap-3 text-burnt">
-                <span aria-hidden="true" className="h-px w-8 bg-burnt/50" />
+              <p className="ap-eyebrow mb-4 flex items-center gap-3 text-rose-300">
+                <span aria-hidden="true" className="h-px w-8 bg-rose-300/50" />
                 Help
               </p>
               <h1 className="text-[clamp(2.25rem,5vw,4rem)]">
                 Frequently asked questions
               </h1>
-              <p className="ap-body mt-5 max-w-xl text-ink/70">
+              <p className="ap-body mt-5 max-w-xl text-body">
                 Everything about shipping, returns, sizing and caring for your
                 pieces. If your question is not here, we are happy to help.
               </p>
@@ -42,9 +42,9 @@ export default function FaqPage() {
           </div>
 
           <aside className="lg:sticky lg:top-28 lg:self-start">
-            <div className="bg-ash p-7">
+            <div className="bg-sage-800 p-7">
               <h2 className="text-xl text-ink">Still need help?</h2>
-              <p className="ap-body mt-3 text-sm text-ink/75">
+              <p className="ap-body mt-3 text-sm text-body">
                 Our team replies to every message within one working day — usually
                 much sooner.
               </p>
@@ -54,7 +54,7 @@ export default function FaqPage() {
                 </Button>
                 <a
                   href="mailto:care@allpastels.com"
-                  className="ap-eyebrow border border-ash-100/30 px-6 py-3 text-center text-ink transition-colors hover:border-ash-100"
+                  className="ap-eyebrow border border-charcoal-200/30 px-6 py-3 text-center text-ink transition-colors hover:border-charcoal-200"
                 >
                   care@allpastels.com
                 </a>

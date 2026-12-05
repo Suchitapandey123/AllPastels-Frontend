@@ -74,10 +74,10 @@ export function QuickAdd({
 
   const tone =
     status === "added"
-      ? "bg-ash-200 text-floral-900"
+      ? "bg-sage-200 text-ivory-50"
       : status === "error"
-        ? "bg-burnt-900 text-burnt-200"
-        : "bg-ash-100 text-floral-900 hover:bg-burnt hover:shadow-[0_12px_28px_-12px_rgba(220,121,84,0.75)]";
+        ? "bg-rose-900 text-rose-200"
+        : "bg-primary text-on-primary hover:bg-primary-hover hover:shadow-[0_12px_28px_-12px_rgba(152,100,95,0.45)]";
 
   const isText = variant === "text";
 
@@ -99,7 +99,7 @@ export function QuickAdd({
       className={cn(
         "ap-eyebrow group/qa transition-all duration-500",
         isText
-          ? "inline-flex items-center gap-1 text-ink/60 hover:text-burnt"
+          ? "inline-flex items-center gap-1 text-body hover:text-primary-hover"
           : cn(
               variant === "bar"
                 ? "flex w-full items-center justify-between gap-2 px-4 py-3"

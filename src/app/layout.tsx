@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Jost } from "next/font/google";
+import { Fraunces, Manrope } from "next/font/google";
 import type { ReactNode } from "react";
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { Footer } from "@/components/layout/Footer";
@@ -14,23 +14,22 @@ import "./globals.css";
 
 /**
  * Typography
- * Fraunces — a warm, high-contrast serif with an optical-size axis, used
- * for all display type. Its `SOFT` axis gives the editorial voice without
- * feeling severe.
- * Jost — a geometric sans with generous spacing, used for navigation, body
- * copy and product information.
+ * Fraunces — a distinctive, softly crafted editorial serif used for all
+ * display headings. Its variable optical sizing keeps large headlines
+ * expressive without sacrificing small-size legibility.
+ * Manrope — a clean, contemporary sans used for navigation, body copy and
+ * product metadata.
  */
 const fraunces = Fraunces({
   subsets: ["latin"],
   variable: "--font-fraunces",
   display: "swap",
-  weight: ["300", "400", "500"],
   style: ["normal", "italic"],
 });
 
-const jost = Jost({
+const manrope = Manrope({
   subsets: ["latin"],
-  variable: "--font-jost",
+  variable: "--font-manrope",
   display: "swap",
 });
 
@@ -60,7 +59,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#fff8ef",
+  themeColor: "#f7f3ed",
   width: "device-width",
   initialScale: 1,
 };
@@ -69,7 +68,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
     lang="en"
-    className={`${fraunces.variable} ${jost.variable} h-full antialiased`}
+    className={`${fraunces.variable} ${manrope.variable} h-full antialiased`}
     // Marks that JavaScript is running, which is what allows the reveal
     // animations to hide content before animating it in. Without this class
     // every element stays visible, so a failed or blocked script can never
@@ -91,7 +90,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body className="flex min-h-full flex-col">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:bg-floral focus:px-4 focus:py-2 focus:text-ink"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-[6px] focus:bg-ivory focus:px-4 focus:py-2 focus:text-logo"
         >
           Skip to main content
         </a>

@@ -67,13 +67,13 @@ export function Navbar() {
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   const actionClass =
-    "relative flex h-10 w-10 items-center justify-center rounded-full text-ink transition-colors duration-300 hover:bg-ash-900 active:bg-ash-800";
+    "relative flex h-10 w-10 items-center justify-center rounded-[var(--radius-control)] text-nav transition-colors duration-300 hover:bg-blush/60 active:bg-blush";
 
   return (
     <>
       <header
         className={cn(
-          "sticky top-0 z-50 border-b bg-floral/90 backdrop-blur-xl transition-colors duration-500",
+          "sticky top-0 z-50 border-b bg-ivory/95 backdrop-blur-md transition-colors duration-500",
           scrolled ? "border-line" : "border-transparent",
         )}
       >
@@ -83,7 +83,7 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => setMenuOpen(true)}
-              className="-ml-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-ink transition-colors duration-300 hover:bg-ash-900 active:bg-ash-800 lg:hidden"
+              className="-ml-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-control)] text-nav transition-colors duration-300 hover:bg-blush/60 active:bg-blush lg:hidden"
               aria-label="Open menu"
               aria-expanded={menuOpen}
             >
@@ -95,10 +95,10 @@ export function Navbar() {
               className="group inline-flex shrink-0 items-baseline"
               aria-label="AllPastels — home"
             >
-              <span className="font-display text-[1.15rem] leading-none tracking-[0.13em] text-ink transition-colors duration-500 group-hover:text-burnt sm:text-[1.3rem]">
+              <span className="font-display text-[1.15rem] leading-none tracking-[0.12em] text-logo transition-colors duration-500 group-hover:text-primary-hover sm:text-[1.3rem]">
                 ALL
               </span>
-              <span className="font-display text-[1.15rem] leading-none tracking-[0.13em] text-burnt sm:text-[1.3rem]">
+              <span className="font-display text-[1.15rem] leading-none tracking-[0.12em] text-primary transition-colors duration-500 group-hover:text-primary-hover sm:text-[1.3rem]">
                 PASTELS
               </span>
             </Link>
@@ -106,14 +106,14 @@ export function Navbar() {
 
           {/* Center — primary navigation, dead-centre on desktop */}
           <nav className="hidden lg:block" aria-label="Primary">
-            <ul className="flex items-center justify-center gap-5 xl:gap-7">
+            <ul className="flex items-center justify-center gap-6 xl:gap-8">
                 {navLinks.map((link) => (
                   <li key={link.href}>
                     <Link
                       href={link.href}
                       className={cn(
-                        "group relative whitespace-nowrap py-2 text-[0.75rem] font-medium uppercase tracking-[0.14em] transition-colors duration-300",
-                        isActive(link.href) ? "text-burnt" : "text-ink/75 hover:text-ink",
+                        "group relative whitespace-nowrap py-2 text-[0.7rem] font-semibold uppercase tracking-[0.15em] transition-colors duration-300",
+                        isActive(link.href) ? "text-primary-hover" : "text-nav/75 hover:text-nav",
                       )}
                       aria-current={isActive(link.href) ? "page" : undefined}
                     >
@@ -121,7 +121,7 @@ export function Navbar() {
                       <span
                         aria-hidden="true"
                         className={cn(
-                          "absolute inset-x-0 -bottom-0.5 h-px origin-left bg-burnt transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                          "absolute inset-x-0 -bottom-0.5 h-px origin-left bg-primary transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
                           isActive(link.href)
                             ? "scale-x-100"
                             : "scale-x-0 group-hover:scale-x-100",
@@ -146,7 +146,7 @@ export function Navbar() {
                   header reflects the session at a glance. */}
               {session ? (
                 <span
-                  className="flex h-7 w-7 items-center justify-center rounded-t-full rounded-b-md bg-burnt pt-0.5 text-[0.5625rem] font-medium leading-none text-floral-900"
+                  className="flex h-7 w-7 items-center justify-center rounded-[var(--radius-control)] bg-sage-300 text-[0.5625rem] font-medium leading-none text-ivory"
                   aria-hidden="true"
                 >
                   {initialsOf(session.name)}
@@ -163,7 +163,7 @@ export function Navbar() {
             >
               <HeartIcon className="h-5 w-5" />
               {wishlist.length > 0 && (
-                <span className="absolute right-1 top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-cotton px-1 text-[0.5625rem] font-medium leading-none text-ink">
+                <span className="absolute right-1 top-1.5 flex h-4 min-w-4 items-center justify-center rounded-[var(--radius-badge)] bg-primary px-1 text-[0.5625rem] font-medium leading-none text-on-primary">
                   {wishlist.length}
                 </span>
               )}
@@ -181,7 +181,7 @@ export function Navbar() {
             >
               <BagIcon className="h-5 w-5" />
               {cartCount > 0 && (
-                <span className="absolute right-1 top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-burnt px-1 text-[0.5625rem] font-medium leading-none text-floral-900">
+                <span className="absolute right-1 top-1.5 flex h-4 min-w-4 items-center justify-center rounded-[var(--radius-badge)] bg-ink px-1 text-[0.5625rem] font-medium leading-none text-on-primary">
                   {cartCount}
                 </span>
               )}

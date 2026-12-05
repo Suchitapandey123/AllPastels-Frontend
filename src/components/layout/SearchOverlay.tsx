@@ -76,16 +76,16 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
     <div className="fixed inset-0 z-[70]" role="dialog" aria-modal="true" aria-label="Search">
       <button
         type="button"
-        className="absolute inset-0 h-full w-full bg-ash-100/50 backdrop-blur-[2px]"
+        className="absolute inset-0 h-full w-full bg-charcoal-200/50 backdrop-blur-[2px]"
         onClick={onClose}
         aria-label="Close search"
         tabIndex={-1}
       />
 
-      <div className="ap-anim-rise relative max-h-[85vh] overflow-y-auto bg-floral shadow-2xl">
+      <div className="ap-anim-rise relative max-h-[85vh] overflow-y-auto bg-ivory shadow-2xl">
         <div className="mx-auto w-full max-w-3xl px-5 py-6 sm:px-8 sm:py-10">
           <div className="mb-6 flex items-center justify-between">
-            <p className="ap-eyebrow text-burnt">Search AllPastels</p>
+            <p className="ap-eyebrow text-sage-300">Search AllPastels</p>
             <button
               type="button"
               onClick={onClose}
@@ -108,11 +108,11 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
               onChange={(event) => setQuery(event.target.value)}
               placeholder="What are you looking for?"
               autoComplete="off"
-              className="w-full border-b border-ink/20 bg-transparent pb-4 pr-12 font-display text-2xl text-ink outline-none transition-colors placeholder:text-ink/30 focus:border-burnt sm:text-3xl"
+              className="w-full border-b border-ink/20 bg-transparent pb-4 pr-12 font-display text-2xl text-ink outline-none transition-colors placeholder:text-body/80 focus:border-sage-300 sm:text-3xl"
             />
             <button
               type="submit"
-              className="absolute right-0 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center text-ink transition-colors hover:text-burnt"
+              className="absolute right-0 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center text-ink transition-colors hover:text-sage-300"
               aria-label="Submit search"
             >
               <SearchIcon className="h-6 w-6" />
@@ -121,7 +121,7 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
 
           {matches.length > 0 && (
             <div className="mt-8">
-              <p className="ap-eyebrow mb-4 text-ink/40">Products</p>
+              <p className="ap-eyebrow mb-4 text-body">Products</p>
               <ul className="flex flex-col divide-y divide-line">
                 {matches.map((product) => (
                   <li key={product.id}>
@@ -133,7 +133,7 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
                       }}
                       className="flex w-full items-center gap-4 py-3.5 text-left"
                     >
-                      <span className="relative h-16 w-12 shrink-0 overflow-hidden bg-ash-800">
+                      <span className="relative h-16 w-12 shrink-0 overflow-hidden rounded-[var(--radius-media)] bg-sage-800">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={productImageUrl(product, 0, { width: 120 })}
@@ -144,9 +144,9 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="block truncate text-sm text-ink">{product.name}</span>
-                        <span className="ap-eyebrow text-ink/45">{product.categoryLabel}</span>
+                        <span className="ap-eyebrow text-body">{product.categoryLabel}</span>
                       </span>
-                      <span className="shrink-0 text-sm tabular-nums text-ink/70">
+                      <span className="shrink-0 text-sm tabular-nums text-body">
                         {formatPrice(product.price)}
                       </span>
                     </button>
@@ -157,14 +157,14 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
           )}
 
           {term && matches.length === 0 && (
-            <p className="ap-body mt-8 text-ink/60">
+            <p className="ap-body mt-8 text-body">
               No pieces match “{query.trim()}”. Try a category like linen, knit or dress.
             </p>
           )}
 
           {!term && savedItems.length > 0 && (
             <div className="mt-8">
-              <p className="ap-eyebrow mb-4 flex items-center gap-2 text-ink/40">
+              <p className="ap-eyebrow mb-4 flex items-center gap-2 text-body">
                 <HeartIcon className="h-3.5 w-3.5" filled />
                 Saved items
               </p>
@@ -177,9 +177,9 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
                         router.push(`/products/${product.slug}`);
                         onClose();
                       }}
-                      className="flex items-center gap-3 border border-line bg-floral-900 px-3 py-2 text-left transition-colors hover:border-burnt"
+                      className="flex items-center gap-3 rounded-[var(--radius-control)] border border-line bg-ivory-50 px-3 py-2 text-left transition-colors hover:border-sage-300"
                     >
-                      <span className="relative h-12 w-9 shrink-0 overflow-hidden bg-ash-800">
+                      <span className="relative h-12 w-9 shrink-0 overflow-hidden rounded-[var(--radius-media)] bg-sage-800">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={productImageUrl(product, 0, { width: 90 })}

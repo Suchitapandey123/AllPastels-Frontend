@@ -36,15 +36,15 @@ export default async function CollectionsPage() {
         <Container>
           <div className="py-10 sm:py-12 lg:py-14">
             <Reveal variant="up">
-              <p className="ap-eyebrow flex items-center gap-3 text-burnt">
-                <span aria-hidden="true" className="h-px w-8 bg-burnt/50" />
-                Curated edits
+              <p className="ap-eyebrow flex items-center gap-3 text-sage-300">
+                <span aria-hidden="true" className="h-px w-8 bg-sage/60" />
+                The Collection Edit
               </p>
               <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-10">
                 <h1 className="text-[clamp(2.25rem,5vw,3.5rem)] text-ink">
-                  Collections<span className="text-burnt">.</span>
+                  Explore Collections<span className="text-sage-300">.</span>
                 </h1>
-                <p className="ap-body max-w-md text-ink/60 sm:text-right">
+                <p className="ap-body max-w-md text-body sm:text-right">
                   Each collection is built around a single idea — a fabric, a
                   season, or the kind of day you are dressing for.
                 </p>
@@ -66,7 +66,7 @@ export default async function CollectionsPage() {
                 delay={Math.min(index * 50, 250)}
               >
                 <article className="group/card relative flex flex-col">
-                  <div className="relative overflow-hidden rounded-lg bg-surface">
+                  <div className="relative overflow-hidden rounded-[var(--radius-media)] bg-surface">
                     <Link
                       href={collection.href}
                       className="block"
@@ -88,13 +88,13 @@ export default async function CollectionsPage() {
                     </Link>
 
                     {pieceCount > 0 && (
-                      <span className="ap-eyebrow pointer-events-none absolute left-3 top-3 bg-floral/95 px-2.5 py-1 text-ink/70">
+                      <span className="ap-eyebrow pointer-events-none absolute left-3 top-3 rounded-[4px] bg-ivory/95 px-2.5 py-1 text-heading">
                         {pluralize(pieceCount, "piece")}
                       </span>
                     )}
 
-                    <div className="pointer-events-none absolute inset-x-0 bottom-0 translate-y-2 bg-gradient-to-t from-ash-100/75 to-transparent p-4 opacity-0 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/card:translate-y-0 group-hover/card:opacity-100">
-                      <span className="ap-eyebrow inline-flex items-center gap-2 text-floral">
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 translate-y-2 bg-charcoal-200/60 p-4 opacity-0 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/card:translate-y-0 group-hover/card:opacity-100">
+                      <span className="ap-eyebrow inline-flex items-center gap-2 text-ivory">
                         Shop the edit
                         <ArrowRightIcon className="h-3 w-3" />
                       </span>
@@ -105,12 +105,12 @@ export default async function CollectionsPage() {
                     <h2 className="min-w-0 font-display text-[1.0625rem] leading-snug">
                       <Link
                         href={collection.href}
-                        className="transition-colors duration-300 group-hover/card:text-burnt"
+                        className="transition-colors duration-300 group-hover/card:text-sage-300"
                       >
                         {collection.title}
                       </Link>
                     </h2>
-                    <p className="mt-2 text-[0.875rem] leading-relaxed text-ink/60 line-clamp-2">
+                    <p className="mt-2 text-[0.875rem] leading-relaxed text-body line-clamp-2">
                       {collection.tagline}
                     </p>
                   </div>
@@ -124,7 +124,7 @@ export default async function CollectionsPage() {
           variant="up"
           className="mt-16 flex flex-col items-center gap-4 border-t border-line pt-12 text-center sm:mt-20"
         >
-          <p className="ap-body max-w-md text-ink/60">
+          <p className="ap-body max-w-md text-body">
             Not sure where to start? The bestsellers are the pieces our customers
             return to most.
           </p>

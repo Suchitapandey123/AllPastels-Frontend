@@ -166,7 +166,7 @@ export function FaqAccordion() {
     <div className="flex flex-col gap-12">
       {GROUPS.map((group) => (
         <section key={group.id} id={group.id} className="scroll-mt-28">
-          <h2 className="ap-eyebrow mb-6 border-b border-line pb-4 text-burnt">{group.title}</h2>
+          <h2 className="ap-eyebrow mb-6 border-b border-line pb-4 text-rose-300">{group.title}</h2>
 
           <ul className="flex flex-col">
             {group.items.map((item) => {
@@ -181,20 +181,20 @@ export function FaqAccordion() {
                       onClick={() => setOpen(isOpen ? null : item.id)}
                       aria-expanded={isOpen}
                       aria-controls={panelId}
-                      className="flex w-full items-center justify-between gap-6 py-5 text-left transition-colors hover:text-burnt"
+                      className="flex w-full items-center justify-between gap-6 py-5 text-left transition-colors hover:text-rose-300"
                     >
                       <span className="text-base text-ink sm:text-lg">{item.question}</span>
                       <ChevronDownIcon
                         className={cn(
-                          "h-4 w-4 shrink-0 text-ink/50 transition-transform duration-500",
-                          isOpen && "rotate-180 text-burnt",
+                          "h-4 w-4 shrink-0 text-body transition-transform duration-500",
+                          isOpen && "rotate-180 text-rose-300",
                         )}
                       />
                     </button>
                   </h3>
 
                   <div id={panelId} role="region" hidden={!isOpen} className="pb-6 pr-8">
-                    <p className="ap-body max-w-2xl text-ink/70">{item.answer}</p>
+                    <p className="ap-body max-w-2xl text-body">{item.answer}</p>
                   </div>
                 </li>
               );

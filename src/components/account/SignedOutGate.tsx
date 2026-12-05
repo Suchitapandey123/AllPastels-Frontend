@@ -35,18 +35,18 @@ export function SignedOutGate() {
         {/* Left: statement + routes out */}
         <div className="flex flex-col justify-center px-6 py-14 sm:px-12 lg:px-14 lg:py-16 xl:px-20">
           <div className="ap-anim-rise mx-auto w-full max-w-xl">
-            <p className="ap-eyebrow flex items-center gap-3 text-burnt">
-              <span aria-hidden="true" className="h-px w-6 bg-burnt/50" />
+            <p className="ap-eyebrow flex items-center gap-3 text-rose-300">
+              <span aria-hidden="true" className="h-px w-6 bg-rose-300/50" />
               AllPastels Members
             </p>
 
             <h1 className="mt-5 text-[clamp(2.6rem,5vw,4.4rem)] leading-[1.02] tracking-[-0.03em] text-ink">
               Your account,
               <br />
-              <em className="font-light italic text-burnt">waiting for you.</em>
+              <em className="font-light italic text-rose-300">waiting for you.</em>
             </h1>
 
-            <p className="ap-body mt-6 max-w-md text-ink/65">
+            <p className="ap-body mt-6 max-w-md text-body">
               Orders, addresses and the pieces you have saved — all waiting
               where you left them.
             </p>
@@ -57,7 +57,7 @@ export function SignedOutGate() {
                 variant="primary"
                 size="lg"
                 withArrow
-                className="border-burnt bg-burnt text-floral-900 hover:border-burnt-400 hover:bg-burnt-400"
+                className="border-rose-300 bg-rose-300 text-ivory-50 hover:border-rose-300 hover:bg-rose-300"
               >
                 Sign in
               </Button>
@@ -67,21 +67,21 @@ export function SignedOutGate() {
             </div>
 
             <div className="mt-12 border-t border-line pt-6">
-              <p className="ap-eyebrow text-ink/45">What membership holds</p>
+              <p className="ap-eyebrow text-body">What membership holds</p>
               <ul className="mt-4">
                 {PERKS.map((perk, index) => (
                   <li
                     key={perk.title}
                     className="flex items-baseline gap-5 border-b border-line py-4 last:border-b-0"
                   >
-                    <span className="ap-eyebrow shrink-0 text-burnt/60">
+                    <span className="ap-eyebrow shrink-0 text-rose-300/60">
                       0{index + 1}
                     </span>
                     <div className="min-w-0">
                       <p className="font-display text-lg leading-snug text-ink">
                         {perk.title}
                       </p>
-                      <p className="ap-body mt-0.5 text-xs text-ink/60">
+                      <p className="ap-body mt-0.5 text-xs text-body">
                         {perk.detail}
                       </p>
                     </div>
@@ -93,7 +93,7 @@ export function SignedOutGate() {
         </div>
 
         {/* Right: tall editorial fashion image */}
-        <div className="relative min-h-[440px] overflow-hidden bg-ash-900 lg:min-h-full">
+        <div className="relative min-h-[440px] overflow-hidden bg-sage-900 lg:min-h-full">
           <Image
             src={slotUrl("campaign", { width: 1400, aspect: "portrait" })}
             alt="AllPastels campaign — considered pieces styled for everyday"
@@ -115,8 +115,8 @@ export function SignedOutGate() {
           </div>
 
           <div className="ap-anim-rise absolute inset-x-0 bottom-0 bg-ink/75 px-8 py-5 sm:px-10">
-            <p className="ap-eyebrow text-floral/70">AllPastels — Everyday, elevated.</p>
-            <p className="font-display mt-1 text-lg text-floral sm:text-xl">
+            <p className="ap-eyebrow text-ivory/70">AllPastels — Everyday, elevated.</p>
+            <p className="font-display mt-1 text-lg text-ivory sm:text-xl">
               Considered pieces, worn your way.
             </p>
           </div>

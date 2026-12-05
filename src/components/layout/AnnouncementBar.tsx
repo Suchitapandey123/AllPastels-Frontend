@@ -10,7 +10,7 @@ import { announcements } from "@/data/site";
  */
 export function AnnouncementBar() {
   return (
-    <div className="ap-announce relative overflow-hidden bg-ash-100 text-floral">
+    <div className="ap-announce relative overflow-hidden border-b border-rose-700/40 bg-blush text-espresso">
       <div className="ap-anim-marquee flex w-max" role="region" aria-label="Store announcements">
         {[0, 1].map((copy) => (
           <ul
@@ -21,12 +21,13 @@ export function AnnouncementBar() {
             {announcements.map((message) => (
               <li
                 key={message}
-                className="ap-eyebrow flex items-center whitespace-nowrap px-6 py-2.5 text-floral-700/90"
+                className="flex items-center whitespace-nowrap px-7 py-2.5 text-[0.7rem] font-medium uppercase tracking-[0.12em] text-espresso/90"
               >
                 {message}
-                <span aria-hidden="true" className="ml-6 text-cotton/70">
-                  •
-                </span>
+                <span
+                  aria-hidden="true"
+                  className="ml-7 h-1 w-1 rounded-full bg-rose-300/70"
+                />
               </li>
             ))}
           </ul>

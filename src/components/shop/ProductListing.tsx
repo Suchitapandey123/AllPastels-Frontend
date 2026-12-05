@@ -45,20 +45,20 @@ export function ProductListing({
   return (
     <>
       {/* Page header */}
-      <section className="bg-floral">
+      <section className="bg-ivory">
         <Container>
           <div className="pb-8 pt-12 sm:pb-10 sm:pt-16">
             <Reveal variant="up">
-              <p className="ap-eyebrow flex items-center gap-3 text-ink/45">
-                <span aria-hidden="true" className="h-px w-8 bg-burnt/60" />
+              <p className="ap-eyebrow flex items-center gap-3 text-body">
+                <span aria-hidden="true" className="h-px w-8 bg-rose-300/60" />
                 {eyebrow}
               </p>
 
               <h1 className="mt-4 max-w-3xl font-display text-[clamp(2.25rem,5vw,4rem)] leading-[1.02] text-ink">
                 {title}
-                <span className="text-burnt">.</span>
+                <span className="text-rose-300">.</span>
               </h1>
-              <p className="ap-body mt-4 max-w-2xl text-ink/60">
+              <p className="ap-body mt-4 max-w-2xl text-body">
                 {description}
               </p>
 
@@ -90,7 +90,7 @@ export function ProductListing({
 
           <div className={showFilters ? "mt-8 lg:mt-0" : ""}>
             <div className="mb-6 flex items-center justify-between gap-4 border-b border-line/80 pb-4">
-              <p className="ap-eyebrow text-ink/45" role="status">
+              <p className="ap-eyebrow text-body" role="status">
                 {pluralize(products.length, "piece")}
               </p>
               <Suspense fallback={<div className="h-8" />}>
@@ -109,7 +109,7 @@ export function ProductListing({
 
             {products.length > 0 && (
               <div className="mt-14 flex flex-col items-center gap-4 border-t border-line pt-8 text-center">
-                <p className="ap-eyebrow text-ink/40">
+                <p className="ap-eyebrow text-body">
                   End of the edit · {pluralize(products.length, "piece")}
                 </p>
                 <Button href="/shop" variant="ghost" size="sm" withArrow>

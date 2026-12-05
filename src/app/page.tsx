@@ -1,3 +1,4 @@
+import { Bestsellers } from "@/components/home/Bestsellers";
 import { BrandStory } from "@/components/home/BrandStory";
 import { CampaignSection } from "@/components/home/CampaignSection";
 import { CategorySection } from "@/components/home/CategorySection";
@@ -39,13 +40,13 @@ export const metadata: Metadata = {
  * the shopping journey, and it is deliberately careful about rhythm:
  *
  *   open (hero) → orient (categories) → browse products (new arrivals) →
- *   discover by moment (mood circles) → browse edits (collections) →
- *   shop by budget (gifting) → desire (featured collection) →
- *   occasion (discovery mosaic) → brand voice (editorial, campaign, story) →
- *   trust (reviews).
+ *   shortlist (bestsellers) → discover by moment (moodboard) →
+ *   browse edits (collections) → shop by budget (gifting) →
+ *   desire (featured collection) → occasion (discovery mosaic) →
+ *   brand voice (editorial, campaign, story) → trust (reviews).
  *
- * Background tones alternate on purpose — Floral White and Surface for
- * product density, Ash Grey / Burnt Peach for the editorial beats — so the
+ * Background tones alternate on purpose — warm ivory and surface for
+ * product density, sand and dusty rose for the editorial beats — so the
  * scroll has cadence.
  */
 export default function HomePage() {
@@ -54,6 +55,7 @@ export default function HomePage() {
       <Hero />
       <CategorySection />
       <NewArrivals />
+      <Bestsellers />
       <MoodSection />
       <NewInCollage />
       <ShopByBudget />

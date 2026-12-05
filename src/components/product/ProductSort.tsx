@@ -139,8 +139,8 @@ export function ProductSort({
         id={`${listboxId}-label`}
         className={
           inline
-            ? "ap-eyebrow shrink-0 text-ink/50"
-            : "ap-eyebrow hidden shrink-0 text-ink/50 sm:inline"
+            ? "ap-eyebrow shrink-0 text-body"
+            : "ap-eyebrow hidden shrink-0 text-body sm:inline"
         }
       >
         {inline ? "Sort by" : "Sort"}
@@ -161,8 +161,8 @@ export function ProductSort({
           className={cn(
             "ap-eyebrow flex cursor-pointer items-center justify-between gap-2 text-ink outline-none transition-colors",
             inline
-              ? "border-b border-transparent py-2 hover:border-line focus-visible:border-burnt"
-              : "min-w-[8.5rem] gap-3 rounded-[2px] border border-line bg-transparent px-3 py-2 hover:border-burnt/60 focus-visible:border-burnt sm:min-w-[9.5rem]",
+              ? "border-b border-transparent py-2 hover:border-line focus-visible:border-rose-300"
+              : "min-w-[8.5rem] gap-3 rounded-[var(--radius-control)] border border-line bg-transparent px-3 py-2 hover:border-rose-300/60 focus-visible:border-rose-300 sm:min-w-[9.5rem]",
           )}
         >
           <span id={`${listboxId}-value`}>{currentLabel}</span>
@@ -173,7 +173,7 @@ export function ProductSort({
             stroke="currentColor"
             strokeWidth={1.4}
             className={cn(
-              "h-3.5 w-3.5 shrink-0 text-ink/50 transition-transform duration-300",
+              "h-3.5 w-3.5 shrink-0 text-body transition-transform duration-300",
               open && "rotate-180",
             )}
           >
@@ -186,7 +186,7 @@ export function ProductSort({
             role="listbox"
             aria-labelledby={`${listboxId}-label`}
             onKeyDown={onListKeyDown}
-            className="absolute right-0 z-30 mt-2 w-56 rounded-[2px] border border-line bg-floral p-1 shadow-lg"
+            className="absolute right-0 z-30 mt-2 w-56 rounded-[var(--radius-control)] border border-line bg-ivory p-1 shadow-lg"
           >
             {SORT_OPTIONS.map((option, index) => {
               const selected = option.value === current;
@@ -204,10 +204,10 @@ export function ProductSort({
                     onClick={() => select(option.value)}
                     onMouseEnter={() => setActiveIndex(index)}
                     className={cn(
-                      "ap-eyebrow flex w-full items-center justify-between gap-3 rounded-[2px] px-3 py-2.5 text-left transition-colors",
+                      "ap-eyebrow flex w-full items-center justify-between gap-3 rounded-[var(--radius-control)] px-3 py-2.5 text-left transition-colors",
                       index === activeIndex
                         ? "bg-surface text-ink"
-                        : "text-ink/65",
+                        : "text-body",
                       selected && "text-ink",
                     )}
                   >
@@ -219,7 +219,7 @@ export function ProductSort({
                         fill="none"
                         stroke="currentColor"
                         strokeWidth={1.8}
-                        className="h-3 w-3 shrink-0 text-burnt"
+                        className="h-3 w-3 shrink-0 text-rose-300"
                       >
                         <path d="M2 6.2l2.6 2.6L10 3.2" />
                       </svg>

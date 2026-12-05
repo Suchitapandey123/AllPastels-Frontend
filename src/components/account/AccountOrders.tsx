@@ -18,17 +18,17 @@ import { cn, formatPrice, pluralize } from "@/lib/utils";
  */
 
 const STATUS_STYLES: Record<OrderStatus, { label: string; className: string }> = {
-  placed: { label: "Pending", className: "bg-cotton-800 text-cotton-100" },
-  confirmed: { label: "Confirmed", className: "bg-cotton-800 text-cotton-100" },
-  processing: { label: "Packing", className: "bg-cotton-800 text-cotton-100" },
-  shipped: { label: "In transit", className: "bg-floral-400 text-floral-100" },
-  delivered: { label: "Delivered", className: "bg-ash-900 text-ash-200" },
-  cancelled: { label: "Cancelled", className: "bg-burnt-900 text-burnt-200" },
+  placed: { label: "Pending", className: "bg-rose-800 text-rose-100" },
+  confirmed: { label: "Confirmed", className: "bg-rose-800 text-rose-100" },
+  processing: { label: "Packing", className: "bg-rose-800 text-rose-100" },
+  shipped: { label: "In transit", className: "bg-sand-600 text-sand-300" },
+  delivered: { label: "Delivered", className: "bg-sage-900 text-sage-200" },
+  cancelled: { label: "Cancelled", className: "bg-rose-900 text-rose-200" },
   payment_failed: {
     label: "Payment failed",
-    className: "bg-burnt-900 text-burnt-200",
+    className: "bg-rose-900 text-rose-200",
   },
-  refunded: { label: "Refunded", className: "bg-ash-900 text-ash-200" },
+  refunded: { label: "Refunded", className: "bg-sage-900 text-sage-200" },
 };
 
 /** Status pill — one shape, one dot, three token-based tints. */
@@ -79,7 +79,7 @@ export function OrderLines({
         >
           <Link
             href={`/products/${line.product.slug}`}
-            className="relative h-24 w-[4.5rem] shrink-0 overflow-hidden bg-floral"
+            className="relative h-24 w-[4.5rem] shrink-0 overflow-hidden bg-ivory"
             tabIndex={-1}
             aria-hidden="true"
           >
@@ -96,12 +96,12 @@ export function OrderLines({
             <p className="truncate text-sm text-ink">
               <Link
                 href={`/products/${line.product.slug}`}
-                className="transition-colors duration-300 hover:text-burnt"
+                className="transition-colors duration-300 hover:text-rose-300"
               >
                 {line.product.name}
               </Link>
             </p>
-            <p className="ap-body mt-1 text-xs text-ink/50">
+            <p className="ap-body mt-1 text-xs text-body">
               {line.size ? `Size ${line.size} · ` : ""}Qty {line.quantity}
             </p>
           </div>
@@ -126,20 +126,20 @@ export function OrderFooter({
 }) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-3">
-      <p className="ap-eyebrow text-ink/50">
+      <p className="ap-eyebrow text-body">
         {pluralize(order.itemCount, "item")} · {formatPrice(order.total)}
       </p>
       <div className="flex items-center gap-5">
         {action}
         <Link
           href={`/orders/${order.id}`}
-          className="ap-eyebrow text-burnt transition-colors duration-300 hover:text-burnt-400"
+          className="ap-eyebrow text-rose-300 transition-colors duration-300 hover:text-rose-300"
         >
           View order
         </Link>
         <Link
           href="/contact"
-          className="ap-eyebrow text-ink/50 transition-colors duration-300 hover:text-burnt"
+          className="ap-eyebrow text-body transition-colors duration-300 hover:text-rose-300"
         >
           Need help?
         </Link>
@@ -169,18 +169,18 @@ export function OrderCard({
         ["delivered", "cancelled", "payment_failed", "refunded"].includes(
           order.status,
         )
-          ? "border-l-ash-400"
-          : "border-l-burnt",
+          ? "border-l-sage-400"
+          : "border-l-rose-300",
         className,
       )}
     >
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-b border-line px-5 py-4">
         <div className="flex flex-wrap items-center gap-3 sm:gap-4">
-          {label && <p className="ap-eyebrow text-ink/45">{label}</p>}
+          {label && <p className="ap-eyebrow text-body">{label}</p>}
           {!label && <span className="ap-eyebrow text-ink">{order.id}</span>}
           <OrderStatusPill status={order.status} />
         </div>
-        <p className="ap-eyebrow text-ink/45">
+        <p className="ap-eyebrow text-body">
           {label ? `${order.id} · Placed ` : "Placed "}
           {formatOrderDate(order.placedOn)}
         </p>
@@ -188,7 +188,7 @@ export function OrderCard({
 
       <OrderLines order={order} skipFirstRule={Boolean(label)} />
 
-      <div className="border-t border-line bg-floral px-5 py-4">
+      <div className="border-t border-line bg-ivory px-5 py-4">
         <OrderFooter order={order} action={action} />
       </div>
     </article>
@@ -218,11 +218,11 @@ export function AccountOrders({
     >
       {loading ? (
         <div className="flex flex-col items-center gap-5 border border-dashed border-line bg-surface/40 px-6 py-16 text-center">
-          <p className="ap-eyebrow text-ink/40">Loading your orders…</p>
+          <p className="ap-eyebrow text-body">Loading your orders…</p>
         </div>
       ) : error ? (
-        <div className="flex flex-col items-center gap-5 border border-dashed border-burnt/40 bg-burnt-900/30 px-6 py-16 text-center">
-          <p role="alert" className="ap-body max-w-sm text-sm text-burnt-200">
+        <div className="flex flex-col items-center gap-5 border border-dashed border-rose-300/40 bg-rose-900/30 px-6 py-16 text-center">
+          <p role="alert" className="ap-body max-w-sm text-sm text-rose-200">
             {error}
           </p>
           {onRetry && (
@@ -233,8 +233,8 @@ export function AccountOrders({
         </div>
       ) : orders.length === 0 ? (
         <div className="flex flex-col items-center gap-5 border border-dashed border-line bg-surface/40 px-6 py-16 text-center">
-          <BagIcon className="h-9 w-9 text-burnt" />
-          <p className="ap-body max-w-sm text-sm text-ink/60">
+          <BagIcon className="h-9 w-9 text-rose-300" />
+          <p className="ap-body max-w-sm text-sm text-body">
             Nothing here yet — your first order will appear with its tracking
             details as soon as it is placed.
           </p>

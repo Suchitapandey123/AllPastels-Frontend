@@ -113,10 +113,10 @@ export function Testimonials() {
             return (
               <li
                 key={testimonial.id}
-                className="flex w-[85vw] shrink-0 snap-start flex-col justify-between rounded-lg bg-surface p-6 sm:w-[46vw] sm:p-7 lg:w-[31.5%]"
+                className="flex w-[85vw] shrink-0 snap-start flex-col justify-between rounded-[var(--radius-media)] border border-line/70 bg-surface p-6 sm:w-[46vw] sm:p-7 lg:w-[31.5%]"
               >
                 <div>
-                  <div className="flex items-center gap-1 text-burnt">
+                  <div className="flex items-center gap-1 text-rose-300">
                     <span className="sr-only">
                       Rated {testimonial.rating} out of 5
                     </span>
@@ -134,12 +134,12 @@ export function Testimonials() {
 
                 <div className="mt-7 border-t border-line pt-5">
                   <p className="text-sm text-ink">{testimonial.author}</p>
-                  <p className="ap-eyebrow mt-1 text-ink/40">{testimonial.location}</p>
+                  <p className="ap-eyebrow mt-1 text-body">{testimonial.location}</p>
 
                   {product && (
                     <Link
                       href={`/products/${product.slug}`}
-                      className="ap-eyebrow mt-3 inline-flex items-center gap-1.5 text-burnt transition-opacity hover:opacity-70"
+                      className="ap-eyebrow mt-3 inline-flex items-center gap-1.5 text-rose-300 transition-opacity hover:opacity-70"
                     >
                       {product.name}
                       <ArrowRightIcon className="h-3 w-3" />
@@ -169,7 +169,7 @@ export function Testimonials() {
                       aria-hidden="true"
                       className={cn(
                         "block h-2 rounded-full transition-all duration-500",
-                        isActive ? "w-6 bg-burnt" : "w-2 bg-ink/20 hover:bg-ink/40",
+                        isActive ? "w-6 bg-sage-300" : "w-2 bg-ink/20 hover:bg-ink/40",
                       )}
                     />
                   </button>
@@ -184,7 +184,7 @@ export function Testimonials() {
               onClick={() => scrollToCard(activeIndex - 1)}
               disabled={activeIndex === 0}
               aria-label="Previous review"
-              className="flex h-11 w-11 items-center justify-center rounded-lg border border-line text-ink transition-colors hover:border-ink disabled:opacity-30"
+              className="flex h-11 w-11 items-center justify-center rounded-[var(--radius-control)] border border-line text-ink transition-colors hover:border-ink disabled:opacity-30"
             >
               <ArrowRightIcon className="h-4 w-4 rotate-180" />
             </button>
@@ -193,7 +193,7 @@ export function Testimonials() {
               onClick={() => scrollToCard(activeIndex + 1)}
               disabled={activeIndex >= maxIndex}
               aria-label="Next review"
-              className="flex h-11 w-11 items-center justify-center rounded-lg border border-line text-ink transition-colors hover:border-ink disabled:opacity-30"
+              className="flex h-11 w-11 items-center justify-center rounded-[var(--radius-control)] border border-line text-ink transition-colors hover:border-ink disabled:opacity-30"
             >
               <ArrowRightIcon className="h-4 w-4" />
             </button>

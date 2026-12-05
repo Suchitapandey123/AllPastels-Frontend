@@ -35,15 +35,15 @@ interface AuthShellProps {
 
 export function AuthShell({ eyebrow, title, subtitle, story, steps, children }: AuthShellProps) {
   return (
-    <section className="bg-floral">
+    <section className="bg-ivory">
       <Container className="pb-16 pt-10 sm:pb-20 sm:pt-12 lg:pb-24 lg:pt-14">
         {/* Masthead — page label left, house line right, closed by a hairline. */}
         <div className="ap-anim-fade flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-line pb-5">
-          <p className="ap-eyebrow flex items-center gap-3 text-burnt">
-            <span aria-hidden="true" className="h-px w-6 bg-burnt/50" />
+          <p className="ap-eyebrow flex items-center gap-3 text-rose-300">
+            <span aria-hidden="true" className="h-px w-6 bg-rose-300/50" />
             {eyebrow}
           </p>
-          <p className="ap-eyebrow hidden text-ink/40 sm:block">{SITE.tagline}</p>
+          <p className="ap-eyebrow hidden text-body sm:block">{SITE.tagline}</p>
         </div>
 
         <div className="mt-10 grid gap-y-10 sm:mt-14 lg:mt-16 lg:grid-cols-12 lg:gap-x-0 lg:gap-y-0">
@@ -52,7 +52,7 @@ export function AuthShell({ eyebrow, title, subtitle, story, steps, children }: 
             <h1 className="text-[clamp(2.4rem,5.5vw,3.75rem)] leading-[1.03] tracking-[-0.03em]">
               {title}
             </h1>
-            <p className="ap-body mt-5 max-w-xl text-ink/65">{subtitle}</p>
+            <p className="ap-body mt-5 max-w-xl text-body">{subtitle}</p>
           </div>
 
           {/* Form — spans both rows so the hairline runs the full height. */}
@@ -65,19 +65,19 @@ export function AuthShell({ eyebrow, title, subtitle, story, steps, children }: 
 
           {/* Index + closing voice */}
           <div className="lg:col-span-7 lg:mt-14 lg:pr-14">
-            <p className="ap-eyebrow text-ink/45">What you get</p>
+            <p className="ap-eyebrow text-body">What you get</p>
             <ul className="mt-5 border-t border-line">
               {steps.map((step) => (
                 <li
                   key={step.number}
                   className="group flex items-baseline gap-5 border-b border-line py-5 transition-colors duration-300 hover:bg-surface"
                 >
-                  <span className="ap-eyebrow shrink-0 text-burnt/60 transition-colors duration-300 group-hover:text-burnt">
+                  <span className="ap-eyebrow shrink-0 text-rose-300/60 transition-colors duration-300 group-hover:text-rose-300">
                     {step.number}
                   </span>
                   <div className="min-w-0">
                     <p className="font-display text-lg leading-snug">{step.title}</p>
-                    <p className="ap-body mt-1 text-sm text-ink/60">{step.detail}</p>
+                    <p className="ap-body mt-1 text-sm text-body">{step.detail}</p>
                   </div>
                 </li>
               ))}
@@ -87,7 +87,7 @@ export function AuthShell({ eyebrow, title, subtitle, story, steps, children }: 
               <p className="font-display text-[clamp(1.35rem,2vw,1.6rem)] leading-[1.35] text-ink">
                 {story.headline}
               </p>
-              <p className="ap-body mt-3 max-w-lg text-sm text-ink/60">{story.body}</p>
+              <p className="ap-body mt-3 max-w-lg text-sm text-body">{story.body}</p>
             </div>
           </div>
         </div>

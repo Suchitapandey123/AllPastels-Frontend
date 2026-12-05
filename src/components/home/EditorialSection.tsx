@@ -25,15 +25,15 @@ import { slotUrl } from "@/lib/images";
 
 export function EditorialSection() {
   return (
-    <section className="relative overflow-hidden bg-floral py-16 sm:py-20 lg:py-24">
+    <section className="relative overflow-hidden bg-ivory py-16 sm:py-20 lg:py-24">
       <Container className="relative z-10">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
           {/* Copy — first in the DOM so it leads on phones. On large screens it
               is placed explicitly in columns 8–12, opposite the photograph. */}
           <div className="lg:col-span-5 lg:col-start-8 lg:row-start-1">
             <Reveal variant="up">
-              <p className="ap-eyebrow mb-5 flex items-center gap-3 text-burnt">
-                <span aria-hidden="true" className="h-px w-8 bg-burnt/50" />
+              <p className="ap-eyebrow mb-5 flex items-center gap-3 text-sage-300">
+                <span aria-hidden="true" className="h-px w-8 bg-sage-300/50" />
                 Our philosophy
               </p>
             </Reveal>
@@ -42,7 +42,7 @@ export function EditorialSection() {
               <h2 className="text-[clamp(2.25rem,4.8vw,4rem)] leading-[1.05] tracking-[-0.025em] text-ink">
                 Made for
                 <br />
-                <span className="italic text-burnt">your moments.</span>
+                <span className="italic text-rose-300">your moments.</span>
               </h2>
             </Reveal>
 
@@ -54,7 +54,7 @@ export function EditorialSection() {
             </Reveal>
 
             <Reveal variant="up" delay={260}>
-              <div className="ap-body mt-6 space-y-4 text-ink/70">
+              <div className="ap-body mt-6 space-y-4 text-body">
                 <p>
                   Every AllPastels piece starts with a question: will someone still be
                   wearing this in five years? If the answer is no, we do not make it.
@@ -88,7 +88,7 @@ export function EditorialSection() {
                 aspect="editorial"
                 strength={34}
                 sizes="(max-width: 1024px) 100vw, 50vw"
-                className="rounded-lg"
+                className="rounded-[var(--radius-media)]"
               />
             </Reveal>
 
@@ -97,14 +97,14 @@ export function EditorialSection() {
               delay={260}
               className="absolute -bottom-8 -left-6 z-20 hidden w-36 lg:block xl:w-44"
             >
-              <div className="rotate-[-4deg] rounded-lg bg-floral p-2 shadow-lg">
+              <div className="overflow-hidden rounded-[var(--radius-media)] border border-line bg-ivory p-2">
                 <ParallaxImage
                   src={slotUrl("editorialSecondary", { width: 700, aspect: "square" })}
                   alt="A detail of AllPastels natural fabric and stitching"
                   aspect="square"
                   strength={0}
                   sizes="(max-width: 1280px) 144px, 176px"
-                  className="rounded-lg"
+                  className="rounded-[var(--radius-media)]"
                 />
               </div>
             </Reveal>

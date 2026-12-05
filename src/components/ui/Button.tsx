@@ -13,19 +13,19 @@ type Variant = "primary" | "secondary" | "outline" | "ghost" | "light";
 type Size = "sm" | "md" | "lg";
 
 const VARIANTS: Record<Variant, string> = {
-  /** Burnt Peach — the one true call to action colour. */
+  /** Rosewood — the decisive primary call to action. */
   primary:
-    "bg-burnt text-floral-900 border border-burnt hover:bg-burnt-400 hover:border-burnt-400 active:bg-burnt-300",
-  /** Ash Grey — the quiet secondary action. */
+    "bg-primary text-on-primary border border-primary hover:bg-primary-hover hover:border-primary-hover active:bg-rose-300 active:border-rose-300",
+  /** Transparent with espresso text and a subtle champagne hairline. */
   secondary:
-    "bg-ash text-ink border border-ash hover:bg-ash-600 active:bg-ash",
-  /** Transparent with a hairline border. */
+    "bg-transparent text-heading border border-ink/25 hover:border-primary/50 hover:bg-blush/45 active:bg-blush",
+  /** Transparent with a softer hairline border. */
   outline:
-    "bg-transparent text-ink border border-line hover:border-ash-100 hover:bg-surface",
+    "bg-transparent text-heading border border-ink/25 hover:border-primary/40 hover:bg-blush/35",
   /** Text-only, for tertiary links. */
-  ghost: "bg-transparent text-ink border border-transparent hover:text-burnt",
-  /** For use on dark or photographic panels. */
-  light: "bg-floral text-ink border border-floral hover:bg-cotton hover:border-cotton",
+  ghost: "bg-transparent text-heading border border-transparent hover:text-primary-hover",
+  /** For use on photographic or deep panels. */
+  light: "bg-warm-white text-heading border border-warm-white hover:bg-blush hover:border-blush",
 };
 
 const SIZES: Record<Size, string> = {
@@ -35,7 +35,7 @@ const SIZES: Record<Size, string> = {
 };
 
 const BASE =
-  "inline-flex items-center justify-center gap-2.5 uppercase tracking-[0.18em] font-medium " +
+  "inline-flex items-center justify-center gap-2.5 rounded-[var(--radius-control)] uppercase tracking-[0.16em] font-medium " +
   "transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] " +
   "disabled:opacity-50 disabled:pointer-events-none select-none";
 

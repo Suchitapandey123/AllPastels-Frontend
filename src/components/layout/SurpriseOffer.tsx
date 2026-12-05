@@ -148,11 +148,11 @@ export function SurpriseOffer() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="ap-anim-rise group fixed bottom-5 right-5 z-[55] inline-flex items-center gap-2.5 rounded-full bg-burnt p-2 text-floral-900 shadow-lg ring-1 ring-floral-900/10 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burnt-300 sm:pr-4"
+        className="ap-anim-rise group fixed bottom-5 right-5 z-[55] inline-flex items-center gap-2.5 rounded-[var(--radius-control)] border border-ink bg-ink p-2 text-on-primary shadow-lg transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:bg-charcoal-300 hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-300 sm:pr-4"
         style={{ animationDelay: "1600ms" }}
         aria-label="Open the surprise welcome offer"
       >
-        <span className="grid h-9 w-9 place-items-center rounded-full bg-floral text-burnt transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:rotate-6">
+        <span className="grid h-9 w-9 place-items-center rounded-[4px] bg-ivory text-ink transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:rotate-6">
           <GiftIcon className="h-[1.125rem] w-[1.125rem]" />
         </span>
         <span className="hidden text-xs font-medium sm:inline">Surprise offer</span>
@@ -167,36 +167,26 @@ export function SurpriseOffer() {
         >
           <button
             type="button"
-            className="absolute inset-0 h-full w-full animate-[ap-fade_300ms_ease-out] bg-ash-100/50 backdrop-blur-[2px]"
+            className="absolute inset-0 h-full w-full animate-[ap-fade_300ms_ease-out] bg-charcoal-200/50 backdrop-blur-[2px]"
             onClick={() => setOpen(false)}
             aria-label="Close offer"
             tabIndex={-1}
           />
 
           <div className="pointer-events-none absolute inset-0 flex items-end justify-center overflow-y-auto p-4 sm:items-center sm:p-6">
-            <div className="ap-anim-rise pointer-events-auto relative w-full max-w-md overflow-hidden rounded-3xl bg-gradient-to-br from-cotton-800 via-floral to-powder-800 p-7 shadow-2xl sm:p-9">
-              {/* Soft decorative dots */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-cotton-700/50"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -bottom-12 -left-12 h-40 w-40 rounded-full bg-powder-800/50"
-              />
-
+            <div className="ap-anim-rise pointer-events-auto relative w-full max-w-md overflow-hidden rounded-[var(--radius-media)] border border-line bg-ivory p-7 shadow-2xl sm:p-9">
               <button
                 ref={closeRef}
                 type="button"
                 onClick={() => setOpen(false)}
-                className="absolute right-3 top-3 z-10 grid h-9 w-9 place-items-center rounded-full text-ink/60 transition-colors duration-300 hover:bg-floral/70 hover:text-ink"
+                className="absolute right-3 top-3 z-10 grid h-9 w-9 place-items-center rounded-[var(--radius-control)] text-body transition-colors duration-300 hover:bg-surface hover:text-ink"
                 aria-label="Close offer"
               >
                 <CloseIcon className="h-5 w-5" />
               </button>
 
               <div className="relative">
-                <p className="ap-eyebrow text-burnt">A little surprise</p>
+                <p className="ap-eyebrow text-sage-300">A little surprise</p>
 
                 <h2
                   id="surprise-title"
@@ -205,7 +195,7 @@ export function SurpriseOffer() {
                   {SURPRISE_OFFER.headline}
                 </h2>
 
-                <p className="ap-body mt-3 max-w-sm text-ink/70">
+                <p className="ap-body mt-3 max-w-sm text-body">
                   {SURPRISE_OFFER.description}
                 </p>
 
@@ -213,15 +203,15 @@ export function SurpriseOffer() {
                   <p
                     role="status"
                     aria-live="polite"
-                    className="ap-body mt-7 rounded-2xl border border-dashed border-ink/20 bg-floral/70 px-5 py-5 text-sm text-ink/60"
+                    className="ap-body mt-7 rounded-[var(--radius-control)] border border-line bg-surface/70 px-5 py-5 text-sm text-body"
                   >
                     Fetching today&apos;s offers&hellip;
                   </p>
                 )}
 
                 {status === "error" && (
-                  <div className="mt-7 rounded-2xl border border-dashed border-burnt/40 bg-floral/80 px-5 py-5">
-                    <p className="ap-body text-sm text-ink/70">
+                  <div className="mt-7 rounded-[var(--radius-control)] border border-rose-300/40 bg-rose-900/40 px-5 py-5">
+                    <p className="ap-body text-sm text-body">
                       {error ?? "We could not load today's offers."}
                     </p>
                     <Button
@@ -237,7 +227,7 @@ export function SurpriseOffer() {
                 )}
 
                 {status === "ready" && coupons.length === 0 && (
-                  <p className="ap-body mt-7 rounded-2xl border border-dashed border-ink/20 bg-floral/70 px-5 py-5 text-sm text-ink/60">
+                  <p className="ap-body mt-7 rounded-[var(--radius-control)] border border-line bg-surface/70 px-5 py-5 text-sm text-body">
                     No offers are running right now. Check back soon for a little
                     treat.
                   </p>
@@ -251,7 +241,7 @@ export function SurpriseOffer() {
                         {coupons.map((coupon) => (
                           <li
                             key={coupon.code}
-                            className="rounded-2xl border border-dashed border-ink/30 bg-floral/80 px-4 py-3.5"
+                            className="rounded-[var(--radius-control)] border border-line bg-ivory-50 px-4 py-3.5"
                           >
                             <div className="flex items-center justify-between gap-3">
                               <span className="min-w-0 truncate font-display text-lg tracking-[0.14em] text-ink sm:text-xl">
@@ -261,7 +251,7 @@ export function SurpriseOffer() {
                               <button
                                 type="button"
                                 onClick={() => copyCode(coupon.code)}
-                                className="ap-eyebrow inline-flex shrink-0 items-center gap-1.5 rounded-full bg-ink px-3.5 py-2 text-floral transition-colors duration-500 hover:bg-burnt hover:text-floral-900"
+                                className="ap-eyebrow inline-flex shrink-0 items-center gap-1.5 rounded-[4px] bg-ink px-3.5 py-2 text-on-primary transition-colors duration-500 hover:bg-sage-300 hover:text-on-primary"
                                 aria-label={`Copy code ${coupon.code}`}
                               >
                                 {copiedCode === coupon.code ? (
@@ -275,8 +265,8 @@ export function SurpriseOffer() {
                               </button>
                             </div>
 
-                            <p className="ap-body mt-2 text-xs leading-relaxed text-ink/60">
-                              <span className="text-burnt">{discountLabel(coupon)}</span>
+                            <p className="ap-body mt-2 text-xs leading-relaxed text-body">
+                              <span className="text-sage-300">{discountLabel(coupon)}</span>
                               {coupon.minOrderAmount > 0
                                 ? ` · on orders over ${formatPrice(coupon.minOrderAmount)}`
                                 : ""}
@@ -304,14 +294,14 @@ export function SurpriseOffer() {
                     <button
                       type="button"
                       onClick={() => setRevealed(true)}
-                      className="group mt-7 flex w-full items-center gap-4 rounded-2xl bg-floral/85 px-5 py-4 text-left ring-1 ring-floral transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:bg-floral hover:shadow-lg"
+                      className="group mt-7 flex w-full items-center gap-4 rounded-[var(--radius-control)] border border-line bg-surface/60 px-5 py-4 text-left transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:bg-surface"
                     >
-                      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-burnt text-floral-900 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:rotate-6">
+                      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-[var(--radius-control)] bg-sage text-ivory transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:rotate-6">
                         <GiftIcon className="h-6 w-6" />
                       </span>
                       <span className="min-w-0">
                         <span className="block text-sm text-ink">Tap to unwrap</span>
-                        <span className="ap-eyebrow text-ink/45">
+                        <span className="ap-eyebrow text-body">
                           {coupons.length === 1
                             ? "Your code is inside"
                             : `${coupons.length} offers inside`}
@@ -320,7 +310,7 @@ export function SurpriseOffer() {
                     </button>
                   ))}
 
-                <p className="ap-body mt-6 text-[0.6875rem] leading-relaxed text-ink/50">
+                <p className="ap-body mt-6 text-[0.6875rem] leading-relaxed text-body">
                   {SURPRISE_OFFER.note}
                 </p>
               </div>

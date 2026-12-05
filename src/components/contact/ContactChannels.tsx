@@ -34,8 +34,8 @@ export function ContactChannels() {
   };
 
   return (
-    <div className="rounded-lg border border-line bg-floral p-6 sm:p-8">
-      <p className="text-[0.72rem] font-medium uppercase tracking-[0.18em] text-ink/40">
+    <div className="rounded-lg border border-line bg-ivory p-6 sm:p-8">
+      <p className="text-[0.72rem] font-medium uppercase tracking-[0.18em] text-body">
         Email us
       </p>
       <ul className="mt-4 divide-y divide-line">
@@ -44,13 +44,13 @@ export function ContactChannels() {
             <h2 className="font-display text-[1.2rem] leading-snug text-ink">
               {channel.title}
             </h2>
-            <p className="mt-1 text-[0.88rem] leading-relaxed text-ink/55">
+            <p className="mt-1 text-[0.88rem] leading-relaxed text-body">
               {channel.detail}
             </p>
             <div className="mt-3 flex flex-wrap items-center gap-2.5">
               <a
                 href={`mailto:${channel.value}`}
-                className="text-[0.88rem] font-medium text-ink underline decoration-burnt/50 underline-offset-4 transition-colors hover:text-burnt"
+                className="text-[0.88rem] font-medium text-ink underline decoration-rose-300/50 underline-offset-4 transition-colors hover:text-rose-300"
               >
                 {channel.value}
               </a>
@@ -58,7 +58,7 @@ export function ContactChannels() {
                 type="button"
                 onClick={() => copy(channel.value)}
                 aria-live="polite"
-                className="rounded-full border border-line px-3 py-1 text-[0.68rem] font-medium uppercase tracking-[0.12em] text-ink/55 transition-colors duration-300 hover:border-ink/40 hover:text-ink"
+                className="rounded-full border border-line px-3 py-1 text-[0.68rem] font-medium uppercase tracking-[0.12em] text-body transition-colors duration-300 hover:border-ink/40 hover:text-ink"
               >
                 {copied === channel.value ? "Copied" : "Copy"}
               </button>
@@ -67,8 +67,8 @@ export function ContactChannels() {
         ))}
       </ul>
       <div className="mt-6 flex items-center gap-2.5 border-t border-line pt-5">
-        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-burnt" />
-        <p className="text-[0.8rem] text-ink/55">
+        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-rose-300" />
+        <p className="text-[0.8rem] text-body">
           Replies within one working day, Mon–Sat.
         </p>
       </div>
@@ -78,18 +78,18 @@ export function ContactChannels() {
 
 export function ConciergeNote() {
   return (
-    <div className="rounded-lg border border-line bg-floral p-6 sm:p-8">
-      <p className="text-[0.72rem] font-medium uppercase tracking-[0.18em] text-ink/40">
+    <div className="rounded-lg border border-line bg-ivory p-6 sm:p-8">
+      <p className="text-[0.72rem] font-medium uppercase tracking-[0.18em] text-body">
         Visit the studio
       </p>
       <p className="font-display mt-3 text-[1.35rem] leading-snug text-ink">
         14 Rose Lane, C-Scheme, Jaipur
       </p>
-      <p className="mt-2 text-[0.88rem] leading-relaxed text-ink/60">
+      <p className="mt-2 text-[0.88rem] leading-relaxed text-body">
         Walk-ins welcome till 5pm. Tell us what you&rsquo;re wearing it for —
         we&rsquo;ll tell you what will drape right.
       </p>
-      <p className="mt-5 text-[0.72rem] font-medium uppercase tracking-[0.12em] text-ink/45">
+      <p className="mt-5 text-[0.72rem] font-medium uppercase tracking-[0.12em] text-body">
         A real person reads every message
       </p>
     </div>

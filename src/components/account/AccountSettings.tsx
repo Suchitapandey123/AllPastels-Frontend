@@ -87,12 +87,12 @@ function Toggle({
       onClick={onChange}
       className={cn(
         "flex h-6 w-11 shrink-0 items-center rounded-full border p-0.5 transition-colors duration-300",
-        on ? "justify-end border-burnt bg-burnt" : "justify-start border-ash-700 bg-ash-700",
+        on ? "justify-end border-rose-300 bg-rose-300" : "justify-start border-sage-700 bg-sage-700",
       )}
     >
       <span
         aria-hidden="true"
-        className="block h-4 w-4 rounded-full bg-floral transition-colors duration-300"
+        className="block h-4 w-4 rounded-full bg-ivory transition-colors duration-300"
       />
     </button>
   );
@@ -109,12 +109,12 @@ function SettingsGroupHeader({
 }) {
   return (
     <div className="flex items-center gap-4">
-      <span className="grid h-9 w-9 shrink-0 place-items-center border border-line bg-floral text-ash-300">
+      <span className="grid h-9 w-9 shrink-0 place-items-center border border-line bg-ivory text-sage-300">
         <Icon className="h-5 w-5" />
       </span>
       <div className="min-w-0">
         <p className="ap-eyebrow text-ink">{title}</p>
-        <p className="mt-1 truncate text-xs text-ink/50">{hint}</p>
+        <p className="mt-1 truncate text-xs text-body">{hint}</p>
       </div>
     </div>
   );
@@ -166,7 +166,7 @@ export function AccountSettings({ session, joined, onSignOut }: AccountSettingsP
                     <p id={rowId} className="text-sm text-ink">
                       {row.label}
                     </p>
-                    <p className="ap-body mt-1 text-xs text-ink/55">{row.hint}</p>
+                    <p className="ap-body mt-1 text-xs text-body">{row.hint}</p>
                   </div>
 
                   <Toggle
@@ -204,7 +204,7 @@ export function AccountSettings({ session, joined, onSignOut }: AccountSettingsP
           }
         >
 
-<p className="ap-body text-sm text-ink/65">
+<p className="ap-body text-sm text-body">
   You are signed in as{" "}
   <span className="text-ink">
     {session.email ?? session.phone}

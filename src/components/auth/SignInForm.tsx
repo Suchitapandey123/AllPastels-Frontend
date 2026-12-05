@@ -107,8 +107,8 @@ export function SignInForm() {
           onClick={() => setTab("email")}
           className={
             tab === "email"
-              ? "ap-eyebrow -mb-px border-b-2 border-burnt pb-3 text-ink transition-colors"
-              : "ap-eyebrow pb-3 text-ink/45 transition-colors hover:text-ink/75"
+              ? "ap-eyebrow -mb-px border-b-2 border-rose-300 pb-3 text-ink transition-colors"
+              : "ap-eyebrow pb-3 text-body transition-colors hover:text-ink"
           }
         >
           Email
@@ -118,8 +118,8 @@ export function SignInForm() {
           onClick={() => setTab("phone")}
           className={
             tab === "phone"
-              ? "ap-eyebrow -mb-px border-b-2 border-burnt pb-3 text-ink transition-colors"
-              : "ap-eyebrow pb-3 text-ink/45 transition-colors hover:text-ink/75"
+              ? "ap-eyebrow -mb-px border-b-2 border-rose-300 pb-3 text-ink transition-colors"
+              : "ap-eyebrow pb-3 text-body transition-colors hover:text-ink"
           }
         >
           Phone
@@ -133,7 +133,7 @@ export function SignInForm() {
           {errors.form && (
             <p
               role="alert"
-              className="ap-body mb-5 border border-burnt/40 bg-burnt-900 px-4 py-3 text-sm text-burnt-200"
+              className="ap-body mb-5 border border-rose-300/40 bg-rose-900 px-4 py-3 text-sm text-rose-200"
             >
               {errors.form}
             </p>
@@ -168,7 +168,7 @@ export function SignInForm() {
               labelAction={
                 <Link
                   href="/forgot-password"
-                  className="text-xs text-ink/50 transition-colors hover:text-burnt"
+                  className="text-xs text-body transition-colors hover:text-rose-300"
                 >
                   Forgot password?
                 </Link>
@@ -178,7 +178,7 @@ export function SignInForm() {
                   type="button"
                   onClick={() => setShowPassword((on) => !on)}
                   aria-label={showPassword ? "Hide password" : "Show password"}
-                  className="flex items-center justify-center p-2 text-ink/45 transition-colors hover:text-ink"
+                  className="flex items-center justify-center p-2 text-body transition-colors hover:text-ink"
                 >
                   {showPassword ? (
                     <EyeOffIcon className="h-4 w-4" />
@@ -194,7 +194,7 @@ export function SignInForm() {
             type="submit"
             variant="primary"
             size="lg"
-            className="mt-6 w-full border-ink bg-ink text-floral-900 hover:border-ink/90 hover:bg-ink/90 active:bg-ink"
+            className="mt-6 w-full"
             withArrow
             disabled={pending}
           >
@@ -202,9 +202,9 @@ export function SignInForm() {
           </Button>
 
           {verificationRequired && resendState !== "sent" && (
-            <div className="mt-5 border-l-2 border-burnt bg-burnt-900/50 px-4 py-4">
-              <p className="ap-eyebrow text-ink/50">Waiting on verification</p>
-              <p className="ap-body mt-2 text-xs text-ink/65">
+            <div className="mt-5 border-l-2 border-rose-300 bg-rose-900/50 px-4 py-4">
+              <p className="ap-eyebrow text-body">Waiting on verification</p>
+              <p className="ap-body mt-2 text-xs text-body">
                 Didn&apos;t get the email, or it went stale? Resend the
                 verification link to{" "}
                 <span className="text-ink">{email.trim()}</span>.
@@ -220,7 +220,7 @@ export function SignInForm() {
                 {resendState === "sending" ? "Sending…" : "Resend verification email"}
               </Button>
               {resendState === "error" && resendError && (
-                <p role="alert" className="ap-body mt-2 text-xs text-burnt-400">
+                <p role="alert" className="ap-body mt-2 text-xs text-rose-300">
                   {resendError}
                 </p>
               )}
@@ -230,7 +230,7 @@ export function SignInForm() {
           {verificationRequired && resendState === "sent" && (
             <div
               role="status"
-              className="ap-body mt-5 border-l-2 border-burnt bg-burnt-900/50 px-4 py-4 text-xs text-ink/65"
+              className="ap-body mt-5 border-l-2 border-rose-300 bg-rose-900/50 px-4 py-4 text-xs text-body"
             >
               A new verification email is on its way to{" "}
               <span className="text-ink">{email.trim()}</span> — open the newest
@@ -241,17 +241,17 @@ export function SignInForm() {
 
           <div className="my-6 flex items-center gap-3">
             <span className="h-px flex-1 bg-line" />
-            <span className="ap-eyebrow text-[10px] text-ink/40">Or continue with</span>
+            <span className="ap-eyebrow text-[10px] text-body">Or continue with</span>
             <span className="h-px flex-1 bg-line" />
           </div>
 
           <GoogleButton onSuccess={() => router.push("/account")} />
 
-          <p className="ap-body mt-7 flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 text-center text-sm text-ink/60">
+          <p className="ap-body mt-7 flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 text-center text-sm text-body">
             New to AllPastels?{" "}
             <Link
               href="/signup"
-              className="font-medium text-ink underline-offset-4 transition-colors duration-300 hover:text-burnt hover:underline"
+              className="font-medium text-ink underline-offset-4 transition-colors duration-300 hover:text-rose-300 hover:underline"
             >
               Create an account
             </Link>

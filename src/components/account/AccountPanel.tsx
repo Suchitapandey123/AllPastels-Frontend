@@ -39,14 +39,14 @@ export function AccountPanel({
       id={id}
       aria-labelledby={titleId}
       className={cn(
-        "border border-line bg-floral shadow-[0_24px_64px_-48px_rgba(41,48,29,0.5)]",
+        "border border-line bg-ivory shadow-[0_24px_64px_-48px_rgba(56,45,42,0.42)]",
         className,
       )}
     >
       <header className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4 border-b border-line px-5 py-5 sm:px-7 sm:py-6">
         <div className="min-w-0">
-          <p className="ap-eyebrow flex items-center gap-3 text-burnt">
-            <span aria-hidden="true" className="h-px w-6 bg-burnt/50" />
+          <p className="ap-eyebrow flex items-center gap-3 text-rose-300">
+            <span aria-hidden="true" className="h-px w-6 bg-rose-300/50" />
             {eyebrow}
           </p>
           <h2 id={titleId} className="mt-2.5 text-[1.5rem] sm:text-[1.85rem]">
@@ -56,7 +56,7 @@ export function AccountPanel({
 
         {(meta || action) && (
           <div className="flex shrink-0 items-center gap-5">
-            {meta && <p className="ap-eyebrow text-ink/40">{meta}</p>}
+            {meta && <p className="ap-eyebrow text-body">{meta}</p>}
             {action}
           </div>
         )}
@@ -91,7 +91,7 @@ export function AccountCard({ header, footer, children, flush, className }: Acco
         <div className="border-b border-line px-5 py-4">{header}</div>
       )}
       <div className={cn("flex-1", flush ? "" : "px-5 py-5")}>{children}</div>
-      {footer && <div className="border-t border-line bg-floral px-5 py-4">{footer}</div>}
+      {footer && <div className="border-t border-line bg-ivory px-5 py-4">{footer}</div>}
     </div>
   );
 }

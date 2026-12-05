@@ -33,14 +33,14 @@ export default function ForgotPasswordPage() {
       eyebrow="Reset password"
       title={
         <>
-          Forgot your <em className="font-light italic text-burnt">password</em>?
+          Forgot your <em className="font-light italic text-rose-300">password</em>?
         </>
       }
       subtitle="Happens to the best of us — enter your email and we will send a link to set a new one."
       story={{
         headline: (
           <>
-            Take your time, <em className="font-light italic text-burnt-600">we’ll wait</em>.
+            Take your time, <em className="font-light italic text-rose-600">we’ll wait</em>.
           </>
         ),
         body:

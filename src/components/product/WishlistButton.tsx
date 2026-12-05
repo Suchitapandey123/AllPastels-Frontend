@@ -83,8 +83,8 @@ export function WishlistButton({
             : `Save ${productName ?? "item"} to wishlist`
       }
       className={cn(
-        "group/wish flex items-center justify-center rounded-full backdrop-blur-sm transition-all duration-500",
-        "bg-floral/85 hover:bg-floral active:scale-95",
+        "group/wish flex items-center justify-center rounded-[var(--radius-control)] backdrop-blur-sm transition-all duration-500",
+        "bg-ivory/85 hover:bg-ivory active:scale-95",
         size === "sm" ? "h-8 w-8" : "h-10 w-10",
         pending && "cursor-wait opacity-70",
         className,
@@ -94,7 +94,7 @@ export function WishlistButton({
         className={cn(
           "transition-colors duration-300",
           size === "sm" ? "h-4 w-4" : "h-[1.15rem] w-[1.15rem]",
-          active ? "text-burnt" : "text-ink/70 group-hover/wish:text-burnt",
+          active ? "text-rose-400" : "text-body group-hover/wish:text-rose-400",
           pending && "animate-pulse",
         )}
         filled={active}

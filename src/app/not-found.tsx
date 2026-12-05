@@ -11,15 +11,15 @@ export default function NotFound() {
   return (
     <Container>
       <div className="flex flex-col items-center py-24 text-center sm:py-32">
-        <p className="ap-eyebrow mb-5 text-burnt">Error 404</p>
+        <p className="ap-eyebrow mb-5 text-rose-300">Error 404</p>
 
         <h1 className="text-[clamp(2.5rem,8vw,6rem)] leading-[0.95]">
           This page has
           <br />
-          <span className="italic text-burnt">moved on.</span>
+          <span className="italic text-rose-300">moved on.</span>
         </h1>
 
-        <p className="ap-body mx-auto mt-6 max-w-md text-ink/70">
+        <p className="ap-body mx-auto mt-6 max-w-md text-body">
           The link you followed does not exist any more. Try searching for what you
           were after, or start from one of these.
         </p>
@@ -34,7 +34,7 @@ export default function NotFound() {
         </div>
 
         <nav aria-label="Popular categories" className="mt-14 w-full border-t border-line pt-10">
-          <p className="ap-eyebrow mb-6 text-ink/40">Popular places</p>
+          <p className="ap-eyebrow mb-6 text-body">Popular places</p>
           <ul className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
             {[
               { label: "New Arrivals", href: "/new-arrivals" },

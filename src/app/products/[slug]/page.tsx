@@ -164,12 +164,12 @@ export default async function ProductPage({ params }: ProductPageProps) {
       />
 
       {/* Breadcrumb */}
-      <div className="border-b border-line/70 bg-floral">
+      <div className="border-b border-line/70 bg-ivory">
         <Container>
           <nav aria-label="Breadcrumb" className="py-3.5">
-            <ol className="ap-eyebrow flex flex-wrap items-center gap-2 text-ink/45">
+            <ol className="ap-eyebrow flex flex-wrap items-center gap-2 text-body">
               <li>
-                <Link href="/" className="transition-colors hover:text-burnt">
+                <Link href="/" className="transition-colors hover:text-sage-300">
                   Home
                 </Link>
               </li>
@@ -177,14 +177,14 @@ export default async function ProductPage({ params }: ProductPageProps) {
               <li>
                 <Link
                   href={`/${product.category}`}
-                  className="transition-colors hover:text-burnt"
+                  className="transition-colors hover:text-sage-300"
                 >
                   {product.category}
                 </Link>
               </li>
               <li aria-hidden="true">/</li>
               <li
-                className="max-w-[16rem] truncate text-ink/75 sm:max-w-none"
+                className="max-w-[16rem] truncate text-body sm:max-w-none"
                 aria-current="page"
               >
                 {product.name}
@@ -196,7 +196,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
       {/* Gallery + buy box — the photography leads, the buy box holds the
           decisions. */}
-      <div className="bg-floral">
+      <div className="bg-ivory">
         <Container>
           <div className="grid gap-10 pb-10 pt-8 lg:grid-cols-[minmax(0,1.16fr)_minmax(0,0.84fr)] lg:items-start lg:gap-16 lg:pb-14 lg:pt-10">
             <div className="min-w-0">
@@ -216,36 +216,36 @@ export default async function ProductPage({ params }: ProductPageProps) {
       </div>
 
       {/* The Details + Customer Reviews — balanced two-column editorial band */}
-      <div className="border-t border-line bg-floral">
+      <div className="border-t border-line bg-ivory">
         <Container>
           <div className="grid gap-10 py-10 lg:grid-cols-[minmax(0,1.16fr)_minmax(0,0.84fr)] lg:gap-0 lg:divide-x lg:divide-line lg:py-14">
             {/* Left — The Details, beneath the gallery */}
             <section aria-labelledby="product-details-heading" className="min-w-0 lg:pr-14">
               <div className="mb-6 flex items-center gap-4">
                 <span className="h-px flex-1 bg-line" aria-hidden="true" />
-                <h2 id="product-details-heading" className="font-display text-xl italic text-burnt">
+                <h2 id="product-details-heading" className="font-display text-xl italic text-rose-300">
                   The Details
                 </h2>
                 <span className="h-px flex-1 bg-line" aria-hidden="true" />
               </div>
-              <p className="ap-body text-sm leading-relaxed text-ink/70">{product.description}</p>
+              <p className="ap-body text-sm leading-relaxed text-body">{product.description}</p>
               {details.length > 0 && (
                 <ul className="mt-5 flex flex-col gap-3">
                   {details.map((detail) => (
-                    <li key={detail} className="flex items-start gap-3 text-sm leading-relaxed text-ink/75">
-                      <span className="mt-[0.4rem] h-2 w-2 shrink-0 rounded-full bg-burnt" aria-hidden="true" />
+                    <li key={detail} className="flex items-start gap-3 text-sm leading-relaxed text-body">
+                      <span className="mt-[0.4rem] h-2 w-2 shrink-0 rounded-full bg-rose-300" aria-hidden="true" />
                       {detail}
                     </li>
                   ))}
                 </ul>
               )}
               {productCollections.length > 0 && (
-                <p className="mt-5 text-sm text-ink/50">
+                <p className="mt-5 text-sm text-body">
                   Part of{" "}
                   {productCollections.map((c, i) => (
                     <span key={c.slug}>
                       {i > 0 && ", "}
-                      <Link href={c.href} className="text-burnt underline underline-offset-4 transition-opacity hover:opacity-70">{c.title}</Link>
+                      <Link href={c.href} className="text-rose-300 underline underline-offset-4 transition-opacity hover:opacity-70">{c.title}</Link>
                     </span>
                   ))}
                 </p>
@@ -270,7 +270,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
             action={
               <Link
                 href="/shop"
-                className="group ap-eyebrow inline-flex items-center gap-2 text-ink/70 transition-colors duration-300 hover:text-burnt"
+                className="group ap-eyebrow inline-flex items-center gap-2 text-body transition-colors duration-300 hover:text-sage-300"
               >
                 Shop all pieces
                 <ArrowUpRightIcon className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

@@ -56,16 +56,16 @@ function QuickAction({
   return (
     <Link
       href={href}
-      className="group flex items-center gap-4 border border-line bg-surface/50 px-5 py-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-ink/40 hover:bg-floral"
+      className="group flex items-center gap-4 border border-line bg-surface/50 px-5 py-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-ink/40 hover:bg-ivory"
     >
-      <span className="grid h-10 w-10 shrink-0 place-items-center border border-line bg-floral text-ash-300 transition-colors duration-300 group-hover:border-ink group-hover:bg-ink group-hover:text-floral-900">
+      <span className="grid h-10 w-10 shrink-0 place-items-center border border-line bg-ivory text-sage-300 transition-colors duration-300 group-hover:border-primary group-hover:bg-primary group-hover:text-on-primary">
         <Icon className="h-5 w-5" />
       </span>
       <span className="min-w-0 flex-1">
         <span className="ap-eyebrow block text-ink">{label}</span>
-        <span className="mt-1 block truncate text-xs text-ink/50">{hint}</span>
+        <span className="mt-1 block truncate text-xs text-body">{hint}</span>
       </span>
-      <ArrowRightIcon className="h-4 w-4 shrink-0 text-ink/30 transition-all duration-300 group-hover:translate-x-1 group-hover:text-burnt" />
+                <ArrowRightIcon className="h-4 w-4 shrink-0 text-body/80 transition-all duration-300 group-hover:translate-x-1 group-hover:text-rose-300" />
     </Link>
   );
 }
@@ -91,7 +91,7 @@ export function AccountOverview({
       eyebrow="Overview"
       title={
         <>
-          Welcome back, <em className="font-light italic text-burnt">{firstName}</em>.
+          Welcome back, <em className="font-light italic text-rose-300">{firstName}</em>.
         </>
       }
       action={
@@ -105,13 +105,13 @@ export function AccountOverview({
         <div className="lg:col-span-2">
           {ordersLoading ? (
             <AccountCard
-              header={<p className="ap-eyebrow text-ink/45">Latest order</p>}
+              header={<p className="ap-eyebrow text-body">Latest order</p>}
             >
-              <p className="ap-eyebrow text-ink/40">Loading your orders…</p>
+              <p className="ap-eyebrow text-body">Loading your orders…</p>
             </AccountCard>
           ) : ordersError ? (
             <AccountCard
-              header={<p className="ap-eyebrow text-ink/45">Latest order</p>}
+              header={<p className="ap-eyebrow text-body">Latest order</p>}
               footer={
                 onRetryOrders ? (
                   <Button
@@ -127,7 +127,7 @@ export function AccountOverview({
                 ) : undefined
               }
             >
-              <p role="alert" className="ap-body text-sm text-burnt">
+              <p role="alert" className="ap-body text-sm text-rose-300">
                 {ordersError}
               </p>
             </AccountCard>
@@ -135,14 +135,14 @@ export function AccountOverview({
             <OrderCard order={latestOrder} label="Latest order" />
           ) : (
             <AccountCard
-              header={<p className="ap-eyebrow text-ink/45">Latest order</p>}
+              header={<p className="ap-eyebrow text-body">Latest order</p>}
               footer={
                 <Button href="/shop" variant="outline" size="sm" withArrow className="w-full">
                   Start shopping
                 </Button>
               }
             >
-              <p className="ap-body text-sm text-ink/60">
+              <p className="ap-body text-sm text-body">
                 No orders yet — everything you buy will be listed here with its
                 tracking details.
               </p>
@@ -155,27 +155,27 @@ export function AccountOverview({
           {addressesLoading ? (
             <AccountCard
               className="h-full"
-              header={<p className="ap-eyebrow text-ink/45">Default address</p>}
+              header={<p className="ap-eyebrow text-body">Default address</p>}
             >
-              <p className="ap-eyebrow text-ink/40">Loading addresses…</p>
+              <p className="ap-eyebrow text-body">Loading addresses…</p>
             </AccountCard>
           ) : addressesError ? (
             <AccountCard
               className="h-full"
-              header={<p className="ap-eyebrow text-ink/45">Default address</p>}
+              header={<p className="ap-eyebrow text-body">Default address</p>}
               footer={
                 onRetryAddresses ? (
                   <button
                     type="button"
                     onClick={onRetryAddresses}
-                    className="ap-eyebrow w-full text-left text-burnt transition-colors duration-300 hover:text-burnt-400"
+                    className="ap-eyebrow w-full text-left text-rose-300 transition-colors duration-300 hover:text-rose-300"
                   >
                     Try again
                   </button>
                 ) : undefined
               }
             >
-              <p role="alert" className="ap-body text-sm text-burnt">
+              <p role="alert" className="ap-body text-sm text-rose-300">
                 {addressesError}
               </p>
             </AccountCard>
@@ -184,15 +184,15 @@ export function AccountOverview({
               className="h-full"
               header={
                 <div className="flex items-center justify-between gap-3">
-                  <p className="ap-eyebrow text-ink/45">Default address</p>
-                  <MapPinIcon className="h-4 w-4 text-ash-300" />
+                  <p className="ap-eyebrow text-body">Default address</p>
+                  <MapPinIcon className="h-4 w-4 text-sage-300" />
                 </div>
               }
               footer={
                 <button
                   type="button"
                   onClick={() => onSelect("addresses")}
-                  className="ap-eyebrow group flex w-full items-center justify-between gap-3 text-burnt transition-colors duration-300 hover:text-burnt-400"
+                  className="ap-eyebrow group flex w-full items-center justify-between gap-3 text-rose-300 transition-colors duration-300 hover:text-rose-300"
                 >
                   Manage addresses
                   <ArrowRightIcon className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
@@ -202,7 +202,7 @@ export function AccountOverview({
               <p className="text-lg text-ink">
                 {defaultAddress.label || "Saved address"}
               </p>
-              <p className="ap-body mt-2 text-sm text-ink/65">
+              <p className="ap-body mt-2 text-sm text-body">
                 {defaultAddress.fullName}
                 <br />
                 {[defaultAddress.line1, defaultAddress.line2]
@@ -223,18 +223,18 @@ export function AccountOverview({
           ) : (
             <AccountCard
               className="h-full"
-              header={<p className="ap-eyebrow text-ink/45">Default address</p>}
+              header={<p className="ap-eyebrow text-body">Default address</p>}
               footer={
                 <button
                   type="button"
                   onClick={() => onSelect("addresses")}
-                  className="ap-eyebrow w-full text-left text-burnt transition-colors duration-300 hover:text-burnt-400"
+                  className="ap-eyebrow w-full text-left text-rose-300 transition-colors duration-300 hover:text-rose-300"
                 >
                   Add an address
                 </button>
               }
             >
-              <p className="ap-body text-sm text-ink/60">
+              <p className="ap-body text-sm text-body">
                 Save a delivery address for a one-step checkout.
               </p>
             </AccountCard>

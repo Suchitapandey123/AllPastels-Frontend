@@ -84,7 +84,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
       {/* Scrim */}
       <button
         type="button"
-        className="absolute inset-0 h-full w-full animate-[ap-fade_300ms_ease-out] bg-ash-100/50 backdrop-blur-[3px]"
+        className="absolute inset-0 h-full w-full animate-[ap-fade_300ms_ease-out] bg-charcoal-200/50 backdrop-blur-[3px]"
         onClick={onClose}
         aria-label="Close menu"
         tabIndex={-1}
@@ -95,7 +95,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
         role="dialog"
         aria-modal="true"
         aria-label="Navigation"
-        className="ap-anim-slide-left absolute inset-y-0 left-0 flex w-[88%] max-w-[390px] flex-col bg-floral shadow-[0_24px_80px_-24px_rgba(41,48,29,0.55)]"
+        className="ap-anim-slide-left absolute inset-y-0 left-0 flex w-[88%] max-w-[390px] flex-col bg-ivory border-r border-line shadow-[0_24px_80px_-40px_rgba(56,45,42,0.35)]"
       >
         {/* Brand + close */}
         <div className="flex items-center justify-between border-b border-line px-5 py-4">
@@ -105,10 +105,10 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
             className="group inline-flex items-baseline"
             aria-label="AllPastels — home"
           >
-            <span className="font-display text-[1.35rem] leading-none tracking-[0.14em] text-ink transition-colors group-hover:text-burnt">
+            <span className="font-display text-[1.35rem] leading-none tracking-[0.12em] text-logo transition-colors group-hover:text-primary-hover">
               ALL
             </span>
-            <span className="font-display text-[1.35rem] leading-none tracking-[0.14em] text-burnt">
+            <span className="font-display text-[1.35rem] leading-none tracking-[0.12em] text-primary transition-colors group-hover:text-primary-hover">
               PASTELS
             </span>
           </Link>
@@ -116,7 +116,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
             ref={closeRef}
             type="button"
             onClick={onClose}
-            className="-mr-2 flex h-10 w-10 items-center justify-center rounded-full text-ink transition-colors duration-300 hover:bg-ash-900 active:bg-ash-800"
+            className="-mr-2 flex h-10 w-10 items-center justify-center rounded-[var(--radius-control)] text-nav transition-colors duration-300 hover:bg-blush/60 active:bg-blush"
             aria-label="Close menu"
           >
             <CloseIcon className="h-5 w-5" />
@@ -129,7 +129,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
             <Link
               href={session ? "/account#profile" : "/account"}
               onClick={onClose}
-              className="flex items-center gap-2.5 border border-line px-3.5 py-3 text-ink transition-colors duration-300 hover:border-ink/20 hover:bg-surface"
+              className="flex items-center gap-2.5 rounded-[var(--radius-control)] border border-line px-3.5 py-3 text-nav transition-colors duration-300 hover:border-ink/20 hover:bg-surface"
             >
               <UserIcon className="h-4 w-4" />
               <span className="ap-eyebrow">{session ? "Profile" : "Sign in"}</span>
@@ -138,7 +138,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
             <button
               type="button"
               onClick={handleCart}
-              className="flex items-center gap-2.5 border border-line px-3.5 py-3 text-ink transition-colors duration-300 hover:border-ink/20 hover:bg-surface"
+              className="flex items-center gap-2.5 rounded-[var(--radius-control)] border border-line px-3.5 py-3 text-nav transition-colors duration-300 hover:border-ink/20 hover:bg-surface"
             >
               <BagIcon className="h-4 w-4" />
               <span className="ap-eyebrow">Bag{cartCount > 0 ? ` (${cartCount})` : ""}</span>
@@ -147,7 +147,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
 
           {/* Primary navigation */}
           <nav className="px-5 pb-2 pt-6" aria-label="Mobile">
-            <p className="ap-eyebrow text-ink/40">Shop</p>
+            <p className="ap-eyebrow text-body">Shop</p>
             <ul className="mt-2">
               {navLinks.map((link, index) => (
                 <li key={link.href} className="border-b border-line/70">
@@ -156,14 +156,14 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
                     onClick={onClose}
                     className="group flex items-center justify-between py-3.5"
                   >
-                    <span className="font-display text-[1.4rem] leading-tight text-ink transition-colors duration-300 group-hover:text-burnt">
+                    <span className="font-display text-[1.4rem] leading-tight text-ink transition-colors duration-300 group-hover:text-primary-hover">
                       {link.label}
                     </span>
                     <span className="flex items-center gap-3">
-                      <span className="ap-eyebrow text-ink/25">
+                      <span className="ap-eyebrow text-body">
                         {String(index + 1).padStart(2, "0")}
                       </span>
-                      <ArrowRightIcon className="h-4 w-4 -translate-x-1 text-ink/40 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
+                      <ArrowRightIcon className="h-4 w-4 -translate-x-1 text-body opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
                     </span>
                   </Link>
                 </li>
@@ -173,7 +173,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
             <Link
               href="/wishlist"
               onClick={onClose}
-              className="mt-4 flex items-center gap-2.5 py-2 text-ink/70 transition-colors duration-300 hover:text-burnt"
+              className="mt-4 flex items-center gap-2.5 py-2 text-nav/80 transition-colors duration-300 hover:text-primary-hover"
             >
               <HeartIcon className="h-4 w-4" filled={wishlist.length > 0} />
               <span className="ap-eyebrow">
@@ -184,14 +184,14 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
 
           {/* Help */}
           <div className="mt-2 border-t border-line bg-surface px-5 py-5">
-            <p className="ap-eyebrow text-ink/40">Help</p>
+            <p className="ap-eyebrow text-body">Help</p>
             <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2.5">
               {secondaryLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
                     onClick={onClose}
-                    className="ap-body text-sm text-ink/70 transition-colors duration-300 hover:text-burnt"
+                    className="ap-body text-sm text-body transition-colors duration-300 hover:text-primary-hover"
                   >
                     {link.label}
                   </Link>
@@ -203,10 +203,10 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
 
         {/* Footer */}
         <div className="border-t border-line px-5 py-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
-          <p className="ap-eyebrow text-ink/40">Need a hand?</p>
+          <p className="ap-eyebrow text-body">Need a hand?</p>
           <a
             href="mailto:care@allpastels.com"
-            className="ap-body mt-1 block text-sm text-burnt underline-offset-4 hover:underline"
+            className="ap-body mt-1 block text-sm text-sage-300 underline-offset-4 hover:underline"
           >
             care@allpastels.com
           </a>

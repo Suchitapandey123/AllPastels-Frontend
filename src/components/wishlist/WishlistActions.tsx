@@ -57,7 +57,7 @@ export function WishlistActions({ product }: { product: Product }) {
           aria-busy={state === "moving"}
           className={cn(
             "ap-eyebrow border-b border-ink pb-1 text-ink transition-colors duration-300",
-            "hover:border-burnt hover:text-burnt",
+            "hover:border-rose-300 hover:text-rose-300",
             "disabled:cursor-not-allowed disabled:border-line disabled:text-ink/35",
           )}
         >
@@ -72,13 +72,13 @@ export function WishlistActions({ product }: { product: Product }) {
           onClick={handleRemove}
           disabled={busy}
           aria-busy={state === "removing"}
-          className="ap-eyebrow text-ink/45 underline underline-offset-4 transition-colors duration-300 hover:text-burnt disabled:cursor-wait disabled:opacity-60"
+          className="ap-eyebrow text-body underline underline-offset-4 transition-colors duration-300 hover:text-rose-300 disabled:cursor-wait disabled:opacity-60"
         >
           {state === "removing" ? "Removing…" : "Remove"}
         </button>
       </div>
       {error && (
-        <p role="alert" className="ap-body mt-2 text-xs text-burnt">
+        <p role="alert" className="ap-body mt-2 text-xs text-rose-300">
           {error}
         </p>
       )}

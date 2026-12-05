@@ -46,14 +46,14 @@ export function AuthField({
   return (
     <div className="group/field">
       <div className="mb-2 flex items-center justify-between gap-3">
-        <label htmlFor={id} className="ap-eyebrow text-ink/60 transition-colors duration-300 group-focus-within/field:text-burnt">
+        <label htmlFor={id} className="ap-eyebrow text-body transition-colors duration-300 group-focus-within/field:text-rose-300">
           {label}
         </label>
         {labelAction ?? (
           /* Hairline that draws itself in on focus */
           <span
             aria-hidden="true"
-            className="h-px w-0 bg-burnt/60 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-focus-within/field:w-8"
+            className="h-px w-0 bg-rose-300/60 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-focus-within/field:w-8"
           />
         )}
       </div>
@@ -61,8 +61,8 @@ export function AuthField({
         className={cn(
           "relative border bg-surface transition-all duration-300",
           error
-            ? "border-burnt bg-burnt-900/50"
-            : "border-line hover:border-ash-400 focus-within:border-burnt focus-within:bg-floral",
+            ? "border-rose-300 bg-rose-900/50"
+            : "border-line hover:border-sage-400 focus-within:border-rose-300 focus-within:bg-ivory",
         )}
       >
         <input
@@ -86,7 +86,7 @@ export function AuthField({
         )}
       </div>
       {error && (
-        <p id={`${id}-error`} role="alert" className="ap-body mt-1.5 text-xs text-burnt-400">
+        <p id={`${id}-error`} role="alert" className="ap-body mt-1.5 text-xs text-rose-300">
           {error}
         </p>
       )}
@@ -110,7 +110,7 @@ export function FieldAction({
       onClick={onClick}
       className={cn(
         "ap-eyebrow px-2.5 py-2 transition-colors",
-        active ? "text-burnt" : "text-ink/40 hover:text-ink/70",
+        active ? "text-rose-300" : "text-body hover:text-ink",
       )}
     >
       {children}

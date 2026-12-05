@@ -71,25 +71,25 @@ export function VerifyEmailForm() {
   if (status === "missing") {
     return (
       <div className="ap-anim-rise">
-        <p className="ap-eyebrow flex items-center gap-3 text-burnt">
-          <span aria-hidden="true" className="h-px w-6 bg-burnt/50" />
+        <p className="ap-eyebrow flex items-center gap-3 text-rose-300">
+          <span aria-hidden="true" className="h-px w-6 bg-rose-300/50" />
           Link not found
         </p>
         <h2 className="mt-4 text-[clamp(1.6rem,3vw,2.1rem)]">
-          That link didn’t <em className="font-light italic text-burnt">work</em>.
+          That link didn’t <em className="font-light italic text-rose-300">work</em>.
         </h2>
-        <p className="ap-body mt-4 text-ink/65">
+        <p className="ap-body mt-4 text-body">
           Verification links arrive by email after you create an account — open
           the newest one and you will land straight back here.
         </p>
         <Button href="/signup" variant="primary" size="lg" className="mt-7 w-full" withArrow>
           Create an account
         </Button>
-        <p className="ap-body mt-6 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 border-t border-line pt-6 text-center text-sm text-ink/60">
+        <p className="ap-body mt-6 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 border-t border-line pt-6 text-center text-sm text-body">
           Already verified?{" "}
           <Link
             href="/login"
-            className="ap-eyebrow text-burnt transition-colors duration-300 hover:text-burnt-400"
+            className="ap-eyebrow text-rose-300 transition-colors duration-300 hover:text-rose-300"
           >
             Back to sign in
           </Link>
@@ -102,14 +102,14 @@ export function VerifyEmailForm() {
   if (status === "loading") {
     return (
       <div className="ap-anim-rise" aria-live="polite">
-        <p className="ap-eyebrow flex items-center gap-3 text-burnt">
-          <span aria-hidden="true" className="h-px w-6 bg-burnt/50" />
+        <p className="ap-eyebrow flex items-center gap-3 text-rose-300">
+          <span aria-hidden="true" className="h-px w-6 bg-rose-300/50" />
           Verifying
         </p>
         <h2 className="mt-4 text-[clamp(1.6rem,3vw,2.1rem)]">
-          Checking your <em className="font-light italic text-burnt">link</em>.
+          Checking your <em className="font-light italic text-rose-300">link</em>.
         </h2>
-        <p className="ap-body mt-4 text-ink/65">
+        <p className="ap-body mt-4 text-body">
           Give us a moment while we confirm your email with the boutique…
         </p>
       </div>
@@ -120,14 +120,14 @@ export function VerifyEmailForm() {
   if (status === "success") {
     return (
       <div className="ap-anim-rise">
-        <p className="ap-eyebrow flex items-center gap-3 text-burnt">
-          <span aria-hidden="true" className="h-px w-6 bg-burnt/50" />
+        <p className="ap-eyebrow flex items-center gap-3 text-rose-300">
+          <span aria-hidden="true" className="h-px w-6 bg-rose-300/50" />
           Email verified
         </p>
         <h2 className="mt-4 text-[clamp(1.6rem,3vw,2.1rem)]">
-          You’re <em className="font-light italic text-burnt">in</em>.
+          You’re <em className="font-light italic text-rose-300">in</em>.
         </h2>
-        <p className="ap-body mt-4 text-ink/65">
+        <p className="ap-body mt-4 text-body">
           Your email is confirmed — sign in to see your orders, addresses and
           every saved piece.
         </p>
@@ -142,14 +142,14 @@ export function VerifyEmailForm() {
   if (status === "network" || status === "server") {
     return (
       <div className="ap-anim-rise">
-        <p className="ap-eyebrow flex items-center gap-3 text-burnt">
-          <span aria-hidden="true" className="h-px w-6 bg-burnt/50" />
+        <p className="ap-eyebrow flex items-center gap-3 text-rose-300">
+          <span aria-hidden="true" className="h-px w-6 bg-rose-300/50" />
           Connection trouble
         </p>
         <h2 className="mt-4 text-[clamp(1.6rem,3vw,2.1rem)]">
-          We couldn’t <em className="font-light italic text-burnt">reach</em> the boutique.
+          We couldn’t <em className="font-light italic text-rose-300">reach</em> the boutique.
         </h2>
-        <p className="ap-body mt-4 text-ink/65">
+        <p className="ap-body mt-4 text-body">
           Check your connection and try again — your link stays valid, nothing
           has been used up.
         </p>
@@ -165,11 +165,11 @@ export function VerifyEmailForm() {
         >
           Try again
         </Button>
-        <p className="ap-body mt-6 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 border-t border-line pt-6 text-center text-sm text-ink/60">
+        <p className="ap-body mt-6 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 border-t border-line pt-6 text-center text-sm text-body">
           Still stuck?{" "}
           <Link
             href="/contact"
-            className="ap-eyebrow text-burnt transition-colors duration-300 hover:text-burnt-400"
+            className="ap-eyebrow text-rose-300 transition-colors duration-300 hover:text-rose-300"
           >
             Contact us
           </Link>
@@ -182,14 +182,14 @@ export function VerifyEmailForm() {
   if (status === "invalid") {
     return (
       <div className="ap-anim-rise">
-        <p className="ap-eyebrow flex items-center gap-3 text-burnt">
-          <span aria-hidden="true" className="h-px w-6 bg-burnt/50" />
+        <p className="ap-eyebrow flex items-center gap-3 text-rose-300">
+          <span aria-hidden="true" className="h-px w-6 bg-rose-300/50" />
           Invalid link
         </p>
         <h2 className="mt-4 text-[clamp(1.6rem,3vw,2.1rem)]">
-          That link didn’t <em className="font-light italic text-burnt">work</em>.
+          That link didn’t <em className="font-light italic text-rose-300">work</em>.
         </h2>
-        <p className="ap-body mt-4 text-ink/65" role="alert">
+        <p className="ap-body mt-4 text-body" role="alert">
           Verification links are single-use — this one was already used, isn’t
           quite right, or was replaced by a newer email. Open the newest email
           or request a fresh link.
@@ -197,11 +197,11 @@ export function VerifyEmailForm() {
         <Button href="/signup" variant="primary" size="lg" className="mt-7 w-full" withArrow>
           Create an account
         </Button>
-        <p className="ap-body mt-6 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 border-t border-line pt-6 text-center text-sm text-ink/60">
+        <p className="ap-body mt-6 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 border-t border-line pt-6 text-center text-sm text-body">
           Already verified?{" "}
           <Link
             href="/login"
-            className="ap-eyebrow text-burnt transition-colors duration-300 hover:text-burnt-400"
+            className="ap-eyebrow text-rose-300 transition-colors duration-300 hover:text-rose-300"
           >
             Back to sign in
           </Link>
@@ -213,25 +213,25 @@ export function VerifyEmailForm() {
   /* ------------------------------------------------------------ Expired */
   return (
     <div className="ap-anim-rise">
-      <p className="ap-eyebrow flex items-center gap-3 text-burnt">
-        <span aria-hidden="true" className="h-px w-6 bg-burnt/50" />
+      <p className="ap-eyebrow flex items-center gap-3 text-rose-300">
+        <span aria-hidden="true" className="h-px w-6 bg-rose-300/50" />
         Link expired
       </p>
       <h2 className="mt-4 text-[clamp(1.6rem,3vw,2.1rem)]">
-        That link has <em className="font-light italic text-burnt">expired</em>.
+        That link has <em className="font-light italic text-rose-300">expired</em>.
       </h2>
-      <p className="ap-body mt-4 text-ink/65" role="alert">
+      <p className="ap-body mt-4 text-body" role="alert">
         Verification links are single-use and expire after a day — create your
         account again or request a fresh link and you will be straight back in.
       </p>
       <Button href="/signup" variant="primary" size="lg" className="mt-7 w-full" withArrow>
         Create an account
       </Button>
-      <p className="ap-body mt-6 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 border-t border-line pt-6 text-center text-sm text-ink/60">
+      <p className="ap-body mt-6 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 border-t border-line pt-6 text-center text-sm text-body">
         Already verified?{" "}
         <Link
           href="/login"
-          className="ap-eyebrow text-burnt transition-colors duration-300 hover:text-burnt-400"
+          className="ap-eyebrow text-rose-300 transition-colors duration-300 hover:text-rose-300"
         >
           Back to sign in
         </Link>

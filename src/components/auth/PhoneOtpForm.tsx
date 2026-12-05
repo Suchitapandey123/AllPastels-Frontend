@@ -99,7 +99,7 @@ export function PhoneOtpForm({ onSuccess }: PhoneOtpFormProps) {
         {error && (
           <p
             role="alert"
-            className="ap-body mb-5 border border-burnt/40 bg-burnt-900 px-4 py-3 text-sm text-burnt-200"
+            className="ap-body mb-5 border border-rose-300/40 bg-rose-900 px-4 py-3 text-sm text-rose-200"
           >
             {error}
           </p>
@@ -136,7 +136,7 @@ export function PhoneOtpForm({ onSuccess }: PhoneOtpFormProps) {
       {error && (
         <p
           role="alert"
-          className="ap-body mb-5 border border-burnt/40 bg-burnt-900 px-4 py-3 text-sm text-burnt-200"
+          className="ap-body mb-5 border border-rose-300/40 bg-rose-900 px-4 py-3 text-sm text-rose-200"
         >
           {error}
         </p>
@@ -183,7 +183,7 @@ export function PhoneOtpForm({ onSuccess }: PhoneOtpFormProps) {
           type="button"
           onClick={() => void handleResend()}
           disabled={pending || countdown > 0}
-          className="ap-eyebrow text-burnt transition-colors duration-300 hover:text-burnt-400 disabled:text-ink/40"
+          className="ap-eyebrow text-rose-300 transition-colors duration-300 hover:text-rose-300 disabled:text-ink/40"
         >
           {countdown > 0 ? `Resend in ${countdown}s` : "Resend code"}
         </button>
@@ -197,7 +197,7 @@ export function PhoneOtpForm({ onSuccess }: PhoneOtpFormProps) {
             setError(null);
             setCountdown(0);
           }}
-          className="ap-eyebrow text-ink/45 transition-colors hover:text-burnt"
+          className="ap-eyebrow text-body transition-colors hover:text-rose-300"
         >
           Change number
         </button>

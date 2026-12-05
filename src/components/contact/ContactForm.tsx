@@ -104,14 +104,14 @@ export function ContactForm() {
 
   if (sent) {
     return (
-      <div className="rounded-lg bg-ash p-8 sm:p-10">
-        <span className="flex h-14 w-14 items-center justify-center rounded-full bg-burnt text-floral">
+      <div className="rounded-lg bg-sage-800 p-8 sm:p-10">
+        <span className="flex h-14 w-14 items-center justify-center rounded-full bg-rose-300 text-ivory">
           <CheckIcon className="h-6 w-6" />
         </span>
         <h2 className="font-display mt-6 text-[clamp(1.9rem,3.5vw,2.6rem)] leading-[1.05] text-ink">
           Noted, {values.name.split(" ")[0] || "friend"}. We’ll write back soon.
         </h2>
-        <p className="mt-4 max-w-[46ch] text-[0.95rem] leading-relaxed text-ink/70">
+        <p className="mt-4 max-w-[46ch] text-[0.95rem] leading-relaxed text-body">
           Your note about {values.topic.toLowerCase()} is with the studio. Expect
           a reply at {values.email} within one working day.
         </p>
@@ -121,7 +121,7 @@ export function ContactForm() {
             setSent(false);
             setValues(EMPTY);
           }}
-          className="mt-8 rounded-full border border-line px-7 py-3 text-[0.85rem] font-medium text-ink transition-colors duration-300 hover:bg-burnt hover:text-floral"
+          className="mt-8 rounded-full border border-line px-7 py-3 text-[0.85rem] font-medium text-ink transition-colors duration-300 hover:bg-rose-300 hover:text-ivory"
         >
           Write another note
         </button>
@@ -133,7 +133,7 @@ export function ContactForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="relative overflow-hidden rounded-lg border border-line bg-floral p-5 sm:p-8"
+      className="relative overflow-hidden rounded-lg border border-line bg-ivory p-5 sm:p-8"
     >
       <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
         <input
@@ -150,11 +150,11 @@ export function ContactForm() {
         <h2 className="font-display text-[clamp(1.6rem,2.6vw,2.1rem)] leading-none text-ink">
           Your note
         </h2>
-        <p className="text-[0.82rem] text-ink/50">Takes about a minute</p>
+        <p className="text-[0.82rem] text-body">Takes about a minute</p>
       </div>
 
       <fieldset className="mt-6">
-        <legend className="text-[0.85rem] font-medium text-ink/70">
+        <legend className="text-[0.85rem] font-medium text-body">
           What is it about?
         </legend>
         <div className="mt-3 flex flex-wrap gap-2">
@@ -168,8 +168,8 @@ export function ContactForm() {
                 aria-pressed={active}
                 className={
                   active
-                    ? "rounded-full bg-burnt px-4 py-2 text-[0.83rem] font-medium text-floral transition-colors duration-300"
-                    : "rounded-full border border-line bg-transparent px-4 py-2 text-[0.83rem] text-ink/75 transition-colors duration-300 hover:border-burnt hover:text-ink"
+                    ? "rounded-full bg-rose-300 px-4 py-2 text-[0.83rem] font-medium text-ivory transition-colors duration-300"
+                    : "rounded-full border border-line bg-transparent px-4 py-2 text-[0.83rem] text-body transition-colors duration-300 hover:border-rose-300 hover:text-ink"
                 }
               >
                 {topic.label}
@@ -183,7 +183,7 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="contact-name"
-            className="text-[0.85rem] font-medium text-ink/70"
+            className="text-[0.85rem] font-medium text-body"
           >
             Your name
           </label>
@@ -196,10 +196,10 @@ export function ContactForm() {
             placeholder="Asha Patel"
             aria-invalid={Boolean(errors.name)}
             aria-describedby={errors.name ? "contact-name-error" : undefined}
-            className="mt-1 w-full border-b border-line bg-transparent py-3 text-[0.95rem] text-ink outline-none transition-colors placeholder:text-ink/30 focus:border-burnt"
+            className="mt-1 w-full border-b border-line bg-transparent py-3 text-[0.95rem] text-ink outline-none transition-colors placeholder:text-ink/30 focus:border-rose-300"
           />
           {errors.name && (
-            <p id="contact-name-error" role="alert" className="mt-1.5 text-[0.8rem] text-burnt">
+            <p id="contact-name-error" role="alert" className="mt-1.5 text-[0.8rem] text-rose-300">
               {errors.name}
             </p>
           )}
@@ -207,7 +207,7 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="contact-email"
-            className="text-[0.85rem] font-medium text-ink/70"
+            className="text-[0.85rem] font-medium text-body"
           >
             Email where we reply
           </label>
@@ -220,10 +220,10 @@ export function ContactForm() {
             placeholder="you@example.com"
             aria-invalid={Boolean(errors.email)}
             aria-describedby={errors.email ? "contact-email-error" : undefined}
-            className="mt-1 w-full border-b border-line bg-transparent py-3 text-[0.95rem] text-ink outline-none transition-colors placeholder:text-ink/30 focus:border-burnt"
+            className="mt-1 w-full border-b border-line bg-transparent py-3 text-[0.95rem] text-ink outline-none transition-colors placeholder:text-ink/30 focus:border-rose-300"
           />
           {errors.email && (
-            <p id="contact-email-error" role="alert" className="mt-1.5 text-[0.8rem] text-burnt">
+            <p id="contact-email-error" role="alert" className="mt-1.5 text-[0.8rem] text-rose-300">
               {errors.email}
             </p>
           )}
@@ -233,9 +233,9 @@ export function ContactForm() {
       <div className="mt-5">
         <label
           htmlFor="contact-order"
-          className="text-[0.85rem] font-medium text-ink/70"
+          className="text-[0.85rem] font-medium text-body"
         >
-          Order number <span className="font-normal text-ink/45">(if you have one)</span>
+          Order number <span className="font-normal text-body">(if you have one)</span>
         </label>
         <input
           id="contact-order"
@@ -243,7 +243,7 @@ export function ContactForm() {
           value={values.orderNumber}
           onChange={(e) => update("orderNumber", e.target.value)}
           placeholder="AP-02481"
-          className="mt-1 w-full border-b border-line bg-transparent py-3 text-[0.95rem] text-ink outline-none transition-colors placeholder:text-ink/30 focus:border-burnt sm:max-w-[240px]"
+          className="mt-1 w-full border-b border-line bg-transparent py-3 text-[0.95rem] text-ink outline-none transition-colors placeholder:text-ink/30 focus:border-rose-300 sm:max-w-[240px]"
         />
       </div>
 
@@ -251,11 +251,11 @@ export function ContactForm() {
         <div className="flex items-baseline justify-between gap-4">
           <label
             htmlFor="contact-message"
-            className="text-[0.85rem] font-medium text-ink/70"
+            className="text-[0.85rem] font-medium text-body"
           >
             Your message
           </label>
-          <span className="text-[0.78rem] text-ink/40">
+          <span className="text-[0.78rem] text-body">
             {values.message.trim().length < 10
               ? "A sentence or two helps"
               : `${values.message.trim().length} characters`}
@@ -269,17 +269,17 @@ export function ContactForm() {
           placeholder="Hi — I’m between sizes M and L in linen, usually M on top. What would you suggest for the wrap dress?"
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? "contact-message-error" : undefined}
-          className="mt-2 w-full rounded-[12px] border border-line bg-surface p-4 text-[0.95rem] leading-relaxed text-ink outline-none transition-colors placeholder:text-ink/30 focus:border-burnt"
+          className="mt-2 w-full rounded-[12px] border border-line bg-surface p-4 text-[0.95rem] leading-relaxed text-ink outline-none transition-colors placeholder:text-ink/30 focus:border-rose-300"
         />
         {errors.message && (
-          <p id="contact-message-error" role="alert" className="mt-1.5 text-[0.8rem] text-burnt">
+          <p id="contact-message-error" role="alert" className="mt-1.5 text-[0.8rem] text-rose-300">
             {errors.message}
           </p>
         )}
       </div>
 
       {formError && (
-        <p role="alert" className="mt-6 text-[0.8rem] text-burnt">
+        <p role="alert" className="mt-6 text-[0.8rem] text-rose-300">
           {formError}
         </p>
       )}
@@ -288,11 +288,11 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={pending}
-          className="rounded-full bg-burnt px-10 py-4 text-[0.9rem] font-medium text-floral transition-colors duration-300 hover:bg-burnt-400 disabled:opacity-60"
+          className="rounded-full bg-rose-300 px-10 py-4 text-[0.9rem] font-medium text-ivory transition-colors duration-300 hover:bg-rose-300 disabled:opacity-60"
         >
           {pending ? "Sending…" : "Send message"}
         </button>
-        <p className="text-[0.82rem] leading-relaxed text-ink/50">
+        <p className="text-[0.82rem] leading-relaxed text-body">
           No newsletters, no sharing. Just a reply.
         </p>
       </div>

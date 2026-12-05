@@ -56,7 +56,7 @@ export function WishlistPage() {
   if (!hydrated || wishlistLoading || catalogLoading) {
     return (
       <div className="py-24 text-center">
-        <p className="ap-eyebrow text-ink/40">Loading your saved items…</p>
+        <p className="ap-eyebrow text-body">Loading your saved items…</p>
       </div>
     );
   }
@@ -64,10 +64,10 @@ export function WishlistPage() {
   if (wishlistNeedsAuth) {
     return (
       <div className="flex flex-col items-center gap-7 px-5 py-24 text-center sm:py-32">
-        <HeartIcon className="h-10 w-10 text-burnt" />
+        <HeartIcon className="h-10 w-10 text-rose-300" />
         <div>
           <h1 className="text-[clamp(2rem,5vw,3.25rem)]">Sign in to see your wishlist</h1>
-          <p className="ap-body mx-auto mt-4 max-w-sm text-ink/65">
+          <p className="ap-body mx-auto mt-4 max-w-sm text-body">
             Your saved pieces live with your account. Sign in to see them, or
             create an account to start saving.
           </p>
@@ -87,10 +87,10 @@ export function WishlistPage() {
   if (wishlistError || catalogError) {
     return (
       <div className="flex flex-col items-center gap-7 px-5 py-24 text-center sm:py-32">
-        <HeartIcon className="h-10 w-10 text-burnt" />
+        <HeartIcon className="h-10 w-10 text-rose-300" />
         <div>
           <h1 className="text-[clamp(2rem,5vw,3.25rem)]">We couldn&apos;t load your wishlist</h1>
-          <p role="alert" className="ap-body mx-auto mt-4 max-w-sm text-ink/65">
+          <p role="alert" className="ap-body mx-auto mt-4 max-w-sm text-body">
             {wishlistError ?? catalogError}
           </p>
         </div>
@@ -117,10 +117,10 @@ export function WishlistPage() {
   if (saved.length === 0) {
     return (
       <div className="flex flex-col items-center gap-7 px-5 py-24 text-center sm:py-32">
-        <HeartIcon className="h-10 w-10 text-burnt" />
+        <HeartIcon className="h-10 w-10 text-rose-300" />
         <div>
           <h1 className="text-[clamp(2rem,5vw,3.25rem)]">Nothing saved yet</h1>
-          <p className="ap-body mx-auto mt-4 max-w-sm text-ink/65">
+          <p className="ap-body mx-auto mt-4 max-w-sm text-body">
             Tap the heart on any piece to keep it here while you think about it.
           </p>
         </div>
@@ -139,7 +139,7 @@ export function WishlistPage() {
   return (
     <div className="mx-auto w-full max-w-[1400px] px-5 py-10 sm:px-8 sm:py-14 lg:px-12">
       <h1 className="text-[clamp(2rem,4.5vw,3.25rem)]">Your wishlist</h1>
-      <p className="ap-eyebrow mt-3 text-ink/45">{pluralize(saved.length, "saved piece")}</p>
+      <p className="ap-eyebrow mt-3 text-body">{pluralize(saved.length, "saved piece")}</p>
 
       <div className="mt-10">
         <ProductGrid

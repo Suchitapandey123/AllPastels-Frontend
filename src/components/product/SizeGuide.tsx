@@ -37,7 +37,7 @@ export function SizeGuide({
       eyebrow="Find your fit"
       title="Size guide"
     >
-      <p className="ap-body text-ink/70">{chart.fitNote}</p>
+      <p className="ap-body text-body">{chart.fitNote}</p>
 
       {/* Chart — scrolls horizontally on narrow screens rather than squashing */}
       <div className="mt-7 -mx-5 overflow-x-auto px-5 sm:-mx-8 sm:px-8">
@@ -68,13 +68,13 @@ export function SizeGuide({
                   key={row.size}
                   className={
                     active
-                      ? "bg-ink text-floral-900"
-                      : "border-b border-line text-ink/75"
+                      ? "bg-primary text-on-primary"
+                      : "border-b border-line text-body"
                   }
                 >
                   <th
                     scope="row"
-                    className={`py-3.5 pr-4 font-medium ${active ? "text-floral-900" : "text-ink"}`}
+                    className={`py-3.5 pr-4 font-medium ${active ? "text-on-primary" : "text-ink"}`}
                   >
                     {row.size}
                     {!offered && active === false && (
@@ -105,12 +105,12 @@ export function SizeGuide({
 
       {/* Fit guidance */}
       <div className="mt-9 border-t border-line pt-7">
-        <h3 className="ap-eyebrow text-ink/45">Fit guidance</h3>
+        <h3 className="ap-eyebrow text-body">Fit guidance</h3>
         <dl className="mt-5 flex flex-col gap-5">
           {FIT_TIPS.map((tip) => (
             <div key={tip.title}>
               <dt className="text-sm font-medium text-ink">{tip.title}</dt>
-              <dd className="ap-body mt-1.5 text-sm text-ink/70">{tip.body}</dd>
+              <dd className="ap-body mt-1.5 text-sm text-body">{tip.body}</dd>
             </div>
           ))}
         </dl>

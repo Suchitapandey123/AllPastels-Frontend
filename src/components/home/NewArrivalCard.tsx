@@ -24,8 +24,8 @@ export function NewArrivalCard({ product }: NewArrivalCardProps) {
 
   return (
     <article className="group/card flex flex-col">
-      <div className="relative rounded-lg bg-surface p-3 ring-1 ring-line/70 transition-colors duration-500 group-hover/card:ring-ink/15">
-        <div className="relative aspect-[3/4] overflow-hidden rounded-md bg-floral/60">
+      <div className="relative rounded-[var(--radius-media)] bg-surface p-3 ring-1 ring-line/70 transition-colors duration-500 group-hover/card:ring-primary/25">
+        <div className="relative aspect-[3/4] overflow-hidden rounded-[var(--radius-control)] bg-blush/30">
           <Link href={href} className="absolute inset-0 z-10" aria-label={product.name} />
 
           <Image
@@ -47,12 +47,12 @@ export function NewArrivalCard({ product }: NewArrivalCardProps) {
           {badge && (
             <span
               className={cn(
-                "ap-eyebrow pointer-events-none absolute left-2 top-2 z-10 px-2 py-1",
+                "ap-eyebrow pointer-events-none absolute left-2 top-2 z-10 rounded-[var(--radius-badge)] px-2 py-1",
                 discount > 0
-                  ? "bg-burnt text-floral-900"
+                  ? "bg-rose-300 text-ivory-50"
                   : product.stock === 0
-                    ? "bg-ink/80 text-floral-900"
-                    : "bg-floral/95 text-ink/70",
+                    ? "bg-ink/80 text-on-primary"
+                    : "bg-sage-800/95 text-heading",
               )}
             >
               {badge}
@@ -69,13 +69,13 @@ export function NewArrivalCard({ product }: NewArrivalCardProps) {
       </div>
 
       <div className="flex min-w-0 flex-1 flex-col pt-3">
-        <p className="ap-eyebrow text-burnt">{product.categoryLabel}</p>
+        <p className="ap-eyebrow text-rose-300">{product.categoryLabel}</p>
 
         <div className="mt-1 flex items-start justify-between gap-3">
           <h3 className="min-w-0 flex-1 font-display text-[0.9375rem] leading-snug">
             <Link
               href={href}
-              className="line-clamp-2 transition-colors duration-300 hover:text-burnt"
+              className="line-clamp-2 transition-colors duration-300 hover:text-rose-300"
             >
               {product.name}
             </Link>
@@ -86,7 +86,7 @@ export function NewArrivalCard({ product }: NewArrivalCardProps) {
               {formatPrice(product.price)}
             </span>
             {product.compareAtPrice && (
-              <span className="mt-0.5 block text-[0.6875rem] tabular-nums text-ink/40 line-through">
+              <span className="mt-0.5 block text-[0.6875rem] tabular-nums text-body line-through">
                 {formatPrice(product.compareAtPrice)}
               </span>
             )}
@@ -95,7 +95,7 @@ export function NewArrivalCard({ product }: NewArrivalCardProps) {
 
         <div className="mt-2.5 flex items-center justify-between gap-3 border-t border-line/70 pt-2.5">
           {product.stock === 0 ? (
-            <span className="ap-eyebrow text-ink/40">Sold out</span>
+            <span className="ap-eyebrow text-body">Sold out</span>
           ) : (
             <QuickAdd
               productId={product.id}
@@ -120,7 +120,7 @@ export function NewArrivalCard({ product }: NewArrivalCardProps) {
                 </li>
               ))}
               {product.colors.length > 3 && (
-                <li className="ap-eyebrow text-ink/40">+{product.colors.length - 3}</li>
+                <li className="ap-eyebrow text-body">+{product.colors.length - 3}</li>
               )}
             </ul>
           )}

@@ -7,103 +7,108 @@ import { ArrowRightIcon } from "@/components/ui/icons";
 import { slotUrl } from "@/lib/images";
 
 /**
- * Hero — the opening band of the homepage.
+ * Hero — the opening spread of the homepage.
  *
- * A split composition rather than a full-bleed carousel: the words lead on
- * the left, the photograph carries the right. This keeps the brand's
- * editorial voice (AllPastels) while giving the merchandising the page needs —
- * a floating "350+ styles" caption and a round "New in" badge echo the
- * category-first shopping behaviour of modern commerce homepages, without
- * turning the hero into a banner grid.
+ * Art-directed as a magazine cover: an oversized Fraunces headline runs into
+ * the photograph on desktop, so type and image share the same composition
+ * instead of sitting in separate halves. A warm-white mat keeps the portrait
+ * feeling printed, and a single rosewood caption anchors the merchandising.
  *
- * The band stays deliberately quiet — type and photography carry it, with no
- * decorative layers competing for attention. The primary photograph is the
- * LCP element and is preloaded.
- *
- * Service promises (shipping, returns, fabrics) live in the footer rather than
- * here, so the hero stays uncluttered and nothing is stated twice on the page.
+ * Mobile collapses to a clean editorial stack — words, then image, then the
+ * caption sitting over the photograph's lower edge.
  */
 
 export function Hero() {
   return (
-    <section className="relative isolate overflow-hidden bg-floral" aria-labelledby="hero-heading">
-      <Container className="relative py-8 sm:py-10 lg:py-12">
-        <div className="grid items-center gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-14">
-          {/* Copy */}
-          <div className="lg:col-span-5">
-            <p className="ap-anim-fade ap-eyebrow mb-4 flex items-center gap-3 text-burnt">
-              <span aria-hidden="true" className="h-px w-8 bg-burnt/50" />
-              Autumn / Winter Edit
-            </p>
+    <section
+      className="relative isolate overflow-hidden bg-ivory"
+      aria-labelledby="hero-heading"
+    >
+      <Container className="relative pt-3 pb-6 sm:pt-4 sm:pb-8 lg:pt-4 lg:pb-10">
+        <div className="relative grid items-start gap-8 lg:grid-cols-12 lg:gap-0">
+          {/* Copy — sits above the photograph on mobile, beside it on desktop. */}
+          <div className="relative z-10 lg:col-span-6 lg:pt-4 lg:pb-4 lg:pr-6 xl:pr-10">
+            <Reveal variant="up" delay={100}>
+              <p className="ap-eyebrow flex items-center gap-3 text-rose-300">
+                <span aria-hidden="true" className="h-px w-8 bg-rose-300/60" />
+                The winter wardrobe
+              </p>
+            </Reveal>
 
-            <h1
-              id="hero-heading"
-              className="ap-anim-rise text-[clamp(2.5rem,5vw,4.5rem)] leading-[0.98] tracking-[-0.03em] text-ink"
-              style={{ animationDelay: "120ms" }}
-            >
-              Every day,
-              <br />
-              <span className="italic text-burnt">elevated.</span>
-            </h1>
-
-            <p
-              className="ap-anim-rise ap-body mt-5 max-w-[34ch] text-ink/70"
-              style={{ animationDelay: "320ms" }}
-            >
-              Thoughtfully designed pieces for everyday style, occasions and everything in
-              between — made in small runs from natural fabrics.
-            </p>
-
-            <div
-              className="ap-anim-rise mt-7 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-7"
-              style={{ animationDelay: "480ms" }}
-            >
-              <Button href="/new-arrivals" variant="primary" size="lg" withArrow>
-                Shop new
-              </Button>
-              <Link
-                href="/collections"
-                className="group inline-flex items-center gap-2 text-[0.7rem] font-medium uppercase tracking-[0.18em] text-ink transition-colors duration-300 hover:text-burnt"
+            <Reveal variant="up" delay={160}>
+              <h1
+                id="hero-heading"
+                className="mt-5 text-[clamp(3.25rem,6.2vw,5.75rem)] leading-[0.9] tracking-[-0.04em] text-ink"
               >
-                Explore collections
-                <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-              </Link>
-            </div>
+                Every day,
+                <br />
+                <span className="italic text-rose-300">elevated.</span>
+              </h1>
+            </Reveal>
+
+            <Reveal variant="up" delay={260}>
+              <p className="ap-body mt-6 max-w-[32ch] text-body">
+                Thoughtfully designed pieces for everyday style, occasions and
+                everything in between — made in small runs from natural fabrics.
+              </p>
+            </Reveal>
+
+            <Reveal variant="up" delay={360}>
+              <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-7">
+                <Button href="/new-arrivals" variant="primary" size="lg" withArrow>
+                  Shop new arrivals
+                </Button>
+                <Link
+                  href="/collections"
+                  className="group inline-flex items-center gap-2 border-b border-ink/20 pb-1 text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-ink transition-colors duration-300 hover:border-rose-300 hover:text-rose-300"
+                >
+                  Explore collections
+                  <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+                </Link>
+              </div>
+            </Reveal>
           </div>
 
-          {/* Media */}
-          <div className="lg:col-span-7">
-            <Reveal variant="clip" duration={1200}>
-              <div className="relative">
+          {/* Media — the cover photograph, matted in warm white. */}
+          <div className="relative lg:col-span-6">
+            <Reveal
+              variant="clip"
+              duration={1200}
+              className="lg:ml-auto lg:w-full lg:max-w-[620px]"
+            >
+              <div className="relative rounded-[var(--radius-media)] bg-surface p-2 ring-1 ring-line/50 sm:p-2.5">
                 <ParallaxImage
-                  src={slotUrl("hero", { width: 2000, aspect: "wide" })}
+                  src={slotUrl("hero", { width: 1600, aspect: "landscape" })}
                   alt="A rail of AllPastels pieces photographed in soft natural light"
-                  aspect="wide"
-                  strength={20}
-                  sizes="(max-width: 1024px) 100vw, 58vw"
-                  className="rounded-lg"
+                  aspect="landscape"
+                  strength={12}
+                  sizes="(max-width: 1024px) 100vw, 44vw"
+                  className="rounded-[var(--radius-control)]"
+                  imageClassName="object-[center_64%]"
                   preload
                 />
 
-                {/* Round badge — nods to the category-first behaviour of modern commerce homepages. */}
-                <div className="absolute right-3 top-3 grid h-16 w-16 place-items-center rounded-full bg-burnt text-center leading-tight text-floral-900 shadow-sm sm:right-4 sm:top-4 sm:h-20 sm:w-20">
-                  <span className="ap-eyebrow">
-                    New
-                    <br />
-                    in
-                  </span>
+                {/* Corner note — the only label on the image. */}
+                <div className="absolute right-4 top-4 rounded-[var(--radius-control)] border border-warm-white/60 bg-warm-white/90 px-3 py-1.5 backdrop-blur-sm sm:right-5 sm:top-5">
+                  <span className="ap-eyebrow text-rose-300">New in</span>
                 </div>
 
-                {/* Floating caption card — the merchandising cue from the hero banner. */}
+                {/* Merchandising caption — warm white on the photograph. */}
                 <Link
                   href="/new-arrivals"
-                  className="group absolute bottom-4 left-4 flex max-w-[calc(100%-2rem)] items-center gap-3 rounded-lg bg-floral/95 px-4 py-3 shadow-sm ring-1 ring-ink/5 backdrop-blur-sm transition-colors duration-500 hover:bg-floral sm:bottom-5 sm:left-5 sm:gap-4 sm:px-5 sm:py-3.5"
+                  className="group absolute bottom-4 left-4 flex max-w-[calc(100%-2rem)] items-center gap-3 rounded-[var(--radius-control)] bg-warm-white/95 px-3.5 py-3 ring-1 ring-line/50 backdrop-blur-sm transition-colors duration-500 hover:bg-warm-white sm:bottom-5 sm:left-5 sm:gap-4 sm:px-4"
                 >
                   <span className="min-w-0">
-                    <span className="ap-eyebrow block text-ink/50">Comfy jogger sets</span>
-                    <span className="mt-1 block text-sm text-ink">350+ styles</span>
+                    <span className="ap-eyebrow block text-rose-300">
+                      The new edit
+                    </span>
+                    <span className="mt-1 block font-display text-base leading-tight text-ink sm:text-lg">
+                      Soft structure, easy layers
+                    </span>
                   </span>
-                  <ArrowRightIcon className="h-4 w-4 shrink-0 text-burnt transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1" />
+                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-[var(--radius-control)] bg-rosewood text-warm-white transition-colors duration-500 group-hover:bg-rose-300">
+                    <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-500 group-hover:translate-x-0.5" />
+                  </span>
                 </Link>
               </div>
             </Reveal>

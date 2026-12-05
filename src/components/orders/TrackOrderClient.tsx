@@ -41,14 +41,14 @@ export function TrackOrderClient() {
     <Container className="py-14 sm:py-20">
       <div className="mx-auto grid max-w-4xl gap-10 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-16">
         <div>
-          <p className="ap-eyebrow flex items-center gap-3 text-burnt">
-            <span aria-hidden="true" className="h-px w-6 bg-burnt/50" />
+          <p className="ap-eyebrow flex items-center gap-3 text-rose-300">
+            <span aria-hidden="true" className="h-px w-6 bg-rose-300/50" />
             Order tracking
           </p>
           <h1 className="mt-4 text-[clamp(2rem,5vw,3.25rem)]">
             Where is my order?
           </h1>
-          <p className="ap-body mt-4 max-w-lg text-ink/65">
+          <p className="ap-body mt-4 max-w-lg text-body">
             Enter the order number from your confirmation email and the email
             address used at checkout. We will show the latest status and every
             saved update.
@@ -58,7 +58,7 @@ export function TrackOrderClient() {
             <div>
               <label
                 htmlFor="track-order-number"
-                className="ap-eyebrow mb-2 block text-ink/55"
+                className="ap-eyebrow mb-2 block text-body"
               >
                 Order number
               </label>
@@ -72,16 +72,16 @@ export function TrackOrderClient() {
                 autoComplete="off"
                 inputMode="text"
                 required
-                className="w-full border border-line bg-floral px-3.5 py-3.5 text-sm text-ink outline-none transition-colors placeholder:text-ink/30 hover:border-ash-400 focus:border-burnt"
+                className="w-full rounded-[var(--radius-control)] border border-line bg-ivory px-3.5 py-3.5 text-sm text-ink outline-none transition-colors placeholder:text-ink/30 hover:border-sage-400 focus:border-rose-300"
               />
-              <p className="ap-body mt-2 text-xs text-ink/45">
+              <p className="ap-body mt-2 text-xs text-body">
                 It starts with AP- and has five digits.
               </p>
             </div>
             <div>
               <label
                 htmlFor="track-order-email"
-                className="ap-eyebrow mb-2 block text-ink/55"
+                className="ap-eyebrow mb-2 block text-body"
               >
                 Email address
               </label>
@@ -95,14 +95,14 @@ export function TrackOrderClient() {
                 autoComplete="email"
                 inputMode="email"
                 required
-                className="w-full border border-line bg-floral px-3.5 py-3.5 text-sm text-ink outline-none transition-colors placeholder:text-ink/30 hover:border-ash-400 focus:border-burnt"
+                className="w-full rounded-[var(--radius-control)] border border-line bg-ivory px-3.5 py-3.5 text-sm text-ink outline-none transition-colors placeholder:text-ink/30 hover:border-sage-400 focus:border-rose-300"
               />
             </div>
 
             {error ? (
               <p
                 role="alert"
-                className="border-l-2 border-burnt bg-burnt-900/30 px-3 py-2.5 text-sm text-burnt-200"
+                className="rounded-[var(--radius-control)] border-l-2 border-rose-300 bg-rose-900/30 px-3 py-2.5 text-sm text-rose-200"
               >
                 {error}
               </p>
@@ -123,9 +123,9 @@ export function TrackOrderClient() {
         </div>
 
         <aside className="border border-line bg-surface/60 px-5 py-5 lg:self-start">
-          <LockIcon className="h-5 w-5 text-burnt" />
+          <LockIcon className="h-5 w-5 text-rose-300" />
           <h2 className="mt-3 text-lg">Your details stay private</h2>
-          <p className="ap-body mt-2 text-sm text-ink/60">
+          <p className="ap-body mt-2 text-sm text-body">
             We only show an order when both the order number and the checkout
             email match. Signed-in customers can also see every order in their
             account.

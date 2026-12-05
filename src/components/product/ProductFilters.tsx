@@ -119,7 +119,7 @@ export function ProductFilters({
               <button
                 type="button"
                 onClick={() => setSingle("min", null)}
-                className="ap-eyebrow flex items-center gap-1.5 border border-burnt bg-burnt px-3 py-1.5 text-floral transition-colors hover:bg-burnt-600 hover:border-burnt-600"
+                className="ap-eyebrow flex items-center gap-1.5 border border-rose-300 bg-rose-300 px-3 py-1.5 text-ivory transition-colors hover:bg-rose-600 hover:border-rose-600"
               >
                 From {formatPrice(Number(minPrice))}
                 <CloseIcon className="h-3 w-3" />
@@ -131,7 +131,7 @@ export function ProductFilters({
               <button
                 type="button"
                 onClick={() => setSingle("max", null)}
-                className="ap-eyebrow flex items-center gap-1.5 border border-burnt bg-burnt px-3 py-1.5 text-floral transition-colors hover:bg-burnt-600 hover:border-burnt-600"
+                className="ap-eyebrow flex items-center gap-1.5 border border-rose-300 bg-rose-300 px-3 py-1.5 text-ivory transition-colors hover:bg-rose-600 hover:border-rose-600"
               >
                 Up to {formatPrice(Number(maxPrice))}
                 <CloseIcon className="h-3 w-3" />
@@ -139,7 +139,7 @@ export function ProductFilters({
             </li>
           )}
         </ul>
-        <p className="ap-body mt-3 text-xs text-ink/45">
+        <p className="ap-body mt-3 text-xs text-body">
           Prices range from {formatPrice(PRICE_BOUNDS.min)} to {formatPrice(PRICE_BOUNDS.max)}.
         </p>
       </FilterGroup>
@@ -155,20 +155,20 @@ export function ProductFilters({
     >
       <button
         type="button"
-        className="absolute inset-0 h-full w-full bg-ash-100/40 backdrop-blur-sm"
+        className="absolute inset-0 h-full w-full bg-charcoal-200/40 backdrop-blur-sm"
         onClick={() => setOpen(false)}
         aria-label="Close filters"
         tabIndex={-1}
       />
-      <div className="ap-anim-rise absolute inset-x-0 bottom-0 max-h-[85vh] overflow-y-auto bg-floral">
-        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-line bg-floral px-5 py-4">
+      <div className="ap-anim-rise absolute inset-x-0 bottom-0 max-h-[85vh] overflow-y-auto rounded-t-[var(--radius-media)] bg-ivory">
+        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-line bg-ivory px-5 py-4">
           <h2 className="ap-eyebrow text-ink">Filter</h2>
           <div className="flex items-center gap-4">
             {activeCount > 0 && (
               <button
                 type="button"
                 onClick={clearAll}
-                className="ap-eyebrow text-burnt transition-opacity hover:opacity-70"
+                className="ap-eyebrow text-sage-300 transition-opacity hover:opacity-70"
               >
                 Clear all
               </button>
@@ -186,11 +186,11 @@ export function ProductFilters({
 
         <div className="px-5 py-2">{filters()}</div>
 
-        <div className="sticky bottom-0 border-t border-line bg-floral px-5 py-4">
+        <div className="sticky bottom-0 border-t border-line bg-ivory px-5 py-4">
           <button
             type="button"
             onClick={() => setOpen(false)}
-            className="ap-eyebrow w-full bg-ash-100 py-4 text-floral transition-colors hover:bg-burnt"
+            className="ap-eyebrow w-full rounded-[var(--radius-control)] bg-primary py-4 text-on-primary transition-colors hover:bg-primary-hover"
           >
             Show {resultCount !== undefined ? pluralize(resultCount, "piece") : "results"}
           </button>
@@ -207,7 +207,7 @@ export function ProductFilters({
           onClick={() => setOpen(true)}
           aria-expanded={open}
           aria-haspopup="dialog"
-          className="ap-eyebrow flex items-center gap-2 text-ink/60 transition-colors hover:text-ink"
+          className="ap-eyebrow flex items-center gap-2 text-body transition-colors hover:text-ink"
         >
           <svg
             aria-hidden="true"
@@ -226,7 +226,7 @@ export function ProductFilters({
           <>
             <button
               type="button"
-              className="fixed inset-0 z-[60] cursor-default bg-ash-100/20 backdrop-blur-[2px]"
+              className="fixed inset-0 z-[60] cursor-default bg-charcoal-200/20 backdrop-blur-[2px]"
               onClick={() => setOpen(false)}
               aria-label="Close filters"
               tabIndex={-1}
@@ -236,8 +236,8 @@ export function ProductFilters({
               aria-modal="true"
               aria-label="Filters"
               className={cn(
-                "ap-anim-pop fixed left-0 right-0 top-24 z-[70] mx-auto w-[calc(100vw-2rem)] max-w-sm border border-line bg-floral",
-                "shadow-[0_24px_60px_-24px_rgba(31,42,36,0.4)]",
+                "ap-anim-pop fixed left-0 right-0 top-24 z-[70] mx-auto w-[calc(100vw-2rem)] max-w-sm rounded-[var(--radius-media)] border border-line bg-ivory",
+                "shadow-[0_24px_60px_-24px_rgba(56,45,42,0.3)]",
                 "sm:absolute sm:left-auto sm:right-0 sm:top-full sm:mt-2 sm:w-[21rem]",
               )}
             >
@@ -248,7 +248,7 @@ export function ProductFilters({
                     <button
                       type="button"
                       onClick={clearAll}
-                      className="ap-eyebrow text-burnt transition-opacity hover:opacity-70"
+                      className="ap-eyebrow text-sage-300 transition-opacity hover:opacity-70"
                     >
                       Clear all
                     </button>
@@ -256,7 +256,7 @@ export function ProductFilters({
                   <button
                     type="button"
                     onClick={() => setOpen(false)}
-                    className="-mr-1 flex h-8 w-8 items-center justify-center text-ink/60 transition-colors hover:text-ink"
+                    className="-mr-1 flex h-8 w-8 items-center justify-center text-body transition-colors hover:text-ink"
                     aria-label="Close filters"
                   >
                     <CloseIcon className="h-4 w-4" />
@@ -272,7 +272,7 @@ export function ProductFilters({
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
-                  className="ap-eyebrow w-full bg-ash-100 py-3 text-floral transition-colors hover:bg-burnt"
+                  className="ap-eyebrow w-full bg-primary py-3 text-on-primary transition-colors hover:bg-primary-hover"
                 >
                   Show {resultCount !== undefined ? pluralize(resultCount, "piece") : "results"}
                 </button>
@@ -294,7 +294,7 @@ export function ProductFilters({
             <button
               type="button"
               onClick={clearAll}
-              className="ap-eyebrow text-burnt transition-opacity hover:opacity-70"
+              className="ap-eyebrow text-sage-300 transition-opacity hover:opacity-70"
             >
               Clear all
             </button>
@@ -327,7 +327,7 @@ export function ProductFilters({
           </button>
 
           {activeCount > 0 && (
-            <button type="button" onClick={clearAll} className="ap-eyebrow text-burnt">
+            <button type="button" onClick={clearAll} className="ap-eyebrow text-sage-300">
               Clear all
             </button>
           )}
@@ -355,8 +355,8 @@ function FilterGroup({
         compact ? "py-4" : "py-6",
       )}
     >
-      <h3 className={cn("ap-eyebrow flex items-center gap-2 text-ink/45", compact ? "mb-3" : "mb-4")}>
-        <span aria-hidden="true" className="h-1 w-1 rounded-full bg-burnt/70" />
+      <h3 className={cn("ap-eyebrow flex items-center gap-2 text-body", compact ? "mb-3" : "mb-4")}>
+        <span aria-hidden="true" className="h-1 w-1 rounded-full bg-rose-300/70" />
         {title}
       </h3>
       {children}
@@ -381,8 +381,8 @@ function ChipToggle({
       aria-pressed={active}
       className={
         active
-          ? "ap-eyebrow border border-ash-100 bg-ash-100 px-3 py-1.5 text-floral transition-colors"
-          : "ap-eyebrow border border-line px-3 py-1.5 text-ink/65 transition-colors hover:border-ash-100 hover:text-ink"
+          ? "ap-eyebrow rounded-[5px] border border-primary bg-primary px-3 py-1.5 text-on-primary transition-colors"
+          : "ap-eyebrow rounded-[5px] border border-line px-3 py-1.5 text-body transition-colors hover:border-primary hover:text-ink"
       }
     >
       {label}
@@ -412,8 +412,8 @@ function CheckFilter({
         aria-hidden="true"
         className={
           checked
-            ? "flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-[2px] border border-burnt bg-burnt text-floral"
-            : "flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-[2px] border border-line transition-colors group-hover:border-burnt"
+            ? "flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-[5px] border border-primary bg-blush text-primary-hover"
+            : "flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-[5px] border border-line transition-colors group-hover:border-sage-300"
         }
       >
         {checked && (
@@ -432,13 +432,13 @@ function CheckFilter({
         className={
           checked
             ? "flex-1 text-[0.9rem] text-ink transition-colors"
-            : "flex-1 text-[0.9rem] text-ink/65 transition-colors group-hover:text-ink"
+            : "flex-1 text-[0.9rem] text-body transition-colors group-hover:text-ink"
         }
       >
         {label}
       </span>
       {count !== undefined && (
-        <span className="ap-eyebrow tabular-nums text-ink/30">{count}</span>
+        <span className="ap-eyebrow tabular-nums text-body">{count}</span>
       )}
     </button>
   );

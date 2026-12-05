@@ -189,12 +189,12 @@ function SectionHeading({
 }) {
   return (
     <div className="flex items-start gap-4 sm:gap-5">
-      <span className="ap-eyebrow mt-1 shrink-0 text-burnt/70">{step}</span>
+      <span className="ap-eyebrow mt-1 shrink-0 text-rose-300/70">{step}</span>
       <div className="min-w-0">
         <h2 id={id} className="text-[clamp(1.3rem,2.2vw,1.55rem)]">
           {title}
         </h2>
-        <p className="ap-body mt-2 max-w-lg text-sm text-ink/60">{description}</p>
+        <p className="ap-body mt-2 max-w-lg text-sm text-body">{description}</p>
       </div>
     </div>
   );
@@ -226,16 +226,16 @@ function CheckoutField({
     <div className={cn("group/field", spanClass)}>
       <label
         htmlFor={inputId}
-        className="ap-eyebrow mb-2 block text-ink/55 transition-colors duration-300 group-focus-within/field:text-burnt"
+        className="ap-eyebrow mb-2 block text-body transition-colors duration-300 group-focus-within/field:text-rose-300"
       >
         {field.label}
       </label>
       <div
         className={cn(
-          "border bg-floral transition-all duration-300",
+          "rounded-[var(--radius-control)] border bg-ivory transition-all duration-300",
           error
-            ? "border-burnt bg-burnt-900/40"
-            : "border-line hover:border-ash-400 focus-within:border-burnt focus-within:bg-floral-600",
+            ? "border-rose-300 bg-rose-900/40"
+            : "border-line hover:border-sage-400 focus-within:border-rose-300 focus-within:bg-ivory-100",
         )}
       >
         <input
@@ -258,12 +258,12 @@ function CheckoutField({
         <p
           id={errorId}
           role="alert"
-          className="ap-body mt-2 border-l border-burnt/50 pl-2 text-xs text-burnt-400"
+          className="ap-body mt-2 border-l border-rose-300/50 pl-2 text-xs text-rose-300"
         >
           {error}
         </p>
       ) : field.hint ? (
-        <p id={hintId} className="ap-body mt-2 text-xs text-ink/45">
+        <p id={hintId} className="ap-body mt-2 text-xs text-body">
           {field.hint}
         </p>
       ) : null}
@@ -618,7 +618,7 @@ export function CheckoutPage() {
   if (!hydrated || !authHydrated) {
     return (
       <Container className="py-24 text-center">
-        <p className="ap-eyebrow text-ink/40">Loading checkout&hellip;</p>
+        <p className="ap-eyebrow text-body">Loading checkout&hellip;</p>
       </Container>
     );
   }
@@ -627,9 +627,9 @@ export function CheckoutPage() {
     return (
       <Container className="py-20 sm:py-28">
         <div className="mx-auto max-w-md text-center">
-          <p className="ap-eyebrow text-burnt">Your bag</p>
+          <p className="ap-eyebrow text-rose-300">Your bag</p>
           <h1 className="mt-4 text-[clamp(2rem,5vw,3.25rem)]">Nothing to check out</h1>
-          <p className="ap-body mx-auto mt-4 max-w-sm text-ink/65">
+          <p className="ap-body mx-auto mt-4 max-w-sm text-body">
             Your bag is empty. Add a piece or two and come back.
           </p>
           <Button href="/shop" variant="primary" size="md" withArrow className="mt-8">
@@ -643,23 +643,23 @@ export function CheckoutPage() {
   return (
     <Container className="py-10 sm:py-14">
       <div className="ap-anim-fade flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-line pb-5">
-        <p className="ap-eyebrow flex items-center gap-3 text-burnt">
-          <span aria-hidden="true" className="h-px w-8 bg-burnt/50" />
+        <p className="ap-eyebrow flex items-center gap-3 text-rose-300">
+          <span aria-hidden="true" className="h-px w-8 bg-rose-300/50" />
           Secure checkout
         </p>
-        <p className="ap-eyebrow hidden text-ink/40 sm:block">{SITE.tagline}</p>
+        <p className="ap-eyebrow hidden text-body sm:block">{SITE.tagline}</p>
       </div>
 
       <div className="ap-anim-rise mt-7 flex flex-col gap-5 sm:mt-9 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h1 className="text-[clamp(2rem,4.5vw,3.25rem)]">Checkout</h1>
-          <p className="ap-body mt-3 max-w-lg text-ink/65">
+          <p className="ap-body mt-3 max-w-lg text-body">
             Delivery details, a quick review and you are done. A confirmation
             email follows the moment your order is placed.
           </p>
         </div>
-        <p className="ap-eyebrow flex items-center gap-2 text-ink/45">
-          <TruckIcon className="h-4 w-4 text-burnt" />
+        <p className="ap-eyebrow flex items-center gap-2 text-body">
+          <TruckIcon className="h-4 w-4 text-rose-300" />
           Delivery across India &middot; 3&ndash;6 days
         </p>
       </div>
@@ -682,8 +682,8 @@ export function CheckoutPage() {
               <div className="mt-7">
                 <div className="flex flex-wrap items-end justify-between gap-3">
                   <div>
-                    <p className="ap-eyebrow text-ink/45">Saved addresses</p>
-                    <p className="ap-body mt-1 text-xs text-ink/50">
+                    <p className="ap-eyebrow text-body">Saved addresses</p>
+                    <p className="ap-body mt-1 text-xs text-body">
                       Choose where this order should go, or enter a new address.
                     </p>
                   </div>
@@ -693,10 +693,10 @@ export function CheckoutPage() {
                       onClick={selectNewAddress}
                       aria-pressed={addressMode === "new"}
                       className={cn(
-                        "ap-eyebrow inline-flex items-center gap-2 border px-3 py-2 transition-colors",
+                        "ap-eyebrow inline-flex items-center gap-2 rounded-[var(--radius-control)] border px-3 py-2 transition-colors",
                         addressMode === "new"
-                          ? "border-burnt text-burnt"
-                          : "border-line text-ink/60 hover:border-ash-400",
+                          ? "border-rose-300 text-rose-300"
+                          : "border-line text-body hover:border-sage-400",
                       )}
                     >
                       <PlusIcon className="h-3.5 w-3.5" />
@@ -706,14 +706,14 @@ export function CheckoutPage() {
                 </div>
 
                 {addressesLoading ? (
-                  <div className="mt-4 border border-line bg-surface/50 px-4 py-5">
-                    <p className="ap-body text-sm text-ink/55">
+                  <div className="mt-4 rounded-[var(--radius-control)] border border-line bg-surface/50 px-4 py-5">
+                    <p className="ap-body text-sm text-body">
                       Loading your saved addresses…
                     </p>
                   </div>
                 ) : addressesError ? (
-                  <div className="mt-4 border border-burnt/40 bg-burnt-900 px-4 py-4">
-                    <p role="alert" className="ap-body text-sm text-burnt-200">
+                  <div className="mt-4 rounded-[var(--radius-control)] border border-rose-300/40 bg-rose-900 px-4 py-4">
+                    <p role="alert" className="ap-body text-sm text-rose-200">
                       {addressesError} You can still enter a new address below.
                     </p>
                   </div>
@@ -740,36 +740,36 @@ export function CheckoutPage() {
                           onClick={() => selectSavedAddress(address)}
                           aria-pressed={selected}
                           className={cn(
-                            "relative border p-4 pr-10 text-left transition-colors",
+                            "relative rounded-[var(--radius-control)] border p-4 pr-10 text-left transition-colors",
                             selected
-                              ? "border-burnt bg-burnt-900/30"
-                              : "border-line bg-surface/50 hover:border-ash-400",
+                              ? "border-rose-300 bg-rose-900/30"
+                              : "border-line bg-surface/50 hover:border-sage-400",
                           )}
                         >
                           <span className="flex flex-wrap items-center gap-2">
                             <MapPinIcon
                               className={cn(
                                 "h-4 w-4",
-                                selected ? "text-burnt" : "text-ink/40",
+                                selected ? "text-rose-300" : "text-body",
                               )}
                             />
                             <span className="text-sm font-medium text-ink">
                               {address.label}
                             </span>
                             {address.isDefault && (
-                              <span className="ap-eyebrow border border-line bg-floral px-2 py-1 text-[0.6rem] text-ink/55">
+                              <span className="ap-eyebrow rounded-[4px] border border-line bg-ivory px-2 py-1 text-[0.6rem] text-body">
                                 Default
                               </span>
                             )}
                           </span>
-                          <span className="ap-body mt-2 block text-sm text-ink/70">
+                          <span className="ap-body mt-2 block text-sm text-body">
                             {address.fullName} · {address.phone}
                           </span>
-                          <span className="ap-body mt-1 block text-sm text-ink/55">
+                          <span className="ap-body mt-1 block text-sm text-body">
                             {lines}
                           </span>
                           {selected && (
-                            <span className="absolute right-4 top-4 flex h-5 w-5 items-center justify-center rounded-full bg-burnt text-floral">
+                            <span className="absolute right-4 top-4 flex h-5 w-5 items-center justify-center rounded-full bg-rose-300 text-ivory">
                               <CheckIcon className="h-3 w-3" />
                             </span>
                           )}
@@ -780,15 +780,15 @@ export function CheckoutPage() {
                 ) : null}
 
                 {usingSavedAddress && selectedAddress ? (
-                  <div className="mt-5 border border-line bg-surface/60 p-5">
-                    <p className="ap-eyebrow text-ink/45">Delivering to</p>
+                  <div className="mt-5 rounded-[var(--radius-control)] border border-line bg-surface/60 p-5">
+                    <p className="ap-eyebrow text-body">Delivering to</p>
                     <p className="mt-2 text-sm text-ink">
                       {selectedAddress.fullName}
                     </p>
-                    <p className="ap-body mt-1 text-sm text-ink/60">
+                    <p className="ap-body mt-1 text-sm text-body">
                       {selectedAddress.phone}
                     </p>
-                    <p className="ap-body mt-1 text-sm text-ink/60">
+                    <p className="ap-body mt-1 text-sm text-body">
                       {[
                         selectedAddress.line1,
                         selectedAddress.line2,
@@ -800,14 +800,14 @@ export function CheckoutPage() {
                         .join(", ")}
                     </p>
                     {!selectedAddress.isDefault && (
-                      <label className="mt-4 flex items-start gap-3 text-sm text-ink/65">
+                      <label className="mt-4 flex items-start gap-3 text-sm text-body">
                         <input
                           type="checkbox"
                           checked={makeDefault}
                           onChange={(event) =>
                             setMakeDefault(event.target.checked)
                           }
-                          className="mt-0.5 h-4 w-4 accent-burnt"
+                          className="mt-0.5 h-4 w-4 accent-rose-300"
                         />
                         Set as my default address
                       </label>
@@ -816,7 +816,7 @@ export function CheckoutPage() {
                 ) : (
                   <>
                     {savedAddresses.length > 0 && (
-                      <p className="ap-eyebrow mt-6 text-ink/45">New address</p>
+                      <p className="ap-eyebrow mt-6 text-body">New address</p>
                     )}
                     <div className="mt-5 grid gap-x-5 gap-y-6 sm:grid-cols-6">
                       {FIELDS.map((field) => (
@@ -831,7 +831,7 @@ export function CheckoutPage() {
                     </div>
 
                     <div className="mt-5 space-y-3">
-                      <label className="flex items-start gap-3 text-sm text-ink/65">
+                      <label className="flex items-start gap-3 text-sm text-body">
                         <input
                           type="checkbox"
                           checked={saveToBook}
@@ -839,20 +839,20 @@ export function CheckoutPage() {
                             setSaveToBook(event.target.checked);
                             if (!event.target.checked) setMakeDefault(false);
                           }}
-                          className="mt-0.5 h-4 w-4 accent-burnt"
+                          className="mt-0.5 h-4 w-4 accent-rose-300"
                         />
                         <span>
                           <span className="block text-sm text-ink">
                             Save this address to my address book
                           </span>
-                          <span className="ap-body mt-1 block text-xs text-ink/50">
+                          <span className="ap-body mt-1 block text-xs text-body">
                             You can edit it later from your account.
                           </span>
                         </span>
                       </label>
                       <label
                         className={cn(
-                          "flex items-start gap-3 text-sm text-ink/65",
+                          "flex items-start gap-3 text-sm text-body",
                           !saveToBook && "opacity-50",
                         )}
                       >
@@ -863,7 +863,7 @@ export function CheckoutPage() {
                           onChange={(event) =>
                             setMakeDefault(event.target.checked)
                           }
-                          className="mt-0.5 h-4 w-4 accent-burnt"
+                          className="mt-0.5 h-4 w-4 accent-rose-300"
                         />
                         <span>Make this my default address</span>
                       </label>
@@ -916,10 +916,10 @@ export function CheckoutPage() {
                   <label
                     key={method}
                     className={cn(
-                      "flex cursor-pointer gap-4 border p-5 transition-colors",
+                      "flex cursor-pointer gap-4 rounded-[var(--radius-control)] border p-5 transition-colors",
                       selected
-                        ? "border-burnt bg-burnt-900/20"
-                        : "border-line bg-surface/70 hover:border-ash-400",
+                        ? "border-rose-300 bg-rose-900/20"
+                        : "border-line bg-surface/70 hover:border-sage-400",
                     )}
                   >
                     <input
@@ -928,16 +928,16 @@ export function CheckoutPage() {
                       value={method}
                       checked={selected}
                       onChange={() => setSelectedPayment(method)}
-                      className="mt-1.5 h-4 w-4 accent-burnt"
+                      className="mt-1.5 h-4 w-4 accent-rose-300"
                     />
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-line bg-floral text-burnt">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-control)] border border-line bg-ivory text-rose-300">
                       <LockIcon className="h-4 w-4" />
                     </span>
                     <span className="min-w-0">
                       <span className="block font-display text-lg leading-snug">
                         {label}
                       </span>
-                      <span className="ap-body mt-2 block text-sm text-ink/60">
+                      <span className="ap-body mt-2 block text-sm text-body">
                         {description}
                       </span>
                     </span>
@@ -946,17 +946,17 @@ export function CheckoutPage() {
               })}
             </div>
 
-            <div className="ap-body mt-5 flex flex-wrap gap-x-6 gap-y-2 border-t border-line pt-5 text-xs text-ink/55">
+            <div className="ap-body mt-5 flex flex-wrap gap-x-6 gap-y-2 border-t border-line pt-5 text-xs text-body">
               <span className="flex items-center gap-2">
-                <TruckIcon className="h-4 w-4 text-burnt/70" />
+                <TruckIcon className="h-4 w-4 text-rose-300/70" />
                 Tracked delivery
               </span>
               <span className="flex items-center gap-2">
-                <ReturnIcon className="h-4 w-4 text-burnt/70" />
+                <ReturnIcon className="h-4 w-4 text-rose-300/70" />
                 15-day returns
               </span>
               <span className="flex items-center gap-2">
-                <GiftIcon className="h-4 w-4 text-burnt/70" />
+                <GiftIcon className="h-4 w-4 text-rose-300/70" />
                 Gift wrap available
               </span>
             </div>
@@ -964,24 +964,24 @@ export function CheckoutPage() {
         </div>
 
         <aside className="lg:sticky lg:top-28 lg:self-start">
-          <div className="border border-line bg-surface/70">
+          <div className="overflow-hidden rounded-[var(--radius-media)] border border-line bg-surface/70">
             <div className="border-b border-line px-5 py-5 sm:px-6">
               <div className="flex items-baseline justify-between gap-4">
                 <h2 className="text-xl">Order summary</h2>
                 <Link
                   href="/cart"
-                  className="ap-eyebrow text-ink/45 transition-colors hover:text-burnt"
+                  className="ap-eyebrow text-body transition-colors hover:text-sage-300"
                 >
                   Edit bag
                 </Link>
               </div>
-              <p className="ap-eyebrow mt-2 text-ink/40">{pluralize(cart.length, "item")}</p>
+              <p className="ap-eyebrow mt-2 text-body">{pluralize(cart.length, "item")}</p>
             </div>
 
             <ul className="divide-y divide-line px-5 sm:px-6">
               {cart.map((line) => (
                 <li key={`${line.productId}-${line.size}`} className="flex gap-4 py-5">
-                  <span className="relative h-24 w-[4.5rem] shrink-0 overflow-hidden border border-line bg-floral">
+                  <span className="relative h-24 w-[4.5rem] shrink-0 overflow-hidden rounded-[var(--radius-media)] border border-line bg-ivory">
                     <Image
                       src={productImageUrl(line.product, 0, { width: 180 })}
                       alt={line.product.name}
@@ -991,7 +991,7 @@ export function CheckoutPage() {
                     />
                     <span
                       aria-hidden="true"
-                      className="absolute bottom-0 right-0 border-l border-t border-line bg-floral-900 px-1.5 py-0.5 text-[0.625rem] font-medium tabular-nums text-ink"
+                      className="absolute bottom-0 right-0 border-l border-t border-line bg-ivory-50 px-1.5 py-0.5 text-[0.625rem] font-medium tabular-nums text-ink"
                     >
                       &times;{line.quantity}
                     </span>
@@ -1000,12 +1000,12 @@ export function CheckoutPage() {
                     <span className="line-clamp-2 text-sm leading-snug text-ink">
                       {line.product.name}
                     </span>
-                    <span className="ap-body mt-1 text-xs text-ink/50">
+                    <span className="ap-body mt-1 text-xs text-body">
                       Size {line.size} &middot; Qty {line.quantity}
                     </span>
                     <span className="mt-auto flex items-baseline justify-between gap-3 pt-3">
                       {line.quantity > 1 ? (
-                        <span className="ap-body text-xs text-ink/45">
+                        <span className="ap-body text-xs text-body">
                           {formatPrice(line.product.price)} each
                         </span>
                       ) : (
@@ -1021,7 +1021,7 @@ export function CheckoutPage() {
             </ul>
 
             <div className="border-t border-line px-5 py-5 sm:px-6">
-              <label htmlFor="checkout-coupon" className="ap-eyebrow mb-2 block text-ink/55">
+              <label htmlFor="checkout-coupon" className="ap-eyebrow mb-2 block text-body">
                 Coupon code
               </label>
               <input
@@ -1033,14 +1033,14 @@ export function CheckoutPage() {
                 maxLength={COUPON_CODE_MAX_LENGTH}
                 autoComplete="off"
                 placeholder="Enter a code"
-                className="w-full border border-line bg-floral px-3.5 py-3 text-sm uppercase tracking-[0.08em] text-ink outline-none transition-colors placeholder:normal-case placeholder:tracking-normal placeholder:text-ink/30 hover:border-ash-400 focus:border-burnt"
+                className="w-full rounded-[var(--radius-control)] border border-line bg-ivory px-3.5 py-3 text-sm uppercase tracking-[0.08em] text-ink outline-none transition-colors placeholder:normal-case placeholder:tracking-normal placeholder:text-ink/30 hover:border-sage-400 focus:border-rose-300"
               />
               <p
                 role="status"
                 aria-live="polite"
                 className={cn(
                   "ap-body mt-2 text-xs",
-                  couponError ? "text-burnt-400" : "text-ink/45",
+                  couponError ? "text-rose-300" : "text-body",
                 )}
               >
                 {couponChecking
@@ -1053,7 +1053,7 @@ export function CheckoutPage() {
               </p>
             </div>
 
-            <dl className="ap-body flex flex-col gap-3 border-t border-line px-5 py-5 text-sm text-ink/65 sm:px-6">
+            <dl className="ap-body flex flex-col gap-3 border-t border-line px-5 py-5 text-sm text-body sm:px-6">
               <div className="flex items-baseline justify-between gap-4">
                 <dt>Subtotal</dt>
                 <dd className="tabular-nums text-ink">{formatPrice(cartSubtotal)}</dd>
@@ -1062,12 +1062,12 @@ export function CheckoutPage() {
                 <div className="flex items-baseline justify-between gap-4">
                   <dt className="flex min-w-0 items-baseline gap-2">
                     <span>Coupon discount</span>
-                    <span className="ap-eyebrow truncate text-burnt">{normalizedCoupon}</span>
+                    <span className="ap-eyebrow truncate text-rose-300">{normalizedCoupon}</span>
                   </dt>
                   <dd
                     className={cn(
                       "shrink-0 text-right tabular-nums",
-                      appliedCoupon ? "text-burnt" : "text-xs text-ink/50",
+                      appliedCoupon ? "text-rose-300" : "text-xs text-body",
                     )}
                   >
                     {couponChecking
@@ -1080,7 +1080,7 @@ export function CheckoutPage() {
               )}
               <div className="flex items-baseline justify-between gap-4">
                 <dt>Shipping</dt>
-                <dd className={shippingFree ? "text-ash-200" : "text-ink"}>
+                <dd className={shippingFree ? "text-sage-200" : "text-ink"}>
                   {shippingFree ? "Free" : formatPrice(shipping)}
                 </dd>
               </div>
@@ -1091,7 +1091,7 @@ export function CheckoutPage() {
                 </div>
               )}
               <div className="mt-2 flex items-baseline justify-between gap-4 border-t border-line pt-4">
-                <dt className="ap-eyebrow text-ink/55">
+                <dt className="ap-eyebrow text-body">
                   {appliedCoupon ? "Total" : "Estimated total"}
                 </dt>
                 <dd className="font-display text-2xl leading-none tabular-nums text-ink">
@@ -1102,7 +1102,7 @@ export function CheckoutPage() {
 
             {Object.keys(errors).length > 0 && (
               <div className="border-t border-line px-5 py-4 sm:px-6">
-                <p className="ap-body text-xs text-burnt-400">
+                <p className="ap-body text-xs text-rose-300">
                   Please complete the highlighted delivery details above before
                   placing your order.
                 </p>
@@ -1110,8 +1110,8 @@ export function CheckoutPage() {
             )}
 
             {submitError && (
-              <div className="border-t border-burnt/40 bg-burnt-900 px-5 py-4 sm:px-6">
-                <p role="alert" className="ap-body text-sm text-burnt-200">
+              <div className="border-t border-rose-300/40 bg-rose-900 px-5 py-4 sm:px-6">
+                <p role="alert" className="ap-body text-sm text-rose-200">
                   {submitError}
                 </p>
               </div>
@@ -1134,13 +1134,13 @@ export function CheckoutPage() {
                     : `Place order \u2014 ${formatPrice(total)}`}
               </Button>
 
-              <p className="ap-body mt-4 text-center text-xs text-ink/50">
+              <p className="ap-body mt-4 text-center text-xs text-body">
                 By placing this order you agree to our{" "}
-                <Link href="/faq#terms" className="text-burnt underline underline-offset-4">
+                <Link href="/faq#terms" className="text-rose-300 underline underline-offset-4">
                   terms
                 </Link>{" "}
                 and{" "}
-                <Link href="/faq#privacy" className="text-burnt underline underline-offset-4">
+                <Link href="/faq#privacy" className="text-rose-300 underline underline-offset-4">
                   privacy policy
                 </Link>
                 .

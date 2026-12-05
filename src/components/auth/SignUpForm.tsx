@@ -106,14 +106,14 @@ export function SignUpForm() {
   if (registered) {
     return (
       <div className="ap-anim-rise">
-        <p className="ap-eyebrow flex items-center gap-3 text-burnt">
-          <span aria-hidden="true" className="h-px w-6 bg-burnt/50" />
+        <p className="ap-eyebrow flex items-center gap-3 text-rose-300">
+          <span aria-hidden="true" className="h-px w-6 bg-rose-300/50" />
           Account created
         </p>
         <h2 className="mt-4 text-[clamp(1.6rem,3vw,2.1rem)]">
-          One step to <em className="font-light italic text-burnt">go</em>.
+          One step to <em className="font-light italic text-rose-300">go</em>.
         </h2>
-        <p className="ap-body mt-4 text-ink/65" role="status">
+        <p className="ap-body mt-4 text-body" role="status">
           {registered.emailSent
             ? "A verification email is on its way to "
             : "No verification email was sent — "}
@@ -127,8 +127,8 @@ export function SignUpForm() {
           The backend decides what gets emailed via `emailSent`; the resend
           is the only path forward when that flag came back false.
         */}
-        <div className="mt-6 border-l-2 border-burnt bg-burnt-900/50 px-4 py-4">
-          <p className="ap-eyebrow text-ink/50">
+        <div className="mt-6 border-l-2 border-rose-300 bg-rose-900/50 px-4 py-4">
+          <p className="ap-eyebrow text-body">
             {registered.emailSent ? "Email sent" : "Verification pending"}
           </p>
           {registered.emailSent ? (
@@ -144,7 +144,7 @@ export function SignUpForm() {
                 {resendState === "sending" ? "Sending…" : "Resend verification email"}
               </Button>
             ) : (
-              <p className="ap-body mt-3 text-xs text-ink/65">
+              <p className="ap-body mt-3 text-xs text-body">
                 A new verification email is heading to{" "}
                 <span className="text-ink">{registered.email.trim()}</span> — open
                 the newest one on its way.
@@ -163,17 +163,17 @@ export function SignUpForm() {
             </Button>
           )}
           {resendState === "error" && resendError && (
-            <p role="alert" className="ap-body mt-2 text-xs text-burnt-400">
+            <p role="alert" className="ap-body mt-2 text-xs text-rose-300">
               {resendError}
             </p>
           )}
         </div>
 
-        <p className="ap-body mt-6 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 border-t border-line pt-6 text-center text-sm text-ink/60">
+        <p className="ap-body mt-6 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 border-t border-line pt-6 text-center text-sm text-body">
           Already verified?{" "}
           <Link
             href="/login"
-            className="ap-eyebrow text-burnt transition-colors duration-300 hover:text-burnt-400"
+            className="ap-eyebrow text-rose-300 transition-colors duration-300 hover:text-rose-300"
           >
             Sign in
           </Link>
@@ -191,8 +191,8 @@ export function SignUpForm() {
           onClick={() => setTab("email")}
           className={
             tab === "email"
-              ? "ap-eyebrow -mb-px border-b-2 border-burnt pb-3 text-ink transition-colors"
-              : "ap-eyebrow pb-3 text-ink/45 transition-colors hover:text-ink/75"
+              ? "ap-eyebrow -mb-px border-b-2 border-rose-300 pb-3 text-ink transition-colors"
+              : "ap-eyebrow pb-3 text-body transition-colors hover:text-ink"
           }
         >
           Email
@@ -202,8 +202,8 @@ export function SignUpForm() {
           onClick={() => setTab("phone")}
           className={
             tab === "phone"
-              ? "ap-eyebrow -mb-px border-b-2 border-burnt pb-3 text-ink transition-colors"
-              : "ap-eyebrow pb-3 text-ink/45 transition-colors hover:text-ink/75"
+              ? "ap-eyebrow -mb-px border-b-2 border-rose-300 pb-3 text-ink transition-colors"
+              : "ap-eyebrow pb-3 text-body transition-colors hover:text-ink"
           }
         >
           Phone
@@ -258,7 +258,7 @@ export function SignUpForm() {
                     type="button"
                     onClick={() => setShowPassword((on) => !on)}
                     aria-label={showPassword ? "Hide password" : "Show password"}
-                    className="flex items-center justify-center p-2 text-ink/45 transition-colors hover:text-ink"
+                    className="flex items-center justify-center p-2 text-body transition-colors hover:text-ink"
                   >
                     {showPassword ? (
                       <EyeOffIcon className="h-4 w-4" />
@@ -281,16 +281,16 @@ export function SignUpForm() {
                   setAgreed(event.target.checked);
                   clearError("terms");
                 }}
-                className="mt-1 h-4 w-4 shrink-0 accent-burnt"
+                className="mt-1 h-4 w-4 shrink-0 accent-rose-300"
                 aria-describedby={errors.terms ? "signup-terms-error" : undefined}
               />
-              <span className="ap-body text-xs text-ink/60">
+              <span className="ap-body text-xs text-body">
                 I agree to the{" "}
-                <Link href="/faq#terms" className="text-ink underline underline-offset-4 hover:text-burnt">
+                <Link href="/faq#terms" className="text-ink underline underline-offset-4 hover:text-rose-300">
                   Terms
                 </Link>{" "}
                 and{" "}
-                <Link href="/faq#privacy" className="text-ink underline underline-offset-4 hover:text-burnt">
+                <Link href="/faq#privacy" className="text-ink underline underline-offset-4 hover:text-rose-300">
                   Privacy Policy
                 </Link>
                 .
@@ -300,7 +300,7 @@ export function SignUpForm() {
               <p
                 id="signup-terms-error"
                 role="alert"
-                className="ap-body mt-1.5 text-xs text-burnt-400"
+                className="ap-body mt-1.5 text-xs text-rose-300"
               >
                 {errors.terms}
               </p>
@@ -311,7 +311,7 @@ export function SignUpForm() {
             type="submit"
             variant="primary"
             size="lg"
-            className="mt-6 w-full border-ink bg-ink text-floral-900 hover:border-ink/90 hover:bg-ink/90 active:bg-ink"
+            className="mt-6 w-full"
             withArrow
             disabled={pending}
           >
@@ -320,17 +320,17 @@ export function SignUpForm() {
 
           <div className="my-6 flex items-center gap-3">
             <span className="h-px flex-1 bg-line" />
-            <span className="ap-eyebrow text-[10px] text-ink/40">Or continue with</span>
+            <span className="ap-eyebrow text-[10px] text-body">Or continue with</span>
             <span className="h-px flex-1 bg-line" />
           </div>
 
           <GoogleButton onSuccess={() => router.push("/account")} />
 
-          <p className="ap-body mt-7 flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 text-center text-sm text-ink/60">
+          <p className="ap-body mt-7 flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 text-center text-sm text-body">
             Already have an account?{" "}
             <Link
               href="/login"
-              className="font-medium text-ink underline-offset-4 transition-colors duration-300 hover:text-burnt hover:underline"
+              className="font-medium text-ink underline-offset-4 transition-colors duration-300 hover:text-rose-300 hover:underline"
             >
               Sign in
             </Link>

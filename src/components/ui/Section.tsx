@@ -10,15 +10,16 @@ import { cn } from "@/lib/utils";
  * by changing a variant.
  */
 
-type Tone = "canvas" | "surface" | "ash" | "cotton" | "burnt" | "ink";
+type Tone = "canvas" | "surface" | "sage" | "rose" | "sand" | "accent" | "ink";
 
 const TONES: Record<Tone, string> = {
-  canvas: "bg-floral",
+  canvas: "bg-ivory",
   surface: "bg-surface",
-  ash: "bg-ash",
-  cotton: "bg-cotton",
-  burnt: "bg-burnt",
-  ink: "bg-ash-100",
+  sage: "bg-sage-800",
+  rose: "bg-rose-800",
+  sand: "bg-sand-600",
+  accent: "bg-champagne",
+  ink: "bg-charcoal-200",
 };
 
 interface SectionProps {

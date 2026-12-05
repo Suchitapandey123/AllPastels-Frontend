@@ -55,7 +55,7 @@ export function ProductGrid({
   if (products.length === 0) {
     return (
       <div className="flex flex-col items-center gap-6 border border-dashed border-line bg-surface px-6 py-20 text-center">
-        <p className="max-w-sm text-lg text-ink/70">{emptyMessage}</p>
+        <p className="max-w-sm text-lg text-body">{emptyMessage}</p>
         <Button href="/shop" variant="outline" size="sm" withArrow>
           Browse everything
         </Button>
@@ -66,7 +66,7 @@ export function ProductGrid({
   return (
     <div className={className}>
       {heading && (
-        <p className="ap-eyebrow mb-6 text-ink/50" role="status">
+        <p className="ap-eyebrow mb-6 text-body" role="status">
           {pluralize(products.length, "piece")} found
         </p>
       )}

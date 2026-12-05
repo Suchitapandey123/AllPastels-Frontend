@@ -23,8 +23,8 @@ export function createCategoryPage(category: CategoryId) {
     if (!result.ok) {
       return (
         <div className="mx-auto max-w-xl px-6 py-24 text-center">
-          <p className="text-lg text-ink/70">{result.error}</p>
-          <a href="" className="mt-6 inline-block text-burnt underline">Try again</a>
+          <p className="text-lg text-body">{result.error}</p>
+          <a href="" className="mt-6 inline-block text-rose-300 underline">Try again</a>
         </div>
       );
     }

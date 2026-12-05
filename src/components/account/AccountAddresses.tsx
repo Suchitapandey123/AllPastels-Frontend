@@ -137,7 +137,7 @@ function Field({
   const errorId = `${id}-error`;
   return (
     <div className={cn("min-w-0", className)}>
-      <label htmlFor={id} className="ap-eyebrow mb-2 block text-ink/55">
+      <label htmlFor={id} className="ap-eyebrow mb-2 block text-body">
         {label}
       </label>
       <input
@@ -151,14 +151,14 @@ function Field({
         aria-invalid={Boolean(error)}
         aria-describedby={error ? errorId : undefined}
         className={cn(
-          "w-full border bg-floral px-3.5 py-3 text-sm text-ink outline-none transition-colors placeholder:text-ink/30",
+          "w-full border bg-ivory px-3.5 py-3 text-sm text-ink outline-none transition-colors placeholder:text-ink/30",
           error
-            ? "border-burnt"
-            : "border-line hover:border-ash-400 focus:border-burnt",
+            ? "border-rose-300"
+            : "border-line hover:border-sage-400 focus:border-rose-300",
         )}
       />
       {error && (
-        <p id={errorId} role="alert" className="ap-body mt-1.5 text-xs text-burnt-400">
+        <p id={errorId} role="alert" className="ap-body mt-1.5 text-xs text-rose-300">
           {error}
         </p>
       )}
@@ -193,7 +193,7 @@ function DialogShell({
   }, [onClose]);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-ash-900/45 p-0 sm:items-center sm:p-6">
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-sage-900/45 p-0 sm:items-center sm:p-6">
       <div
         aria-hidden="true"
         className="absolute inset-0"
@@ -203,7 +203,7 @@ function DialogShell({
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="ap-anim-rise relative max-h-[92svh] w-full overflow-y-auto border border-line bg-floral shadow-xl sm:max-w-xl"
+        className="ap-anim-rise relative max-h-[92svh] w-full overflow-y-auto border border-line bg-ivory shadow-xl sm:max-w-xl"
       >
         <header className="flex items-start justify-between gap-6 border-b border-line px-5 py-5 sm:px-6">
           <div className="min-w-0">
@@ -211,14 +211,14 @@ function DialogShell({
               {title}
             </h2>
             {description && (
-              <p className="ap-body mt-2 text-sm text-ink/55">{description}</p>
+              <p className="ap-body mt-2 text-sm text-body">{description}</p>
             )}
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="grid h-9 w-9 shrink-0 place-items-center border border-line bg-surface text-ink/60 transition-colors hover:border-ash-400 hover:text-ink"
+            className="grid h-9 w-9 shrink-0 place-items-center border border-line bg-surface text-body transition-colors hover:border-sage-400 hover:text-ink"
           >
             <CloseIcon className="h-4 w-4" />
           </button>
@@ -371,15 +371,15 @@ function AddressFormDialog({
               type="checkbox"
               checked={isDefault}
               onChange={(event) => setIsDefault(event.target.checked)}
-              className="mt-0.5 h-4 w-4 accent-burnt"
+              className="mt-0.5 h-4 w-4 accent-rose-300"
             />
-            <span className="ap-body text-sm text-ink/65">
+            <span className="ap-body text-sm text-body">
               Use this as my default delivery address
             </span>
           </label>
 
           {formError && (
-            <p role="alert" className="ap-body text-sm text-burnt-400 sm:col-span-2">
+            <p role="alert" className="ap-body text-sm text-rose-300 sm:col-span-2">
               {formError}
             </p>
           )}
@@ -434,10 +434,10 @@ function DeleteAddressDialog({
           <p className="text-sm text-ink">
             {address.label || "Saved address"}
             {address.isDefault && (
-              <span className="ap-eyebrow ml-2 text-burnt">Default</span>
+              <span className="ap-eyebrow ml-2 text-rose-300">Default</span>
             )}
           </p>
-          <p className="ap-body mt-2 text-sm text-ink/60">
+          <p className="ap-body mt-2 text-sm text-body">
             {address.fullName}
             <br />
             {[address.line1, address.line2].filter(Boolean).join(", ")}
@@ -448,7 +448,7 @@ function DeleteAddressDialog({
           </p>
         </div>
         {error && (
-          <p role="alert" className="ap-body mt-4 text-sm text-burnt-400">
+          <p role="alert" className="ap-body mt-4 text-sm text-rose-300">
             {error}
           </p>
         )}
@@ -546,9 +546,9 @@ export function AccountAddresses({
       {notice && (
         <p
           role="status"
-          className="ap-body mb-5 flex items-center gap-2 border border-line bg-surface/60 px-4 py-3 text-sm text-ink/70"
+          className="ap-body mb-5 flex items-center gap-2 border border-line bg-surface/60 px-4 py-3 text-sm text-body"
         >
-          <CheckIcon className="h-4 w-4 text-burnt" />
+          <CheckIcon className="h-4 w-4 text-rose-300" />
           {notice}
         </p>
       )}
@@ -556,15 +556,15 @@ export function AccountAddresses({
       {actionError && (
         <p
           role="alert"
-          className="ap-body mb-5 border border-burnt/40 bg-burnt-900 px-4 py-3 text-sm text-burnt-200"
+          className="ap-body mb-5 border border-rose-300/40 bg-rose-900 px-4 py-3 text-sm text-rose-200"
         >
           {actionError}
         </p>
       )}
 
       {error && (
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-4 border border-burnt/40 bg-burnt-900 px-4 py-3">
-          <p role="alert" className="ap-body text-sm text-burnt-200">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-4 border border-rose-300/40 bg-rose-900 px-4 py-3">
+          <p role="alert" className="ap-body text-sm text-rose-200">
             {error}
           </p>
           {onRetry && (
@@ -590,8 +590,8 @@ export function AccountAddresses({
         </div>
       ) : addresses.length === 0 ? (
         <div className="flex flex-col items-center gap-5 border border-dashed border-line bg-surface/40 px-6 py-16 text-center">
-          <MapPinIcon className="h-9 w-9 text-burnt" />
-          <p className="ap-body max-w-sm text-sm text-ink/60">
+          <MapPinIcon className="h-9 w-9 text-rose-300" />
+          <p className="ap-body max-w-sm text-sm text-body">
             No saved addresses yet. Add one and checkout becomes a single step.
           </p>
           <Button type="button" variant="outline" size="sm" onClick={openAdd} withArrow>
@@ -605,14 +605,14 @@ export function AccountAddresses({
             return (
               <li
                 key={address.id}
-                className="flex flex-col border border-line bg-surface/50 p-5 transition-colors duration-300 hover:border-ash-400 sm:p-6"
+                className="flex flex-col border border-line bg-surface/50 p-5 transition-colors duration-300 hover:border-sage-400 sm:p-6"
               >
                 <div className="flex items-start justify-between gap-4">
-                  <span className="grid h-10 w-10 shrink-0 place-items-center border border-line bg-floral text-ash-300">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center border border-line bg-ivory text-sage-300">
                     <MapPinIcon className="h-5 w-5" />
                   </span>
                   {address.isDefault && (
-                    <span className="ap-eyebrow rounded-full bg-ash-900 px-3 py-1 text-ash-200">
+                    <span className="ap-eyebrow rounded-full bg-sage-900 px-3 py-1 text-sage-200">
                       Default
                     </span>
                   )}
@@ -621,7 +621,7 @@ export function AccountAddresses({
                 <p className="mt-5 text-lg text-ink">
                   {address.label || "Saved address"}
                 </p>
-                <p className="ap-body mt-2 flex-1 text-sm text-ink/65">
+                <p className="ap-body mt-2 flex-1 text-sm text-body">
                   {address.fullName}
                   <br />
                   {[address.line1, address.line2].filter(Boolean).join(", ")}
@@ -641,7 +641,7 @@ export function AccountAddresses({
                       type="button"
                       onClick={() => void makeDefault(address)}
                       disabled={Boolean(busyId)}
-                      className="ap-eyebrow text-burnt transition-colors hover:text-burnt-400 disabled:opacity-50"
+                      className="ap-eyebrow text-rose-300 transition-colors hover:text-rose-300 disabled:opacity-50"
                     >
                       {busy ? "Setting…" : "Make default"}
                     </button>
@@ -649,7 +649,7 @@ export function AccountAddresses({
                   <button
                     type="button"
                     onClick={() => openEdit(address)}
-                    className="ap-eyebrow ml-auto inline-flex items-center gap-1.5 text-ink/55 transition-colors hover:text-ink"
+                    className="ap-eyebrow ml-auto inline-flex items-center gap-1.5 text-body transition-colors hover:text-ink"
                   >
                     <EditIcon className="h-3.5 w-3.5" />
                     Edit
@@ -661,7 +661,7 @@ export function AccountAddresses({
                       setNotice(null);
                       setActionError(null);
                     }}
-                    className="ap-eyebrow inline-flex items-center gap-1.5 text-ink/55 transition-colors hover:text-burnt"
+                    className="ap-eyebrow inline-flex items-center gap-1.5 text-body transition-colors hover:text-rose-300"
                   >
                     <TrashIcon className="h-3.5 w-3.5" />
                     Delete

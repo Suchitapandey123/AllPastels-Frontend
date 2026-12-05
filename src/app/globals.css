@@ -1,92 +1,110 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   AllPastels Design System
-   Every colour on the site resolves from this file. Components must never
-   hard-code a hex value — they reference these tokens instead.
+   AllPastels Design System — Premium Editorial Fashion
+   Every colour, radius, and font on the site resolves from this file.
+   Palette: Warm Porcelain, Espresso, Rosewood, Muted Sage, Soft Blush,
+   Champagne and Warm White.
    ========================================================================== */
 
 @theme {
-  /* --- Ash Grey: brand primary ---------------------------------------------
-     AllPastels brand scale. 100 = darkest, 900 = lightest.
-     `ash-500` is the DEFAULT (Ash Grey) used for brand panels. */
-  --color-ash: #c5d1b3; /* DEFAULT / Ash Grey */
-  --color-ash-100: #29301d; /* Dark Ash — primary text */
-  --color-ash-200: #51613a;
-  --color-ash-300: #7a9157;
-  --color-ash-400: #a0b482;
-  --color-ash-500: #c5d1b3;
-  --color-ash-600: #d0dac2;
-  --color-ash-700: #dce3d1;
-  --color-ash-800: #e8ede0;
-  --color-ash-900: #f3f6f0;
+  /* --- Warm Porcelain: primary canvas ------------------------------------ */
+  --color-ivory: #f7f3ed;
+  --color-ivory-50: #fffdf9;
+  --color-ivory-100: #f7f3ed;
+  --color-ivory-200: #f1ece4;
+  --color-ivory-300: #e8d2cc;
 
-  /* --- Floral White: the site canvas -------------------------------------- */
-  --color-floral: #fff8ef; /* DEFAULT / Floral White — page background */
-  --color-floral-100: #633800;
-  --color-floral-200: #c67000;
-  --color-floral-300: #ffa32a;
-  --color-floral-400: #ffcd8d;
-  --color-floral-500: #fff8ef;
-  --color-floral-600: #fffaf3;
-  --color-floral-700: #fffbf6;
-  --color-floral-800: #fffcf9;
-  --color-floral-900: #fffefc;
+  /* --- Explicit brand colours --------------------------------------------- */
+  --color-porcelain: #f7f3ed;
+  --color-espresso: #382d2a;
+  --color-rosewood: #98645f;
+  --color-blush: #e8d2cc;
+  --color-champagne: #d9c6a9;
+  --color-warm-white: #fffdf9;
 
-  /* --- Cotton Rose: soft highlight ---------------------------------------- */
-  --color-cotton: #ffc5c2; /* DEFAULT / Cotton Rose */
-  --color-cotton-100: #5a0400;
-  --color-cotton-200: #b40900;
-  --color-cotton-300: #ff1a0e;
-  --color-cotton-400: #ff7068;
-  --color-cotton-500: #ffc5c2;
-  --color-cotton-600: #ffd0ce;
-  --color-cotton-700: #ffdcda;
-  --color-cotton-800: #ffe8e7;
-  --color-cotton-900: #fff3f3;
+  /* --- Muted Sage: secondary accent -------------------------------------- */
+  --color-sage: #9eaa96;
+  --color-sage-100: #2e332b;
+  --color-sage-200: #46503f;
+  --color-sage-300: #63705c;
+  --color-sage-400: #7e8c75;
+  --color-sage-500: #9eaa96;
+  --color-sage-600: #b7c1b0;
+  --color-sage-700: #cdd5c8;
+  --color-sage-800: #e3e8df;
+  --color-sage-900: #f1f4ee;
 
-  /* --- Powder Blush: secondary accent ------------------------------------- */
-  --color-powder: #f3a39a; /* DEFAULT / Powder Blush */
-  --color-powder-100: #470f08;
-  --color-powder-200: #8e1d11;
-  --color-powder-300: #d62c19;
-  --color-powder-400: #eb6353;
-  --color-powder-500: #f3a39a;
-  --color-powder-600: #f6b6af;
-  --color-powder-700: #f8c8c3;
-  --color-powder-800: #fadad7;
-  --color-powder-900: #fdedeb;
+  /* --- Rosewood: primary editorial accent -------------------------------- */
+  --color-rose: #98645f;
+  --color-rose-100: #3d2421;
+  --color-rose-200: #5a3733;
+  --color-rose-300: #7a4b47;
+  --color-rose-400: #895854;
+  --color-rose-500: #98645f;
+  --color-rose-600: #af807b;
+  --color-rose-700: #c9a8a4;
+  --color-rose-800: #e8d2cc;
+  --color-rose-900: #f6ece9;
 
-  /* --- Burnt Peach: primary call to action -------------------------------- */
-  --color-burnt: #dc7954; /* DEFAULT / Burnt Peach — primary CTA */
-  --color-burnt-100: #33150a;
-  --color-burnt-200: #662a15;
-  --color-burnt-300: #98401f;
-  --color-burnt-400: #cb552a;
-  --color-burnt-500: #dc7954;
-  --color-burnt-600: #e39478;
-  --color-burnt-700: #eaaf99;
-  --color-burnt-800: #f1cabb;
-  --color-burnt-900: #f8e4dd;
+  /* --- Champagne: warm decorative surfaces & hairlines -------------------- */
+  --color-sand: #d9c6a9;
+  --color-sand-100: #584a38;
+  --color-sand-200: #867057;
+  --color-sand-300: #ad9573;
+  --color-sand-400: #c6b18f;
+  --color-sand-500: #d9c6a9;
+  --color-sand-600: #eadbc6;
+  --color-sand-700: #f1e8da;
+  --color-sand-800: #f6f0e7;
+  --color-sand-900: #fbf7f1;
 
-  /* --- Semantic aliases: the vocabulary components actually speak ---------
-     Components use these, never the raw numbered scale, so the numbering can
-     change without touching a single component. */
-  --color-ink: #29301d; /* Dark Ash — primary text */
-  --color-canvas: #fff8ef; /* Floral White — page background */
-  --color-cream: #f8f5ef; /* Editorial cream — account surfaces */
-  --color-line: #dce3d1; /* borders */
-  --color-surface: #f3f6f0; /* light cards */
+  /* --- Beige: selected fills & decorative accents ------------------------- */
+  --color-beige: #d9c6a9;
 
-  /* --- Motion & shape ----------------------------------------------------- */
+  /* --- Espresso: primary ink & tailored dark actions ---------------------- */
+  --color-charcoal: #382d2a;
+  --color-charcoal-100: #241b18;
+  --color-charcoal-200: #382d2a;
+  --color-charcoal-300: #4d403b;
+  --color-charcoal-400: #665852;
+  --color-charcoal-500: #80726b;
+  --color-charcoal-600: #9a8d86;
+  --color-charcoal-700: #b6aba4;
+  --color-charcoal-800: #d5ccc6;
+  --color-charcoal-900: #ebe5e0;
+
+  /* --- Semantic aliases: the vocabulary components actually speak --------- */
+  --color-logo: #382d2a; /* Espresso — wordmark */
+  --color-nav: #4a3d38; /* Deep warm brown — navbar links & icons */
+  --color-heading: #382d2a; /* Espresso — headings & decisive actions */
+  --color-body: #685f59; /* Warm brown-grey — body copy */
+  --color-ink: #382d2a; /* Espresso — primary text, headings & rules */
+  --color-primary: #98645f; /* Rosewood — primary calls to action */
+  --color-primary-hover: #7a4b47; /* Deeper rosewood — primary hover */
+  --color-action: #98645f; /* Rosewood — add-to-bag actions */
+  --color-secondary: #9eaa96; /* Muted Sage — secondary accents */
+  --color-on-primary: #fffdf9; /* Warm White — text on rich surfaces */
+  --color-canvas: #f7f3ed; /* Warm Porcelain — page background */
+  --color-cream: #f3ede4; /* Warm neutral — editorial & account surfaces */
+  --color-line: #d9c6a9; /* Champagne — subtle borders */
+  --color-border: #d9c6a9; /* Champagne — border alias */
+  --color-surface: #fffdf9; /* Warm White — cards & content surfaces */
+  --color-accent: #9eaa96; /* Muted Sage — primary editorial accent */
+  --color-accent-rose: #98645f; /* Rosewood — secondary highlight */
+
+  /* --- Motion & shape (consistent 5–8px corner radii) --------------------- */
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
-  --radius-card: 2px;
+  --radius-control: 6px;
+  --radius-card: 6px;
+  --radius-media: 8px;
+  --radius-badge: 5px;
 }
 
 @theme inline {
-  --font-display: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
-  --font-sans: var(--font-jost), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-fraunces), "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-manrope), "Manrope", ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
 
 @layer base {
@@ -105,24 +123,30 @@
 
   body {
     background-color: var(--color-canvas);
-    color: var(--color-ink);
-    font-family: var(--font-jost), ui-sans-serif, system-ui, sans-serif;
+    color: var(--color-body);
+    font-family: var(--font-manrope), "Manrope", ui-sans-serif, system-ui, sans-serif;
     font-weight: 400;
-    line-height: 1.6;
+    line-height: 1.68;
+    letter-spacing: 0.004em;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
     overflow-x: clip;
   }
 
   h1,
   h2,
   h3,
-  h4 {
-    font-family: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
-    font-weight: 400;
-    line-height: 1.05;
-    letter-spacing: -0.015em;
+  h4,
+  h5,
+  h6 {
+    color: var(--color-heading);
+    font-family: var(--font-fraunces), "Fraunces", Georgia, serif;
+    font-weight: 500;
+    line-height: 1.03;
+    letter-spacing: -0.022em;
     text-wrap: balance;
+    font-optical-sizing: auto;
   }
 
   p {
@@ -130,12 +154,12 @@
   }
 
   ::selection {
-    background-color: var(--color-cotton-400);
-    color: var(--color-ash-800);
+    background-color: var(--color-rose-700);
+    color: var(--color-ink);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-burnt-400);
+    outline: 2px solid var(--color-sage-300);
     outline-offset: 3px;
   }
 
@@ -155,18 +179,19 @@
 @layer components {
   /* Small uppercase label used above every section heading. */
   .ap-eyebrow {
-    font-family: var(--font-jost), ui-sans-serif, sans-serif;
-    font-size: 0.6875rem;
-    font-weight: 500;
-    letter-spacing: 0.22em;
+    font-family: var(--font-manrope), "Manrope", ui-sans-serif, sans-serif;
+    font-size: 0.68rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
   }
 
   /* Primary body / UI copy. */
   .ap-body {
     font-size: 0.9375rem;
-    line-height: 1.75;
-    letter-spacing: 0.005em;
+    line-height: 1.72;
+    letter-spacing: 0.008em;
   }
 }
 
@@ -199,8 +224,6 @@
    inline bootstrap script in layout.tsx adds `js-reveal` to <html> do these
    hidden states apply — so if JavaScript fails, is slow, or never runs,
    nothing on the page is ever invisible.
-
-   The bootstrap runs before paint, so the initial state still looks correct.
    ========================================================================== */
 
 .js-reveal [data-reveal] {
@@ -233,8 +256,7 @@
   clip-path: inset(0 0 0 0);
 }
 
-/* Staggering grid: each cell waits for the one before it. Delays are derived
-   from --stagger-step so StaggerGrid needs to render no extra DOM. */
+/* Staggering grid */
 .js-reveal [data-stagger] > * {
   opacity: 0;
   transform: translate3d(0, 2rem, 0);
@@ -316,12 +338,13 @@
   }
 }
 
-@keyframes ap-shimmer {
-  from {
-    background-position: 200% 0;
+@keyframes ap-pulse-soft {
+  0%,
+  100% {
+    opacity: 1;
   }
-  to {
-    background-position: -200% 0;
+  50% {
+    opacity: 0.55;
   }
 }
 
@@ -370,10 +393,6 @@
 
 /* --------------------------------------------------------------------------
    Bag drawer
-   One panel, two behaviours: a bottom sheet on phones (the reachable place
-   for a thumb) and a right-hand drawer from the small breakpoint up. The
-   markup stays identical — only the geometry and the entrance direction
-   swap, so there is a single drawer to maintain.
    -------------------------------------------------------------------------- */
 
 @keyframes ap-sheet-up {
@@ -404,8 +423,10 @@
   width: 100%;
   flex-direction: column;
   overflow: hidden;
-  background-color: var(--color-floral);
-  box-shadow: 0 -12px 40px rgb(41 48 29 / 0.18);
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+  background-color: var(--color-ivory);
+  box-shadow: 0 -12px 40px rgb(41 39 37 / 0.14);
   animation: ap-sheet-up 460ms var(--ease-editorial) both;
 }
 
@@ -417,27 +438,47 @@
     margin-inline-start: auto;
     max-height: none;
     width: min(26rem, 92vw);
-    box-shadow: -16px 0 48px rgb(41 48 29 / 0.16);
+    border-radius: 0;
+    border-left: 1px solid var(--color-line);
+    box-shadow: -16px 0 48px rgb(41 39 37 / 0.12);
     animation: ap-drawer-in 520ms var(--ease-editorial) both;
   }
 }
 
-/* Skeleton sheen for images that are still decoding. */
+/* Skeleton pulse for images that are still decoding. */
 .ap-skeleton {
-  background-image: linear-gradient(
-    100deg,
-    var(--color-floral-400) 20%,
-    var(--color-floral-200) 40%,
-    var(--color-floral-400) 60%
-  );
-  background-size: 200% 100%;
-  animation: ap-shimmer 1.6s linear infinite;
+  background-color: var(--color-sand-700);
+  animation: ap-pulse-soft 1.6s ease-in-out infinite;
+}
+
+/* Branded route-level loading bar. */
+@keyframes ap-loading-sweep {
+  from {
+    transform: translate3d(-120%, 0, 0);
+  }
+  to {
+    transform: translate3d(420%, 0, 0);
+  }
+}
+
+.ap-loading-track {
+  display: block;
+  width: 9rem;
+  height: 1px;
+  overflow: hidden;
+  background-color: var(--color-line);
+}
+
+.ap-loading-bar {
+  display: block;
+  width: 34%;
+  height: 100%;
+  background-color: var(--color-rose-500);
+  animation: ap-loading-sweep 1.5s var(--ease-soft) infinite;
 }
 
 /* ==========================================================================
    Reduced motion
-   Entrance states are reset to their final values, so all content stays
-   visible and fully usable without any movement.
    ========================================================================== */
 
 @media (prefers-reduced-motion: reduce) {
@@ -462,7 +503,5 @@
   }
   .ap-skeleton {
     animation: none;
-    background-image: none;
   }
 }
-

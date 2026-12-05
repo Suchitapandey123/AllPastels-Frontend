@@ -67,7 +67,7 @@ function ProfileField({
   const errorId = `${id}-error`;
   return (
     <div className="min-w-0">
-      <label htmlFor={id} className="ap-eyebrow mb-2 block text-ink/55">
+      <label htmlFor={id} className="ap-eyebrow mb-2 block text-body">
         {label}
       </label>
       <input
@@ -81,14 +81,14 @@ function ProfileField({
         aria-invalid={Boolean(error)}
         aria-describedby={error ? errorId : undefined}
         className={cn(
-          "w-full border bg-floral px-3.5 py-3 text-sm text-ink outline-none transition-colors",
+          "w-full border bg-ivory px-3.5 py-3 text-sm text-ink outline-none transition-colors",
           error
-            ? "border-burnt"
-            : "border-line hover:border-ash-400 focus:border-burnt",
+            ? "border-rose-300"
+            : "border-line hover:border-sage-400 focus:border-rose-300",
         )}
       />
       {error && (
-        <p id={errorId} role="alert" className="ap-body mt-1.5 text-xs text-burnt-400">
+        <p id={errorId} role="alert" className="ap-body mt-1.5 text-xs text-rose-300">
           {error}
         </p>
       )}
@@ -107,12 +107,12 @@ function ProfileGroupHeader({
 }) {
   return (
     <div className="flex items-center gap-4">
-      <span className="grid h-9 w-9 shrink-0 place-items-center border border-line bg-floral text-ash-300">
+      <span className="grid h-9 w-9 shrink-0 place-items-center border border-line bg-ivory text-sage-300">
         <Icon className="h-5 w-5" />
       </span>
       <div className="min-w-0">
         <p className="ap-eyebrow text-ink">{title}</p>
-        <p className="mt-1 truncate text-xs text-ink/50">{hint}</p>
+        <p className="mt-1 truncate text-xs text-body">{hint}</p>
       </div>
     </div>
   );
@@ -225,7 +225,7 @@ export function AccountProfile({ session, joined }: AccountProfileProps) {
         }
         footer={
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="ap-eyebrow text-ink/40">Member since {joined}</p>
+            <p className="ap-eyebrow text-body">Member since {joined}</p>
             <Button
               type="submit"
               form="profile-form"
@@ -268,9 +268,9 @@ export function AccountProfile({ session, joined }: AccountProfileProps) {
               onChange={(value) => updateProfileField("email", value)}
             />
             <div className="min-w-0">
-              <p className="ap-eyebrow mb-2 text-ink/55">Account status</p>
-              <div className="flex min-h-[46px] items-center gap-2 border border-line bg-surface/60 px-3.5 text-sm text-ink/65">
-                <CheckIcon className="h-4 w-4 text-burnt" />
+              <p className="ap-eyebrow mb-2 text-body">Account status</p>
+              <div className="flex min-h-[46px] items-center gap-2 border border-line bg-surface/60 px-3.5 text-sm text-body">
+                <CheckIcon className="h-4 w-4 text-rose-300" />
                 {emailVerificationPending
                   ? "Verify your new email address"
                   : "Email verified"}
@@ -278,14 +278,14 @@ export function AccountProfile({ session, joined }: AccountProfileProps) {
             </div>
           </div>
 
-          <p className="ap-body mt-4 text-xs text-ink/45">
+          <p className="ap-body mt-4 text-xs text-body">
             Changing your email address sends a verification link to the new
             address before it can be used to sign in.
           </p>
 
           {emailVerificationPending && (
             <div className="mt-4 border border-line bg-surface/60 px-4 py-3">
-              <p className="ap-body text-sm text-ink/70">
+              <p className="ap-body text-sm text-body">
                 {resendState === "sent"
                   ? `A new verification email is on its way to ${session.email}.`
                   : "Your email address is not verified yet. Resend the verification link if it went missing."}
@@ -305,7 +305,7 @@ export function AccountProfile({ session, joined }: AccountProfileProps) {
                     : "Resend verification email"}
               </Button>
               {resendState === "error" && resendError && (
-                <p role="alert" className="ap-body mt-2 text-xs text-burnt-400">
+                <p role="alert" className="ap-body mt-2 text-xs text-rose-300">
                   {resendError}
                 </p>
               )}
@@ -315,7 +315,7 @@ export function AccountProfile({ session, joined }: AccountProfileProps) {
           {profileNotice && (
             <p
               role="status"
-              className="ap-body mt-4 border border-line bg-surface/60 px-4 py-3 text-sm text-ink/70"
+              className="ap-body mt-4 border border-line bg-surface/60 px-4 py-3 text-sm text-body"
             >
               {profileNotice}
             </p>
@@ -323,7 +323,7 @@ export function AccountProfile({ session, joined }: AccountProfileProps) {
           {profileError && (
             <p
               role="alert"
-              className="ap-body mt-4 border border-burnt/40 bg-burnt-900 px-4 py-3 text-sm text-burnt-200"
+              className="ap-body mt-4 border border-rose-300/40 bg-rose-900 px-4 py-3 text-sm text-rose-200"
             >
               {profileError}
             </p>

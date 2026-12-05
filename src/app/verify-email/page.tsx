@@ -34,7 +34,7 @@ export default function VerifyEmailPage() {
       eyebrow="Verify email"
       title={
         <>
-          One tap and you’re <em className="font-light italic text-burnt">in</em>.
+          One tap and you’re <em className="font-light italic text-rose-300">in</em>.
         </>
       }
       subtitle="Confirm the email on your new account and everything opens up."
@@ -43,7 +43,7 @@ export default function VerifyEmailPage() {
           <>
             Made less.
             <br />
-            <em className="font-light italic text-burnt-600">Loved longer.</em>
+            <em className="font-light italic text-rose-600">Loved longer.</em>
           </>
         ),
         body:
@@ -52,7 +52,7 @@ export default function VerifyEmailPage() {
       steps={STEPS}
     >
       {/* useSearchParams lives behind Suspense so the route still prerenders. */}
-      <Suspense fallback={<p className="ap-eyebrow text-ink/45">Preparing your link…</p>}>
+      <Suspense fallback={<p className="ap-eyebrow text-body">Preparing your link…</p>}>
         <VerifyEmailForm />
       </Suspense>
     </AuthShell>

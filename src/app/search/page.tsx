@@ -35,7 +35,7 @@ export default async function SearchPage({
     return (
       <Container className="py-20 text-center sm:py-28">
         <h1 className="text-[clamp(2rem,5vw,3.5rem)]">What are you looking for?</h1>
-        <p className="ap-body mx-auto mt-5 max-w-md text-ink/70">
+        <p className="ap-body mx-auto mt-5 max-w-md text-body">
           Search by name, category, colour or the occasion you have in mind — try
           &ldquo;linen&rdquo;, &ldquo;knit&rdquo; or &ldquo;gift&rdquo;.
         </p>
@@ -57,15 +57,15 @@ export default async function SearchPage({
         <Container>
           <div className="py-12 sm:py-16">
             <Reveal variant="up">
-              <p className="ap-eyebrow mb-4 flex items-center gap-3 text-burnt">
-                <span aria-hidden="true" className="h-px w-8 bg-burnt/50" />
+              <p className="ap-eyebrow mb-4 flex items-center gap-3 text-rose-300">
+                <span aria-hidden="true" className="h-px w-8 bg-rose-300/50" />
                 Search results
               </p>
               <h1 className="text-[clamp(2rem,4.5vw,3.5rem)]">
                 {pluralize(products.length, "result")} for &ldquo;{term}&rdquo;
               </h1>
               {products.length > 0 && (
-                <p className="ap-body mt-4 max-w-xl text-ink/70">
+                <p className="ap-body mt-4 max-w-xl text-body">
                   Showing pieces that match your search, sorted by{" "}
                   {params.sort ? "your chosen order" : "relevance"}.
                 </p>
@@ -80,7 +80,7 @@ export default async function SearchPage({
           <ProductGrid products={products} showQuickAdd showRating />
         ) : (
           <div className="flex flex-col items-center gap-6 border border-dashed border-line bg-surface px-6 py-20 text-center">
-            <p className="max-w-sm text-lg text-ink/70">
+            <p className="max-w-sm text-lg text-body">
               We could not find anything matching &ldquo;{term}&rdquo;. Try a
               broader word, or browse by category instead.
             </p>

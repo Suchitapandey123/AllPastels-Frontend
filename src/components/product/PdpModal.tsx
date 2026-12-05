@@ -91,7 +91,7 @@ export function PdpModal({
     <div className="fixed inset-0 z-[70]" role="dialog" aria-modal="true" aria-labelledby={labelledBy}>
       <button
         type="button"
-        className="absolute inset-0 h-full w-full bg-ash-100/50 backdrop-blur-[2px]"
+        className="absolute inset-0 h-full w-full bg-charcoal-200/50 backdrop-blur-[2px]"
         onClick={onClose}
         aria-label="Close dialog"
         tabIndex={-1}
@@ -100,12 +100,12 @@ export function PdpModal({
       <div className="flex min-h-full items-end justify-center sm:items-center sm:p-6">
         <div
           ref={panelRef}
-          className="ap-anim-rise relative flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden border border-line bg-floral shadow-2xl sm:max-h-[85vh]"
+          className="ap-anim-rise relative flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-t-[var(--radius-media)] border border-line bg-ivory shadow-2xl sm:max-h-[85vh] sm:rounded-[var(--radius-media)]"
         >
           {/* Header — sticky so the close control is always reachable */}
           <div className="flex shrink-0 items-start justify-between gap-6 border-b border-line px-5 py-5 sm:px-8">
             <div>
-              {eyebrow && <p className="ap-eyebrow mb-2 text-burnt">{eyebrow}</p>}
+              {eyebrow && <p className="ap-eyebrow mb-2 text-sage-300">{eyebrow}</p>}
               <h2 id={labelledBy} className="text-xl sm:text-2xl">
                 {title}
               </h2>
@@ -114,7 +114,7 @@ export function PdpModal({
               ref={closeRef}
               type="button"
               onClick={onClose}
-              className="-mr-2 -mt-1 flex h-11 w-11 shrink-0 items-center justify-center text-ink transition-opacity hover:opacity-70"
+              className="-mr-2 -mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--radius-control)] text-ink transition-colors hover:bg-surface"
               aria-label="Close dialog"
             >
               <CloseIcon className="h-6 w-6" />
